@@ -120,3 +120,58 @@ def test_list_parses_v2_envelope():
 
     assert recorder.last.headers["X-Bi-Version"] == "2"
     assert [employee.name for employee in employees] == ["Ana García"]
+
+
+def test_search_applies_the_employee_filter_alongside_the_query():
+    recorder = Recorder(bi_responder([]))
+    sdk = make_sdk(recorder)
+
+    sdk.employees.search("garcia", employee="john@acme.com")
+
+    where = json.loads(recorder.last.content)["where"]
+    assert {"field": "core_context_employee.email", "operator": "=", "value": "john@acme.com"} in where
+    assert {"field": "core_context_employee.name", "operator": "LIKE", "value": "%garcia%"} in where
+
+
+def me_sdk(records, **overrides):
+    recorder = Recorder({"data": records})
+    return recorder, make_sdk(recorder, **overrides)
+
+
+def test_me_handles_non_array_response():
+    _, sdk = me_sdk({"id": "emp-1", "workStatus": "offline"})
+
+    assert sdk.employees.me().work_status == "offline"
+
+
+def test_me_picks_the_configured_employee_out_of_a_multi_company_response():
+    other = {"id": "emp-9", "companyId": "comp-9", "workStatus": "offline"}
+    mine = {"id": "emp-1", "companyId": "comp-1", "workStatus": "online"}
+    _, sdk = me_sdk([other, mine], employee_id="emp-1", company_id="comp-1")
+
+    assert sdk.employees.me().model_dump(by_alias=True, exclude_unset=True) == mine
+
+
+def test_me_falls_back_to_the_configured_company_when_no_employee_id_matches():
+    other = {"id": "emp-9", "companyId": "comp-9", "workStatus": "offline"}
+    mine = {"id": "emp-7", "companyId": "comp-1", "workStatus": "online"}
+    _, sdk = me_sdk([other, mine], employee_id="emp-1", company_id="comp-1")
+
+    assert sdk.employees.me().id == "emp-7"
+
+
+def test_me_matches_the_company_of_nested_me_oauth_records():
+    other = {"employee": {"id": "emp-9", "companyView": {"id": "comp-9"}}}
+    mine = {"employee": {"id": "emp-7", "companyView": {"id": "comp-1"}}, "tag": "mine"}
+    _, sdk = me_sdk([other, mine], employee_id="emp-1", company_id="comp-1")
+
+    assert sdk.employees.me().model_extra["tag"] == "mine"
+
+
+def test_me_falls_back_to_the_first_employee_record_when_nothing_matches():
+    adviser = {"adviser": True}
+    first = {"id": "emp-8", "companyId": "comp-8", "workStatus": "offline"}
+    second = {"id": "emp-9", "companyId": "comp-9", "workStatus": "online"}
+    _, sdk = me_sdk([adviser, first, second], employee_id="emp-1", company_id="comp-1")
+
+    assert sdk.employees.me().id == "emp-8"

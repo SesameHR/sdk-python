@@ -1,0 +1,64 @@
+{
+  "ai.chat.messages": {
+    "responses": [{"status": 200, "json": {"data": "W3siaWQiOiJtLTEiLCJyb2xlIjoidXNlciIsImNvbnRlbnQiOiLCv1F1w6kgdGFsPyJ9XQ=="}}]
+  },
+  "contract_context.salary.active_currencies": {
+    "extra": {
+      "mixed-rows": {"responses": [{"status": 200, "json": {"data": ["EUR", {"currency": "USD"}, {"currency": ""}, null, 7]}}]},
+      "null-data": {"responses": [{"status": 200, "json": {"data": null}}]}
+    }
+  },
+  "contract_context.contract.create_configuration_unassigned_block": {
+    "extra": {
+      "empty-response": {"responses": [{"status": 200, "body": ""}]}
+    }
+  },
+  "community_context.moderation_alert.content": {
+    "responses": [{"status": 200, "json": {"data": [{"id": "content-1", "type": "post"}]}}],
+    "extra": {
+      "empty-array": {"responses": [{"status": 200, "json": {"data": []}}]}
+    }
+  },
+  "community_context.post.reaction_employees": {
+    "extra": {
+      "bare-array": {"responses": [{"status": 200, "json": {"data": []}}]},
+      "employees": {"responses": [{"status": 200, "json": {"data": {"employees": [{"id": "e-1"}]}}}]}
+    }
+  },
+  "core.birthday.upcoming": {
+    "extra": {
+      "empty-array": {"responses": [{"status": 200, "json": {"data": []}}]}
+    }
+  },
+  "billing.entitlement.installed_applications": {
+    "extra": {
+      "no-data": {"responses": [{"status": 200, "json": {}}]}
+    }
+  },
+  "billing.entitlement.support_phone": {
+    "extra": {
+      "no-data": {"responses": [{"status": 200, "json": {"other": 1}}]}
+    }
+  },
+  "market_place.company_integration.list": {
+    "extra": {
+      "null-data": {"responses": [{"status": 200, "json": {"data": null}}]}
+    }
+  },
+  "market_place.emendu.get_required_documents": {
+    "extra": {
+      "not-legal-representative": {"from": "default", "set": {"isLegalRepresentative": false}}
+    }
+  },
+  "schedule.day_off_request.mandatory_document": {
+    "extra": {
+      "with-documents-false": {"from": "default", "set": {"withDocuments": false}},
+      "with-documents-string": {"from": "default", "set": {"withDocuments": "true"}}
+    }
+  },
+  "schedule.vacation_type.list": {
+    "extra": {
+      "employee-request-disabled": {"from": "default", "set": {"employeeRequestEnabled": false}}
+    }
+  }
+}

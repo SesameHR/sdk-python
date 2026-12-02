@@ -1,0 +1,7 @@
+{
+  "documents.downloadUrl.missingUrl": {
+    "side": "js",
+    "reason": "TS DocumentsModule.downloadUrl throws a plain Error('Invalid download URL response') when the response carries no url; every other SDK failure is a SesameError, so `catch (e) { if (e instanceof SesameError) ... }` misses it. Python raises SesameError with the same message.",
+    "ticket": ""
+  }
+}

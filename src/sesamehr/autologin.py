@@ -1,11 +1,11 @@
 import re
-from typing import Any
 
 import httpx
 from pydantic import Field
 
 from ._base import SesameModel
 from ._fetch import do_fetch, validate_subdomain
+from .auth import parse_me_profiles
 from .config import SesameConfig
 from .errors import SesameApiError
 
@@ -85,7 +85,7 @@ def _exchange_token(base_url: str, token: str, transport: httpx.BaseTransport | 
         transport=transport,
     )
     user_token = body.get("data") if isinstance(body, dict) else None
-    if not user_token or not isinstance(user_token, str):
+    if not user_token:
         raise SesameApiError(401, {"message": "Token verification failed"})
     return user_token
 
@@ -98,21 +98,21 @@ def _get_profile(base_url: str, user_token: str, transport: httpx.BaseTransport 
         transport=transport,
     )
 
-    # /api/v3/security/me returns either:
-    #   - { data: { id, ... } }     (standard backend)
-    #   - { data: [{ id, ... }] }   (mobile backend, e.g. back-mobile-eu1)
-    # The mobile shape also exposes `userId` (account id) — always prefer `id`
-    # (employee id), since `userId` is not accepted by /api/v3/employees/{id}/*.
-    raw: Any = body.get("data") if isinstance(body, dict) else None
-    record = raw[0] if isinstance(raw, list) and raw else raw
-    if not isinstance(record, dict) or not record.get("id"):
+    # Shared `/me` parser (the one the login flow uses): handles the
+    # single-object `{data: {...}}` and list `{data: [{...}]}` shapes, prefers
+    # the employee `id` over the account `userId`, and takes the company from
+    # `companyId` (falling back to `groupId`). The first entry is the favorite
+    # employee; unlike login, entries without a company are not filtered out.
+    profiles = parse_me_profiles(body)
+    if not profiles:
         raise SesameApiError(500, {"message": "Could not retrieve employee profile"})
+    profile = profiles[0]
 
     return AutoLoginProfile(
-        id=record["id"],
-        first_name=record.get("firstName") or "",
-        last_name=record.get("lastName") or "",
-        email=record.get("email") or "",
-        company_id=record.get("groupId") or "",
-        image_profile_url=record.get("imageProfileURL"),
+        id=profile.id,
+        first_name=profile.first_name,
+        last_name=profile.last_name,
+        email=profile.email,
+        company_id=profile.company_id,
+        image_profile_url=profile.image_profile_url,
     )

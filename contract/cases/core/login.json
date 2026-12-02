@@ -1,0 +1,1883 @@
+[
+  {
+    "id": "core.login.production.flow",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "region": "EU1"
+          }
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": "token-prod"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "emp-1",
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "email": "notif@x.com",
+              "userEmail": "ada@x.com",
+              "companyId": "comp-1",
+              "companyName": "Sesame",
+              "groupId": "group-xyz",
+              "imageProfileURL": "https://cdn/a.jpg"
+            },
+            {
+              "id": "emp-2",
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "userEmail": "ada@x.com",
+              "companyId": "comp-2",
+              "companyName": "Acme"
+            },
+            {
+              "id": "adviser-9",
+              "type": "adviser"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://login.sesametime.com/private/login-finder/v1/pre-login",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json",
+            "csid": null,
+            "esid": null,
+            "authorization": null
+          },
+          "json": {
+            "email": "ada@x.com"
+          }
+        },
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/security/login",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json",
+            "csid": null,
+            "esid": null,
+            "authorization": null
+          },
+          "json": {
+            "email": "ada@x.com",
+            "password": "pw"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/security/me",
+          "query": [],
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json",
+            "csid": null,
+            "esid": null,
+            "authorization": "Bearer token-prod"
+          },
+          "json": null
+        }
+      ],
+      "result": {
+        "token": "token-prod",
+        "region": "EU1",
+        "employeeId": "emp-1",
+        "companyId": "comp-1",
+        "sdkConfig": {
+          "token": "token-prod",
+          "region": "EU1",
+          "companyId": "comp-1",
+          "employeeId": "emp-1",
+          "environment": "production"
+        },
+        "employee": {
+          "id": "emp-1",
+          "firstName": "Ada",
+          "lastName": "Lovelace",
+          "email": "ada@x.com",
+          "companyId": "comp-1",
+          "companyName": "Sesame"
+        },
+        "employees": [
+          {
+            "id": "emp-1",
+            "firstName": "Ada",
+            "lastName": "Lovelace",
+            "email": "ada@x.com",
+            "companyId": "comp-1",
+            "companyName": "Sesame"
+          },
+          {
+            "id": "emp-2",
+            "firstName": "Ada",
+            "lastName": "Lovelace",
+            "email": "ada@x.com",
+            "companyId": "comp-2",
+            "companyName": "Acme"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.login.production.region-lowercased-in-subdomain",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "region": "MX1"
+          }
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": "t"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "emp-1",
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "email": "notif@x.com",
+              "userEmail": "ada@x.com",
+              "companyId": "comp-1",
+              "companyName": "Sesame",
+              "groupId": "group-xyz",
+              "imageProfileURL": "https://cdn/a.jpg"
+            },
+            {
+              "id": "emp-2",
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "userEmail": "ada@x.com",
+              "companyId": "comp-2",
+              "companyName": "Acme"
+            },
+            {
+              "id": "adviser-9",
+              "type": "adviser"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://login.sesametime.com/private/login-finder/v1/pre-login"
+        },
+        {
+          "url": "https://back-mx1.sesametime.com/api/v3/security/login"
+        },
+        {
+          "url": "https://back-mx1.sesametime.com/api/v3/security/me"
+        }
+      ],
+      "result": {
+        "token": "t",
+        "region": "MX1",
+        "employeeId": "emp-1",
+        "companyId": "comp-1",
+        "sdkConfig": {
+          "token": "t",
+          "region": "MX1",
+          "companyId": "comp-1",
+          "employeeId": "emp-1",
+          "environment": "production"
+        },
+        "employee": {
+          "id": "emp-1",
+          "firstName": "Ada",
+          "lastName": "Lovelace",
+          "email": "ada@x.com",
+          "companyId": "comp-1",
+          "companyName": "Sesame"
+        },
+        "employees": [
+          {
+            "id": "emp-1",
+            "firstName": "Ada",
+            "lastName": "Lovelace",
+            "email": "ada@x.com",
+            "companyId": "comp-1",
+            "companyName": "Sesame"
+          },
+          {
+            "id": "emp-2",
+            "firstName": "Ada",
+            "lastName": "Lovelace",
+            "email": "ada@x.com",
+            "companyId": "comp-2",
+            "companyName": "Acme"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.login.production.sdk-instance",
+    "js": {
+      "call": "SesameSDK.login",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw"
+        }
+      ]
+    },
+    "py": {
+      "call": "SesameSDK.login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "region": "EU1"
+          }
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": "token-prod"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "emp-1",
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "email": "notif@x.com",
+              "userEmail": "ada@x.com",
+              "companyId": "comp-1",
+              "companyName": "Sesame",
+              "groupId": "group-xyz",
+              "imageProfileURL": "https://cdn/a.jpg"
+            },
+            {
+              "id": "emp-2",
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "userEmail": "ada@x.com",
+              "companyId": "comp-2",
+              "companyName": "Acme"
+            },
+            {
+              "id": "adviser-9",
+              "type": "adviser"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://login.sesametime.com/private/login-finder/v1/pre-login"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/api/v3/security/login"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/api/v3/security/me"
+        }
+      ],
+      "result": "$SesameSDK"
+    }
+  },
+  {
+    "id": "core.login.production.legacy-nested-me-shape",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "region": "EU1"
+          }
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": "t"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employee": {
+                "id": "emp-1",
+                "fullName": {
+                  "firstName": "Ana",
+                  "lastName": "García"
+                },
+                "email": {
+                  "value": "ana@x.com"
+                },
+                "companyView": {
+                  "id": "company-1",
+                  "name": "ACME"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "result": {
+        "token": "t",
+        "region": "EU1",
+        "employeeId": "emp-1",
+        "companyId": "company-1",
+        "sdkConfig": {
+          "token": "t",
+          "region": "EU1",
+          "companyId": "company-1",
+          "employeeId": "emp-1",
+          "environment": "production"
+        },
+        "employee": {
+          "id": "emp-1",
+          "firstName": "Ana",
+          "lastName": "García",
+          "email": "ana@x.com",
+          "companyId": "company-1",
+          "companyName": "ACME"
+        },
+        "employees": [
+          {
+            "id": "emp-1",
+            "firstName": "Ana",
+            "lastName": "García",
+            "email": "ana@x.com",
+            "companyId": "company-1",
+            "companyName": "ACME"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.login.production.group-id-fallback",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "region": "EU1"
+          }
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": "t"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "emp-1",
+            "groupId": "grp-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "result": {
+        "token": "t",
+        "region": "EU1",
+        "employeeId": "emp-1",
+        "companyId": "grp-1",
+        "sdkConfig": {
+          "token": "t",
+          "region": "EU1",
+          "companyId": "grp-1",
+          "employeeId": "emp-1",
+          "environment": "production"
+        },
+        "employee": {
+          "id": "emp-1",
+          "firstName": "",
+          "lastName": "",
+          "email": "",
+          "companyId": "grp-1",
+          "companyName": ""
+        },
+        "employees": [
+          {
+            "id": "emp-1",
+            "firstName": "",
+            "lastName": "",
+            "email": "",
+            "companyId": "grp-1",
+            "companyName": ""
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.login.production.retries-5xx",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ]
+    },
+    "responses": [
+      {
+        "status": 503,
+        "json": {
+          "message": "unavailable"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "region": "EU1"
+          }
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": "t"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "emp-1",
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "email": "notif@x.com",
+              "userEmail": "ada@x.com",
+              "companyId": "comp-1",
+              "companyName": "Sesame",
+              "groupId": "group-xyz",
+              "imageProfileURL": "https://cdn/a.jpg"
+            },
+            {
+              "id": "emp-2",
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "userEmail": "ada@x.com",
+              "companyId": "comp-2",
+              "companyName": "Acme"
+            },
+            {
+              "id": "adviser-9",
+              "type": "adviser"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://login.sesametime.com/private/login-finder/v1/pre-login"
+        },
+        {
+          "url": "https://login.sesametime.com/private/login-finder/v1/pre-login"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/api/v3/security/login"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/api/v3/security/me"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.login.production.region-not-found",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://login.sesametime.com/private/login-finder/v1/pre-login"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 400,
+        "message": "Could not determine region for this email"
+      }
+    }
+  },
+  {
+    "id": "core.login.production.invalid-credentials",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "region": "EU1"
+          }
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": ""
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://login.sesametime.com/private/login-finder/v1/pre-login"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/api/v3/security/login"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 401,
+        "message": "Invalid credentials"
+      }
+    }
+  },
+  {
+    "id": "core.login.production.backend-401-not-retried",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "region": "EU1"
+          }
+        }
+      },
+      {
+        "status": 401,
+        "json": {
+          "error": {
+            "message": "Bad credentials"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://login.sesametime.com/private/login-finder/v1/pre-login"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/api/v3/security/login"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 401,
+        "message": "Bad credentials"
+      }
+    }
+  },
+  {
+    "id": "core.login.production.no-employee-identities",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "region": "EU1"
+          }
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": "t"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "adviser-9",
+              "type": "adviser"
+            },
+            {
+              "id": "e",
+              "companyId": ""
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://login.sesametime.com/private/login-finder/v1/pre-login"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/api/v3/security/login"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/api/v3/security/me"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 500,
+        "message": "Could not retrieve employee details"
+      }
+    }
+  },
+  {
+    "id": "core.login.production.invalid-region-subdomain",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "region": "EU1.evil.com"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://login.sesametime.com/private/login-finder/v1/pre-login"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 400,
+        "message": "Invalid subdomain format: back-eu1.evil.com"
+      }
+    }
+  },
+  {
+    "id": "core.login.dev.flow",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "grace@dev.com",
+          "password": "pw",
+          "server": "sq1"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "grace@dev.com",
+        "pw"
+      ],
+      "kwargs": {
+        "server": "sq1"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": "token-dev"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "emp-dev",
+            "firstName": "Grace",
+            "lastName": "Hopper",
+            "email": "grace-notif@dev.com",
+            "userEmail": "grace@dev.com",
+            "companyId": "comp-dev",
+            "companyName": "Dev Co",
+            "groupId": "group-xyz"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-sq1.sesametime.com/api/v3/security/login",
+          "json": {
+            "email": "grace@dev.com",
+            "password": "pw"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://back-sq1.sesametime.com/api/v3/security/me",
+          "headers": {
+            "authorization": "Bearer token-dev"
+          }
+        }
+      ],
+      "result": {
+        "token": "token-dev",
+        "region": "SQ1",
+        "employeeId": "emp-dev",
+        "companyId": "comp-dev",
+        "sdkConfig": {
+          "token": "token-dev",
+          "region": "SQ1",
+          "companyId": "comp-dev",
+          "employeeId": "emp-dev",
+          "environment": "development"
+        },
+        "employee": {
+          "id": "emp-dev",
+          "firstName": "Grace",
+          "lastName": "Hopper",
+          "email": "grace@dev.com",
+          "companyId": "comp-dev",
+          "companyName": "Dev Co"
+        },
+        "employees": [
+          {
+            "id": "emp-dev",
+            "firstName": "Grace",
+            "lastName": "Hopper",
+            "email": "grace@dev.com",
+            "companyId": "comp-dev",
+            "companyName": "Dev Co"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.login.dev.back-prefix-and-case",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw",
+          "server": "BACK-Sq7"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ],
+      "kwargs": {
+        "server": "BACK-Sq7"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": "t"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "emp-dev",
+            "firstName": "Grace",
+            "lastName": "Hopper",
+            "email": "grace-notif@dev.com",
+            "userEmail": "grace@dev.com",
+            "companyId": "comp-dev",
+            "companyName": "Dev Co",
+            "groupId": "group-xyz"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-sq7.sesametime.com/api/v3/security/login"
+        },
+        {
+          "url": "https://back-sq7.sesametime.com/api/v3/security/me"
+        }
+      ],
+      "result": {
+        "token": "t",
+        "region": "SQ7",
+        "employeeId": "emp-dev",
+        "companyId": "comp-dev",
+        "sdkConfig": {
+          "token": "t",
+          "region": "SQ7",
+          "companyId": "comp-dev",
+          "employeeId": "emp-dev",
+          "environment": "development"
+        },
+        "employee": {
+          "id": "emp-dev",
+          "firstName": "Grace",
+          "lastName": "Hopper",
+          "email": "grace@dev.com",
+          "companyId": "comp-dev",
+          "companyName": "Dev Co"
+        },
+        "employees": [
+          {
+            "id": "emp-dev",
+            "firstName": "Grace",
+            "lastName": "Hopper",
+            "email": "grace@dev.com",
+            "companyId": "comp-dev",
+            "companyName": "Dev Co"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.login.dev.sdk-instance",
+    "js": {
+      "call": "SesameSDK.login",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw",
+          "server": "sq2"
+        }
+      ]
+    },
+    "py": {
+      "call": "SesameSDK.login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ],
+      "kwargs": {
+        "server": "sq2"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": "t"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "emp-dev",
+            "firstName": "Grace",
+            "lastName": "Hopper",
+            "email": "grace-notif@dev.com",
+            "userEmail": "grace@dev.com",
+            "companyId": "comp-dev",
+            "companyName": "Dev Co",
+            "groupId": "group-xyz"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-sq2.sesametime.com/api/v3/security/login"
+        },
+        {
+          "url": "https://back-sq2.sesametime.com/api/v3/security/me"
+        }
+      ],
+      "result": "$SesameSDK"
+    }
+  },
+  {
+    "id": "core.login.dev.rejects-production-server",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw",
+          "server": "eu1"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ],
+      "kwargs": {
+        "server": "eu1"
+      }
+    },
+    "expect": {
+      "requests": [],
+      "error": {
+        "name": "SesameApiError",
+        "status": 400,
+        "message": "Invalid dev server \"eu1\" — expected sq1..sq13."
+      }
+    }
+  },
+  {
+    "id": "core.login.dev.rejects-trailing-newline",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw",
+          "server": "sq1\n"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ],
+      "kwargs": {
+        "server": "sq1\n"
+      }
+    },
+    "expect": {
+      "requests": [],
+      "error": {
+        "name": "SesameApiError",
+        "status": 400,
+        "message": "Invalid dev server \"sq1\n\" — expected sq1..sq13."
+      }
+    }
+  },
+  {
+    "id": "core.login.dev.empty-server-is-production",
+    "js": {
+      "call": "module.directLogin",
+      "args": [
+        {
+          "email": "ada@x.com",
+          "password": "pw",
+          "server": ""
+        }
+      ]
+    },
+    "py": {
+      "call": "module.direct_login",
+      "args": [
+        "ada@x.com",
+        "pw"
+      ],
+      "kwargs": {
+        "server": ""
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "region": "EU1"
+          }
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": "t"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "emp-1",
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "email": "notif@x.com",
+              "userEmail": "ada@x.com",
+              "companyId": "comp-1",
+              "companyName": "Sesame",
+              "groupId": "group-xyz",
+              "imageProfileURL": "https://cdn/a.jpg"
+            },
+            {
+              "id": "emp-2",
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "userEmail": "ada@x.com",
+              "companyId": "comp-2",
+              "companyName": "Acme"
+            },
+            {
+              "id": "adviser-9",
+              "type": "adviser"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://login.sesametime.com/private/login-finder/v1/pre-login"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/api/v3/security/login"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/api/v3/security/me"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.autologin.flow",
+    "js": {
+      "call": "module.verifyAutoLoginToken",
+      "args": [
+        {
+          "token": "single-use",
+          "region": "back-eu1"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.verify_auto_login_token",
+      "args": [
+        "single-use",
+        "back-eu1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": "user-token"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "emp-1",
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "email": "notif@x.com",
+              "userEmail": "ada@x.com",
+              "companyId": "comp-1",
+              "companyName": "Sesame",
+              "groupId": "group-xyz",
+              "imageProfileURL": "https://cdn/a.jpg"
+            },
+            {
+              "id": "emp-2",
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "userEmail": "ada@x.com",
+              "companyId": "comp-2",
+              "companyName": "Acme"
+            },
+            {
+              "id": "adviser-9",
+              "type": "adviser"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/external-app/v1/verify-token",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json",
+            "csid": null,
+            "esid": null,
+            "authorization": null
+          },
+          "json": {
+            "token": "single-use"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/security/me",
+          "headers": {
+            "accept": "application/json",
+            "content-type": "application/json",
+            "csid": null,
+            "esid": null,
+            "authorization": "Bearer user-token"
+          },
+          "json": null
+        }
+      ],
+      "result": {
+        "token": "user-token",
+        "region": "EU1",
+        "employeeId": "emp-1",
+        "companyId": "comp-1",
+        "sdkConfig": {
+          "token": "user-token",
+          "region": "EU1",
+          "companyId": "comp-1",
+          "employeeId": "emp-1"
+        },
+        "profile": {
+          "id": "emp-1",
+          "firstName": "Ada",
+          "lastName": "Lovelace",
+          "email": "ada@x.com",
+          "companyId": "comp-1",
+          "imageProfileURL": "https://cdn/a.jpg"
+        }
+      }
+    }
+  },
+  {
+    "id": "core.autologin.mobile-backend",
+    "js": {
+      "call": "module.verifyAutoLoginToken",
+      "args": [
+        {
+          "token": "tok",
+          "region": "back-mobile-eu1"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.verify_auto_login_token",
+      "args": [
+        "tok",
+        "back-mobile-eu1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": "user-token"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "emp-1",
+              "userId": "account-1",
+              "firstName": "Ana",
+              "lastName": "García",
+              "email": "ana@company.com",
+              "groupId": "company-1",
+              "imageProfileURL": null
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-mobile-eu1.sesametime.com/private/external-app/v1/verify-token"
+        },
+        {
+          "url": "https://back-mobile-eu1.sesametime.com/api/v3/security/me"
+        }
+      ],
+      "result": {
+        "token": "user-token",
+        "region": "MOBILE-EU1",
+        "employeeId": "emp-1",
+        "companyId": "company-1",
+        "sdkConfig": {
+          "token": "user-token",
+          "region": "MOBILE-EU1",
+          "companyId": "company-1",
+          "employeeId": "emp-1"
+        },
+        "profile": {
+          "id": "emp-1",
+          "firstName": "Ana",
+          "lastName": "García",
+          "email": "ana@company.com",
+          "companyId": "company-1",
+          "imageProfileURL": null
+        }
+      }
+    }
+  },
+  {
+    "id": "core.autologin.dev-server",
+    "js": {
+      "call": "module.verifyAutoLoginToken",
+      "args": [
+        {
+          "token": "tok",
+          "region": "back-sq2"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.verify_auto_login_token",
+      "args": [
+        "tok",
+        "back-sq2"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": "t"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "emp-dev",
+            "firstName": "Grace",
+            "lastName": "Hopper",
+            "email": "grace-notif@dev.com",
+            "userEmail": "grace@dev.com",
+            "companyId": "comp-dev",
+            "companyName": "Dev Co",
+            "groupId": "group-xyz"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-sq2.sesametime.com/private/external-app/v1/verify-token"
+        },
+        {
+          "url": "https://back-sq2.sesametime.com/api/v3/security/me"
+        }
+      ],
+      "result": {
+        "token": "t",
+        "region": "SQ2",
+        "employeeId": "emp-dev",
+        "companyId": "comp-dev",
+        "sdkConfig": {
+          "token": "t",
+          "region": "SQ2",
+          "companyId": "comp-dev",
+          "employeeId": "emp-dev"
+        },
+        "profile": {
+          "id": "emp-dev",
+          "firstName": "Grace",
+          "lastName": "Hopper",
+          "email": "grace@dev.com",
+          "companyId": "comp-dev",
+          "imageProfileURL": null
+        }
+      }
+    }
+  },
+  {
+    "id": "core.autologin.sdk-instance",
+    "js": {
+      "call": "SesameSDK.autoLogin",
+      "args": [
+        {
+          "token": "tok",
+          "region": "back-eu1"
+        }
+      ]
+    },
+    "py": {
+      "call": "SesameSDK.auto_login",
+      "args": [
+        "tok",
+        "back-eu1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": "t"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "emp-1",
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "email": "notif@x.com",
+              "userEmail": "ada@x.com",
+              "companyId": "comp-1",
+              "companyName": "Sesame",
+              "groupId": "group-xyz",
+              "imageProfileURL": "https://cdn/a.jpg"
+            },
+            {
+              "id": "emp-2",
+              "firstName": "Ada",
+              "lastName": "Lovelace",
+              "userEmail": "ada@x.com",
+              "companyId": "comp-2",
+              "companyName": "Acme"
+            },
+            {
+              "id": "adviser-9",
+              "type": "adviser"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/external-app/v1/verify-token"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/api/v3/security/me"
+        }
+      ],
+      "result": "$SesameSDK"
+    }
+  },
+  {
+    "id": "core.autologin.first-profile-without-company",
+    "js": {
+      "call": "module.verifyAutoLoginToken",
+      "args": [
+        {
+          "token": "tok",
+          "region": "back-eu1"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.verify_auto_login_token",
+      "args": [
+        "tok",
+        "back-eu1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": "t"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "adviser-9",
+              "type": "adviser"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "result": {
+        "token": "t",
+        "region": "EU1",
+        "employeeId": "adviser-9",
+        "companyId": "",
+        "sdkConfig": {
+          "token": "t",
+          "region": "EU1",
+          "companyId": "",
+          "employeeId": "adviser-9"
+        },
+        "profile": {
+          "id": "adviser-9",
+          "firstName": "",
+          "lastName": "",
+          "email": "",
+          "companyId": "",
+          "imageProfileURL": null
+        }
+      }
+    }
+  },
+  {
+    "id": "core.autologin.verification-failed",
+    "js": {
+      "call": "module.verifyAutoLoginToken",
+      "args": [
+        {
+          "token": "tok",
+          "region": "back-eu1"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.verify_auto_login_token",
+      "args": [
+        "tok",
+        "back-eu1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": null
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/external-app/v1/verify-token"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 401,
+        "message": "Token verification failed"
+      }
+    }
+  },
+  {
+    "id": "core.autologin.no-profile",
+    "js": {
+      "call": "module.verifyAutoLoginToken",
+      "args": [
+        {
+          "token": "tok",
+          "region": "back-eu1"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.verify_auto_login_token",
+      "args": [
+        "tok",
+        "back-eu1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": "t"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "type": "adviser"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/external-app/v1/verify-token"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/api/v3/security/me"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 500,
+        "message": "Could not retrieve employee profile"
+      }
+    }
+  },
+  {
+    "id": "core.autologin.rejects-bad-subdomain",
+    "js": {
+      "call": "module.verifyAutoLoginToken",
+      "args": [
+        {
+          "token": "tok",
+          "region": "evil.example.com/x"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.verify_auto_login_token",
+      "args": [
+        "tok",
+        "evil.example.com/x"
+      ]
+    },
+    "expect": {
+      "requests": [],
+      "error": {
+        "name": "SesameApiError",
+        "status": 400,
+        "message": "Invalid subdomain format: evil.example.com/x"
+      }
+    }
+  },
+  {
+    "id": "core.autologin.rejects-trailing-newline",
+    "js": {
+      "call": "module.verifyAutoLoginToken",
+      "args": [
+        {
+          "token": "tok",
+          "region": "back-eu1\n"
+        }
+      ]
+    },
+    "py": {
+      "call": "module.verify_auto_login_token",
+      "args": [
+        "tok",
+        "back-eu1\n"
+      ]
+    },
+    "expect": {
+      "requests": [],
+      "error": {
+        "name": "SesameApiError",
+        "status": 400,
+        "message": "Invalid subdomain format: back-eu1\n"
+      }
+    }
+  },
+  {
+    "id": "core.login.dev.with-details",
+    "js": {
+      "call": "SesameSDK.loginWithDetails",
+      "args": [
+        {
+          "email": "grace@dev.com",
+          "password": "pw",
+          "server": "sq5"
+        }
+      ]
+    },
+    "py": {
+      "call": "SesameSDK.login_with_details",
+      "args": [
+        "grace@dev.com",
+        "pw"
+      ],
+      "kwargs": {
+        "server": "sq5"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": "t"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "emp-dev",
+            "firstName": "Grace",
+            "lastName": "Hopper",
+            "userEmail": "grace@dev.com",
+            "companyId": "comp-dev",
+            "companyName": "Dev Co"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-sq5.sesametime.com/api/v3/security/login",
+          "json": {
+            "email": "grace@dev.com",
+            "password": "pw"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://back-sq5.sesametime.com/api/v3/security/me",
+          "headers": {
+            "authorization": "Bearer t"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.autologin.with-details",
+    "js": {
+      "call": "SesameSDK.autoLoginWithDetails",
+      "args": [
+        {
+          "token": "tok",
+          "region": "back-mx1"
+        }
+      ]
+    },
+    "py": {
+      "call": "SesameSDK.auto_login_with_details",
+      "args": [
+        "tok",
+        "back-mx1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": "t"
+        }
+      },
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "emp-dev",
+            "firstName": "Grace",
+            "lastName": "Hopper",
+            "userEmail": "grace@dev.com",
+            "companyId": "comp-dev",
+            "companyName": "Dev Co"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-mx1.sesametime.com/private/external-app/v1/verify-token",
+          "json": {
+            "token": "tok"
+          }
+        },
+        {
+          "method": "GET",
+          "url": "https://back-mx1.sesametime.com/api/v3/security/me",
+          "headers": {
+            "authorization": "Bearer t"
+          }
+        }
+      ]
+    }
+  }
+]

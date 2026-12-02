@@ -1,0 +1,2686 @@
+[
+  {
+    "id": "checks.types.default",
+    "js": {
+      "call": "checks.types",
+      "args": []
+    },
+    "py": {
+      "call": "checks.types"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "ct-1",
+              "name": "Oficina",
+              "companyId": "company-1",
+              "color": "#00f"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/public/schedule/v1/check-types",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": [
+        {
+          "id": "ct-1",
+          "name": "Oficina",
+          "companyId": "company-1",
+          "color": "#00f"
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.types.params",
+    "js": {
+      "call": "checks.types",
+      "args": [
+        {
+          "page": 2,
+          "limit": 10,
+          "active": true
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.types",
+      "kwargs": {
+        "params": {
+          "page": 2,
+          "limit": 10,
+          "active": true
+        }
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": []
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/public/schedule/v1/check-types",
+          "query": [
+            [
+              "page",
+              "2"
+            ],
+            [
+              "limit",
+              "10"
+            ],
+            [
+              "active",
+              "true"
+            ]
+          ],
+          "json": null
+        }
+      ],
+      "result": []
+    }
+  },
+  {
+    "id": "checks.types.forbidden",
+    "js": {
+      "call": "checks.types",
+      "args": []
+    },
+    "py": {
+      "call": "checks.types"
+    },
+    "responses": [
+      {
+        "status": 403,
+        "json": {
+          "message": "Forbidden"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/public/schedule/v1/check-types",
+          "query": [],
+          "json": null
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 403
+      }
+    }
+  },
+  {
+    "id": "checks.history.basic",
+    "js": {
+      "call": "checks.history",
+      "args": [
+        {
+          "from": "2026-03-01",
+          "to": "2026-03-31"
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.history",
+      "args": [
+        "2026-03-01",
+        "2026-03-31"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "date": "2026-03-02",
+            "checkIn": "2026-03-02 08:00:00",
+            "checkOut": "2026-03-02 16:00:00",
+            "secondsWorked": 28800,
+            "isRemote": "0",
+            "type": "work",
+            "employeeName": "Ana",
+            "department": "Ops"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": null,
+                "alias": "checkIn",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": null,
+                "alias": "checkOut",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": null,
+                "alias": "secondsWorked",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.is_remote",
+                "aggregate": null,
+                "alias": "isRemote",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-03-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-03-31"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "date",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          },
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          }
+        }
+      ],
+      "result": [
+        {
+          "date": "2026-03-02",
+          "checkIn": "2026-03-02 08:00:00",
+          "checkOut": "2026-03-02 16:00:00",
+          "secondsWorked": 28800,
+          "isRemote": "0",
+          "type": "work",
+          "employeeName": "Ana",
+          "department": "Ops"
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.history.employee_email_paged",
+    "js": {
+      "call": "checks.history",
+      "args": [
+        {
+          "from": "2026-03-01",
+          "to": "2026-03-31",
+          "employee": "ana@x.com",
+          "limit": 10,
+          "offset": 20
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.history",
+      "args": [
+        "2026-03-01",
+        "2026-03-31"
+      ],
+      "kwargs": {
+        "employee": "ana@x.com",
+        "limit": 10,
+        "offset": 20
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": null,
+                "alias": "checkIn",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": null,
+                "alias": "checkOut",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": null,
+                "alias": "secondsWorked",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.is_remote",
+                "aggregate": null,
+                "alias": "isRemote",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.email",
+                "operator": "=",
+                "value": "ana@x.com"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-03-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-03-31"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "date",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 10,
+            "offset": 20,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": []
+    }
+  },
+  {
+    "id": "checks.history.v2_envelope",
+    "js": {
+      "call": "checks.history",
+      "args": [
+        {
+          "from": "2026-03-01",
+          "to": "2026-03-31"
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.history",
+      "args": [
+        "2026-03-01",
+        "2026-03-31"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "date": "2026-03-02",
+              "checkIn": "2026-03-02 08:00:00",
+              "checkOut": "2026-03-02 16:00:00",
+              "secondsWorked": 28800,
+              "isRemote": "0",
+              "type": "work",
+              "employeeName": "Ana",
+              "department": "Ops"
+            }
+          ],
+          "meta": {
+            "total": 1
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": null,
+                "alias": "checkIn",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": null,
+                "alias": "checkOut",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": null,
+                "alias": "secondsWorked",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.is_remote",
+                "aggregate": null,
+                "alias": "isRemote",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-03-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-03-31"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "date",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "date": "2026-03-02",
+          "checkIn": "2026-03-02 08:00:00",
+          "checkOut": "2026-03-02 16:00:00",
+          "secondsWorked": 28800,
+          "isRemote": "0",
+          "type": "work",
+          "employeeName": "Ana",
+          "department": "Ops"
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.today.default",
+    "js": {
+      "call": "checks.today",
+      "args": []
+    },
+    "py": {
+      "call": "checks.today"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": null,
+                "alias": "checkIn",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": null,
+                "alias": "checkOut",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": null,
+                "alias": "secondsWorked",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.is_remote",
+                "aggregate": null,
+                "alias": "isRemote",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "operation": "TODAY"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "date",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": []
+    }
+  },
+  {
+    "id": "checks.today.employee",
+    "js": {
+      "call": "checks.today",
+      "args": [
+        {
+          "employee": "antonio",
+          "limit": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.today",
+      "kwargs": {
+        "employee": "antonio",
+        "limit": 5
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": null,
+                "alias": "checkIn",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": null,
+                "alias": "checkOut",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": null,
+                "alias": "secondsWorked",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.is_remote",
+                "aggregate": null,
+                "alias": "isRemote",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%antonio%"
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "operation": "TODAY"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "date",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 5,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.this_week.default",
+    "js": {
+      "call": "checks.thisWeek",
+      "args": []
+    },
+    "py": {
+      "call": "checks.this_week"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": null,
+                "alias": "checkIn",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": null,
+                "alias": "checkOut",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": null,
+                "alias": "secondsWorked",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.is_remote",
+                "aggregate": null,
+                "alias": "isRemote",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "operation": "THIS_WEEK"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "date",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.this_month.default",
+    "js": {
+      "call": "checks.thisMonth",
+      "args": [
+        {
+          "offset": 250
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.this_month",
+      "kwargs": {
+        "offset": 250
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": null,
+                "alias": "checkIn",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": null,
+                "alias": "checkOut",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": null,
+                "alias": "secondsWorked",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.is_remote",
+                "aggregate": null,
+                "alias": "isRemote",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "operation": "THIS_MONTH"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "date",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 250,
+            "offset": 250,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.remote_only.basic",
+    "js": {
+      "call": "checks.remoteOnly",
+      "args": [
+        {
+          "from": "2026-03-01",
+          "to": "2026-03-31"
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.remote_only",
+      "args": [
+        "2026-03-01",
+        "2026-03-31"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": null,
+                "alias": "checkIn",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": null,
+                "alias": "checkOut",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": null,
+                "alias": "secondsWorked",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.is_remote",
+                "aggregate": null,
+                "alias": "isRemote",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.is_remote",
+                "operator": "=",
+                "value": "1"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-03-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-03-31"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "date",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.open_checks.default",
+    "js": {
+      "call": "checks.openChecks",
+      "args": []
+    },
+    "py": {
+      "call": "checks.open_checks"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": null,
+                "alias": "checkIn",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": null,
+                "alias": "checkOut",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": null,
+                "alias": "secondsWorked",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.is_remote",
+                "aggregate": null,
+                "alias": "isRemote",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.opened",
+                "operator": "=",
+                "value": "1"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "date",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.hours_by_employee.basic",
+    "js": {
+      "call": "checks.hoursByEmployee",
+      "args": [
+        {
+          "from": "2026-03-01",
+          "to": "2026-03-31"
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.hours_by_employee",
+      "args": [
+        "2026-03-01",
+        "2026-03-31"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "group": "Ana",
+            "totalSeconds": 3600,
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": "SUM",
+                "alias": "totalSeconds",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-03-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-03-31"
+              }
+            ],
+            "group_by": [
+              "core_context_employee.name"
+            ],
+            "order_by": [
+              {
+                "field": "totalSeconds",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "group": "Ana",
+          "totalSeconds": 3600,
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.hours_by_employee.limit_employee",
+    "js": {
+      "call": "checks.hoursByEmployee",
+      "args": [
+        {
+          "from": "2026-03-01",
+          "to": "2026-03-31",
+          "employee": "ana",
+          "limit": 10
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.hours_by_employee",
+      "args": [
+        "2026-03-01",
+        "2026-03-31"
+      ],
+      "kwargs": {
+        "employee": "ana",
+        "limit": 10
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": "SUM",
+                "alias": "totalSeconds",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%ana%"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-03-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-03-31"
+              }
+            ],
+            "group_by": [
+              "core_context_employee.name"
+            ],
+            "order_by": [
+              {
+                "field": "totalSeconds",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 10,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.hours_by_department.basic",
+    "js": {
+      "call": "checks.hoursByDepartment",
+      "args": [
+        {
+          "from": "2026-03-01",
+          "to": "2026-03-31"
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.hours_by_department",
+      "args": [
+        "2026-03-01",
+        "2026-03-31"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": "SUM",
+                "alias": "totalSeconds",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-03-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-03-31"
+              }
+            ],
+            "group_by": [
+              "core_context_department.name"
+            ],
+            "order_by": [
+              {
+                "field": "totalSeconds",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.total_hours.basic",
+    "js": {
+      "call": "checks.totalHours",
+      "args": [
+        {
+          "from": "2026-03-01",
+          "to": "2026-03-31",
+          "employee": "ana"
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.total_hours",
+      "args": [
+        "2026-03-01",
+        "2026-03-31"
+      ],
+      "kwargs": {
+        "employee": "ana"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "totalSeconds": 7200,
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": "SUM",
+                "alias": "totalSeconds",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%ana%"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-03-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-03-31"
+              }
+            ],
+            "group_by": [],
+            "order_by": [],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "totalSeconds": 7200,
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.my_requests.default",
+    "js": {
+      "call": "checks.myRequests",
+      "args": []
+    },
+    "py": {
+      "call": "checks.my_requests"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "status": "pending",
+            "type": "work",
+            "comment": "olvido",
+            "createdAt": "2026-03-02"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check_request",
+            "select": [
+              {
+                "field": "schedule_context_check_request.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check_request.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check_request.comment",
+                "aggregate": null,
+                "alias": "comment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check_request.created_at",
+                "aggregate": null,
+                "alias": "createdAt",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check_request.status",
+                "operator": "=",
+                "value": "pending"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "schedule_context_check_request.created_at",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "status": "pending",
+          "type": "work",
+          "comment": "olvido",
+          "createdAt": "2026-03-02"
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.my_requests.paged",
+    "js": {
+      "call": "checks.myRequests",
+      "args": [
+        {
+          "employee": "ana",
+          "limit": 5,
+          "offset": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.my_requests",
+      "kwargs": {
+        "employee": "ana",
+        "limit": 5,
+        "offset": 5
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check_request",
+            "select": [
+              {
+                "field": "schedule_context_check_request.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check_request.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check_request.comment",
+                "aggregate": null,
+                "alias": "comment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check_request.created_at",
+                "aggregate": null,
+                "alias": "createdAt",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%ana%"
+              },
+              {
+                "field": "schedule_context_check_request.status",
+                "operator": "=",
+                "value": "pending"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "schedule_context_check_request.created_at",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 5,
+            "offset": 5,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.clock_in.default",
+    "js": {
+      "call": "checks.clockIn",
+      "args": []
+    },
+    "py": {
+      "call": "checks.clock_in"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "check-1",
+            "employeeId": "employee-1",
+            "checkType": "work",
+            "checkTypeCollectionId": null,
+            "checkIn": {
+              "online": true,
+              "canEdit": true,
+              "coordinates": {
+                "latitude": 39.47,
+                "longitude": -0.37
+              },
+              "date": "2026-07-15T08:00:00+02:00",
+              "deviceId": null,
+              "deviceName": null,
+              "insideOffice": false,
+              "ip": "10.0.0.1",
+              "isSuprema": false,
+              "locationId": null,
+              "locationName": null,
+              "officeId": null,
+              "officeName": null,
+              "origin": "web",
+              "performedByEmployeeId": null,
+              "performedByEmployeeImageProfile": null,
+              "performedByEmployeeName": null,
+              "realDate": null,
+              "timezone": "Europe/Madrid"
+            },
+            "checkOut": null,
+            "accumulatedSeconds": 0,
+            "date": "2026-07-15",
+            "isRemote": false,
+            "isRemunerated": true,
+            "canDelete": true,
+            "canEditCheckInORCheckOut": true,
+            "hasDocument": false,
+            "hasSupremaCheckInOrCheckOut": false,
+            "workBreakId": null,
+            "workBreak": null,
+            "workCheckType": null,
+            "checkTypeCollection": null,
+            "incidence": null,
+            "incidences": [],
+            "metadata": null,
+            "nonRemuneratedSeconds": null,
+            "remuneratedSeconds": null,
+            "createdAt": "2026-07-15T08:00:00+02:00",
+            "updatedAt": "2026-07-15T08:00:00+02:00",
+            "deletedAt": null,
+            "workStatus": "online",
+            "computedHourStat": {
+              "secondsWorked": 0
+            },
+            "unknownField": "kept"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees/employee-1/check-in",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "origin": "web",
+            "coordinates": {
+              "latitude": 0.0001,
+              "longitude": 0.0001
+            }
+          }
+        }
+      ],
+      "result": {
+        "id": "check-1",
+        "employeeId": "employee-1",
+        "checkType": "work",
+        "checkTypeCollectionId": null,
+        "checkIn": {
+          "online": true,
+          "canEdit": true,
+          "coordinates": {
+            "latitude": 39.47,
+            "longitude": -0.37
+          },
+          "date": "2026-07-15T08:00:00+02:00",
+          "deviceId": null,
+          "deviceName": null,
+          "insideOffice": false,
+          "ip": "10.0.0.1",
+          "isSuprema": false,
+          "locationId": null,
+          "locationName": null,
+          "officeId": null,
+          "officeName": null,
+          "origin": "web",
+          "performedByEmployeeId": null,
+          "performedByEmployeeImageProfile": null,
+          "performedByEmployeeName": null,
+          "realDate": null,
+          "timezone": "Europe/Madrid"
+        },
+        "checkOut": null,
+        "accumulatedSeconds": 0,
+        "date": "2026-07-15",
+        "isRemote": false,
+        "isRemunerated": true,
+        "canDelete": true,
+        "canEditCheckInORCheckOut": true,
+        "hasDocument": false,
+        "hasSupremaCheckInOrCheckOut": false,
+        "workBreakId": null,
+        "workBreak": null,
+        "workCheckType": null,
+        "checkTypeCollection": null,
+        "incidence": null,
+        "incidences": [],
+        "metadata": null,
+        "nonRemuneratedSeconds": null,
+        "remuneratedSeconds": null,
+        "createdAt": "2026-07-15T08:00:00+02:00",
+        "updatedAt": "2026-07-15T08:00:00+02:00",
+        "deletedAt": null,
+        "workStatus": "online",
+        "computedHourStat": {
+          "secondsWorked": 0
+        },
+        "unknownField": "kept"
+      }
+    }
+  },
+  {
+    "id": "checks.clock_in.coordinates",
+    "js": {
+      "call": "checks.clockIn",
+      "args": [
+        {
+          "latitude": 39.47,
+          "longitude": -0.37
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.clock_in",
+      "args": [
+        {
+          "latitude": 39.47,
+          "longitude": -0.37
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "check-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees/employee-1/check-in",
+          "query": [],
+          "json": {
+            "origin": "web",
+            "coordinates": {
+              "latitude": 39.47,
+              "longitude": -0.37
+            }
+          }
+        }
+      ],
+      "result": {
+        "id": "check-1"
+      }
+    }
+  },
+  {
+    "id": "checks.clock_in.api_error",
+    "js": {
+      "call": "checks.clockIn",
+      "args": []
+    },
+    "py": {
+      "call": "checks.clock_in"
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "message": "Already checked in"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees/employee-1/check-in",
+          "query": [],
+          "json": {
+            "origin": "web",
+            "coordinates": {
+              "latitude": 0.0001,
+              "longitude": 0.0001
+            }
+          }
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422
+      }
+    }
+  },
+  {
+    "id": "checks.clock_out.default",
+    "js": {
+      "call": "checks.clockOut",
+      "args": []
+    },
+    "py": {
+      "call": "checks.clock_out"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "check-1",
+            "checkOut": {
+              "online": true,
+              "canEdit": true,
+              "coordinates": {
+                "latitude": 39.47,
+                "longitude": -0.37
+              },
+              "date": "2026-07-15T08:00:00+02:00",
+              "deviceId": null,
+              "deviceName": null,
+              "insideOffice": false,
+              "ip": "10.0.0.1",
+              "isSuprema": false,
+              "locationId": null,
+              "locationName": null,
+              "officeId": null,
+              "officeName": null,
+              "origin": "web",
+              "performedByEmployeeId": null,
+              "performedByEmployeeImageProfile": null,
+              "performedByEmployeeName": null,
+              "realDate": null,
+              "timezone": "Europe/Madrid"
+            },
+            "accumulatedSeconds": 28800
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees/employee-1/check-out",
+          "query": [],
+          "json": {
+            "origin": "web",
+            "coordinates": {
+              "latitude": 0.0001,
+              "longitude": 0.0001
+            }
+          }
+        }
+      ],
+      "result": {
+        "id": "check-1",
+        "checkOut": {
+          "online": true,
+          "canEdit": true,
+          "coordinates": {
+            "latitude": 39.47,
+            "longitude": -0.37
+          },
+          "date": "2026-07-15T08:00:00+02:00",
+          "deviceId": null,
+          "deviceName": null,
+          "insideOffice": false,
+          "ip": "10.0.0.1",
+          "isSuprema": false,
+          "locationId": null,
+          "locationName": null,
+          "officeId": null,
+          "officeName": null,
+          "origin": "web",
+          "performedByEmployeeId": null,
+          "performedByEmployeeImageProfile": null,
+          "performedByEmployeeName": null,
+          "realDate": null,
+          "timezone": "Europe/Madrid"
+        },
+        "accumulatedSeconds": 28800
+      }
+    }
+  },
+  {
+    "id": "checks.breaks.basic",
+    "js": {
+      "call": "checks.breaks",
+      "args": []
+    },
+    "py": {
+      "call": "checks.breaks"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "wb-1",
+              "name": "Comida",
+              "icon": "food",
+              "breakMinutes": 60,
+              "remunerated": false,
+              "active": true
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees/employee-1/work-breaks",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": [
+        {
+          "id": "wb-1",
+          "name": "Comida",
+          "icon": "food",
+          "breakMinutes": 60,
+          "remunerated": false,
+          "active": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.pause.default",
+    "js": {
+      "call": "checks.pause",
+      "args": [
+        "break-123"
+      ]
+    },
+    "py": {
+      "call": "checks.pause",
+      "args": [
+        "break-123"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "check-2",
+            "checkType": "pause",
+            "workBreakId": "break-123"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees/employee-1/pause",
+          "query": [],
+          "json": {
+            "origin": "web",
+            "workBreakId": "break-123",
+            "coordinates": {
+              "latitude": 0.0001,
+              "longitude": 0.0001
+            }
+          }
+        }
+      ],
+      "result": {
+        "id": "check-2",
+        "checkType": "pause",
+        "workBreakId": "break-123"
+      }
+    }
+  },
+  {
+    "id": "checks.pause.coordinates",
+    "js": {
+      "call": "checks.pause",
+      "args": [
+        "break-123",
+        {
+          "latitude": 40.4,
+          "longitude": -3.7
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.pause",
+      "args": [
+        "break-123",
+        {
+          "latitude": 40.4,
+          "longitude": -3.7
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "check-2"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees/employee-1/pause",
+          "query": [],
+          "json": {
+            "origin": "web",
+            "workBreakId": "break-123",
+            "coordinates": {
+              "latitude": 40.4,
+              "longitude": -3.7
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.request_create.work",
+    "js": {
+      "call": "checks.requestCreate",
+      "args": [
+        {
+          "checkIn": "2026-03-25T08:00:00Z"
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.request_create",
+      "kwargs": {
+        "check_in": "2026-03-25T08:00:00Z"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "req-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/check-request-for-create",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "employeeId": "employee-1",
+            "type": "work",
+            "checkIn": {
+              "date": 1774425600,
+              "origin": "request",
+              "timezone": "Europe/Madrid"
+            }
+          }
+        }
+      ],
+      "result": {
+        "id": "req-1"
+      }
+    }
+  },
+  {
+    "id": "checks.request_create.local_time",
+    "js": {
+      "call": "checks.requestCreate",
+      "args": [
+        {
+          "checkIn": "2026-03-25 08:00",
+          "checkOut": "2026-03-25 16:30:15",
+          "comment": "olvido"
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.request_create",
+      "kwargs": {
+        "check_in": "2026-03-25 08:00",
+        "check_out": "2026-03-25 16:30:15",
+        "comment": "olvido"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "req-2"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/check-request-for-create",
+          "query": [],
+          "json": {
+            "employeeId": "employee-1",
+            "type": "work",
+            "checkIn": {
+              "date": 1774425600,
+              "origin": "request",
+              "timezone": "Europe/Madrid"
+            },
+            "checkOut": {
+              "date": 1774456215,
+              "origin": "request",
+              "timezone": "Europe/Madrid"
+            },
+            "comment": "olvido"
+          }
+        }
+      ],
+      "result": {
+        "id": "req-2"
+      }
+    }
+  },
+  {
+    "id": "checks.request_create.pause",
+    "js": {
+      "call": "checks.requestCreate",
+      "args": [
+        {
+          "checkIn": "2026-03-25T13:00:00+01:00",
+          "checkOut": "2026-03-25T14:00:00+01:00",
+          "type": "pause",
+          "workBreakId": "break-xyz"
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.request_create",
+      "kwargs": {
+        "check_in": "2026-03-25T13:00:00+01:00",
+        "check_out": "2026-03-25T14:00:00+01:00",
+        "type": "pause",
+        "work_break_id": "break-xyz"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "req-3"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/check-request-for-create",
+          "query": [],
+          "json": {
+            "employeeId": "employee-1",
+            "type": "pause",
+            "checkIn": {
+              "date": 1774440000,
+              "origin": "request",
+              "timezone": "Europe/Madrid"
+            },
+            "checkOut": {
+              "date": 1774443600,
+              "origin": "request",
+              "timezone": "Europe/Madrid"
+            },
+            "workBreakId": "break-xyz"
+          }
+        }
+      ],
+      "result": {
+        "id": "req-3"
+      }
+    }
+  },
+  {
+    "id": "checks.request_create.date_only_is_utc",
+    "js": {
+      "call": "checks.requestCreate",
+      "args": [
+        {
+          "checkIn": "2026-03-25"
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.request_create",
+      "kwargs": {
+        "check_in": "2026-03-25"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "req-4"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/check-request-for-create",
+          "query": [],
+          "json": {
+            "employeeId": "employee-1",
+            "type": "work",
+            "checkIn": {
+              "date": 1774396800,
+              "origin": "request",
+              "timezone": "Europe/Madrid"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks.request_edit.default",
+    "js": {
+      "call": "checks.requestEdit",
+      "args": [
+        "check-1",
+        {
+          "checkIn": "2026-03-25T08:00:00Z"
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.request_edit",
+      "args": [
+        "check-1"
+      ],
+      "kwargs": {
+        "check_in": "2026-03-25T08:00:00Z"
+      }
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/check-request-for-update",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "employeeId": "employee-1",
+            "checkId": "check-1",
+            "checkType": "work",
+            "checkIn": {
+              "date": 1774425600,
+              "origin": "request",
+              "timezone": "Europe/Madrid"
+            }
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "checks.request_edit.pause",
+    "js": {
+      "call": "checks.requestEdit",
+      "args": [
+        "check-1",
+        {
+          "checkIn": "2026-03-25T13:00:00Z",
+          "checkOut": "2026-03-25T13:30:00Z",
+          "comment": "pausa",
+          "type": "pause",
+          "workBreakId": "break-xyz"
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.request_edit",
+      "args": [
+        "check-1"
+      ],
+      "kwargs": {
+        "check_in": "2026-03-25T13:00:00Z",
+        "check_out": "2026-03-25T13:30:00Z",
+        "comment": "pausa",
+        "type": "pause",
+        "work_break_id": "break-xyz"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/check-request-for-update",
+          "query": [],
+          "json": {
+            "employeeId": "employee-1",
+            "checkId": "check-1",
+            "checkType": "pause",
+            "workBreakId": "break-xyz",
+            "checkIn": {
+              "date": 1774443600,
+              "origin": "request",
+              "timezone": "Europe/Madrid"
+            },
+            "checkOut": {
+              "date": 1774445400,
+              "origin": "request",
+              "timezone": "Europe/Madrid"
+            },
+            "comment": "pausa"
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "checks.request_delete.comment",
+    "js": {
+      "call": "checks.requestDelete",
+      "args": [
+        "check-1",
+        "wrong entry"
+      ]
+    },
+    "py": {
+      "call": "checks.request_delete",
+      "args": [
+        "check-1",
+        "wrong entry"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/check-request-for-delete",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "employeeId": "employee-1",
+            "checkId": "check-1",
+            "checkType": "work",
+            "comment": "wrong entry"
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "checks.request_delete.no_comment",
+    "js": {
+      "call": "checks.requestDelete",
+      "args": [
+        "check-1"
+      ]
+    },
+    "py": {
+      "call": "checks.request_delete",
+      "args": [
+        "check-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/check-request-for-delete",
+          "query": [],
+          "json": {
+            "employeeId": "employee-1",
+            "checkId": "check-1",
+            "checkType": "work"
+          }
+        }
+      ]
+    }
+  }
+]

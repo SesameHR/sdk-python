@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from datetime import date, timedelta
+import builtins
+from datetime import datetime, timedelta, timezone
 
 from .._base import SesameModel
 from ..bi import BiClient
@@ -52,7 +53,7 @@ class ContractsModule:
         employee: str | None = None,
         limit: int | None = None,
         offset: int | None = None,
-    ) -> list[Contract]:
+    ) -> builtins.list[Contract]:
         """List contracts with optional status filter."""
         where = [*employee_filter(employee)]
         if status:
@@ -70,21 +71,25 @@ class ContractsModule:
         )
         return [Contract.model_validate(row) for row in rows]
 
-    def active(self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None) -> list[Contract]:
+    def active(self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None) -> builtins.list[Contract]:
         """List only active contracts."""
         return self.list(status="active", employee=employee, limit=limit, offset=offset)
 
     def expiring_soon(
         self,
-        days: int,
+        days: float,
         *,
         employee: str | None = None,
         limit: int | None = None,
         offset: int | None = None,
-    ) -> list[Contract]:
-        """Find active contracts expiring within the next N days."""
-        today = date.today()
-        future = today + timedelta(days=days)
+    ) -> builtins.list[Contract]:
+        """Find active contracts expiring within the next N days.
+
+        Both bounds are UTC calendar dates, like the TS `toISOString().slice(0, 10)`.
+        """
+        now = datetime.now(timezone.utc)
+        today = now.date()
+        future = (now + timedelta(days=days)).date()
 
         rows = self._bi.query(
             {
@@ -103,7 +108,7 @@ class ContractsModule:
         )
         return [Contract.model_validate(row) for row in rows]
 
-    def by_type(self, *, employee: str | None = None, limit: int | None = None) -> list[ContractGroupCount]:
+    def by_type(self, *, employee: str | None = None, limit: int | None = None) -> builtins.list[ContractGroupCount]:
         """Count active contracts grouped by contract type."""
         rows = self._bi.query(
             {
@@ -123,7 +128,7 @@ class ContractsModule:
         )
         return [ContractGroupCount.model_validate(row) for row in rows]
 
-    def status_summary(self, *, employee: str | None = None) -> list[ContractGroupCount]:
+    def status_summary(self, *, employee: str | None = None) -> builtins.list[ContractGroupCount]:
         """Count contracts grouped by status (active/terminated/previous)."""
         rows = self._bi.query(
             {

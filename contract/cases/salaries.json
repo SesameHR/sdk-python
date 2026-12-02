@@ -1,0 +1,450 @@
+[
+  {
+    "id": "salaries.roster.default",
+    "js": {
+      "call": "salaries.roster",
+      "args": [
+        {
+          "from": "2026-01-01",
+          "to": "2026-01-31",
+          "period": "monthly",
+          "currency": "EUR"
+        }
+      ]
+    },
+    "py": {
+      "call": "salaries.roster",
+      "args": [
+        "2026-01-01",
+        "2026-01-31"
+      ],
+      "kwargs": {
+        "period": "monthly",
+        "currency": "EUR"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1",
+              "baseSalary": 2000
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/companies/company-1/contracts-for-payroll",
+          "query": [
+            [
+              "from",
+              "2026-01-01"
+            ],
+            [
+              "to",
+              "2026-01-31"
+            ],
+            [
+              "period",
+              "monthly"
+            ],
+            [
+              "currency",
+              "EUR"
+            ]
+          ],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          }
+        }
+      ],
+      "result": [
+        {
+          "employeeId": "e1",
+          "baseSalary": 2000
+        }
+      ]
+    }
+  },
+  {
+    "id": "salaries.roster.companyAndExtra",
+    "js": {
+      "call": "salaries.roster",
+      "args": [
+        {
+          "from": "2026-01-01",
+          "to": "2026-01-31",
+          "period": "monthly",
+          "currency": "EUR",
+          "employeeIds": [
+            "e1",
+            "e2"
+          ],
+          "page": 2
+        },
+        "company-9"
+      ]
+    },
+    "py": {
+      "call": "salaries.roster",
+      "args": [
+        "2026-01-01",
+        "2026-01-31"
+      ],
+      "kwargs": {
+        "period": "monthly",
+        "currency": "EUR",
+        "company_id": "company-9",
+        "params": {
+          "employeeIds": [
+            "e1",
+            "e2"
+          ],
+          "page": 2
+        }
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/companies/company-9/contracts-for-payroll",
+          "query": [
+            [
+              "from",
+              "2026-01-01"
+            ],
+            [
+              "to",
+              "2026-01-31"
+            ],
+            [
+              "period",
+              "monthly"
+            ],
+            [
+              "currency",
+              "EUR"
+            ],
+            [
+              "employeeIds[]",
+              "e1"
+            ],
+            [
+              "employeeIds[]",
+              "e2"
+            ],
+            [
+              "page",
+              "2"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "salaries.history.default",
+    "js": {
+      "call": "salaries.history",
+      "args": []
+    },
+    "py": {
+      "call": "salaries.history"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "s-1",
+              "amount": 30000
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees/employee-1/salaries",
+          "query": []
+        }
+      ],
+      "result": [
+        {
+          "id": "s-1",
+          "amount": 30000
+        }
+      ]
+    }
+  },
+  {
+    "id": "salaries.history.filters",
+    "js": {
+      "call": "salaries.history",
+      "args": [
+        {
+          "startDate": "2026-01-01",
+          "endDate": "2026-06-30",
+          "current": true,
+          "showAllSalaries": false
+        },
+        "emp-3"
+      ]
+    },
+    "py": {
+      "call": "salaries.history",
+      "args": [
+        "emp-3"
+      ],
+      "kwargs": {
+        "start_date": "2026-01-01",
+        "end_date": "2026-06-30",
+        "current": true,
+        "show_all_salaries": false
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees/emp-3/salaries",
+          "query": [
+            [
+              "startDate",
+              "2026-01-01"
+            ],
+            [
+              "endDate",
+              "2026-06-30"
+            ],
+            [
+              "current",
+              "true"
+            ],
+            [
+              "showAllSalaries",
+              "false"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "salaries.current.default",
+    "js": {
+      "call": "salaries.current",
+      "args": []
+    },
+    "py": {
+      "call": "salaries.current"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "amount": 30000,
+            "currency": "EUR"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees/employee-1/current-salary",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": {
+        "amount": 30000,
+        "currency": "EUR"
+      }
+    }
+  },
+  {
+    "id": "salaries.current.explicit",
+    "js": {
+      "call": "salaries.current",
+      "args": [
+        "emp-7"
+      ]
+    },
+    "py": {
+      "call": "salaries.current",
+      "args": [
+        "emp-7"
+      ]
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees/emp-7/current-salary",
+          "query": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "salaries.genderReport.default",
+    "js": {
+      "call": "salaries.genderReport",
+      "args": []
+    },
+    "py": {
+      "call": "salaries.gender_report"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1",
+              "gender": "female"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/reports/company-1/gender-employees",
+          "query": []
+        }
+      ],
+      "result": [
+        {
+          "employeeId": "e1",
+          "gender": "female"
+        }
+      ]
+    }
+  },
+  {
+    "id": "salaries.genderReport.companyAndParams",
+    "js": {
+      "call": "salaries.genderReport",
+      "args": [
+        {
+          "year": 2026
+        },
+        "company-2"
+      ]
+    },
+    "py": {
+      "call": "salaries.gender_report",
+      "args": [
+        "company-2"
+      ],
+      "kwargs": {
+        "params": {
+          "year": 2026
+        }
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/reports/company-2/gender-employees",
+          "query": [
+            [
+              "year",
+              "2026"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "salaries.genderReportStatistics.default",
+    "js": {
+      "call": "salaries.genderReportStatistics",
+      "args": []
+    },
+    "py": {
+      "call": "salaries.gender_report_statistics"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "female": 3,
+            "male": 4
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/reports/company-1/gender-employees-statistics",
+          "query": []
+        }
+      ],
+      "result": {
+        "female": 3,
+        "male": 4
+      }
+    }
+  },
+  {
+    "id": "salaries.genderReportStatistics.companyAndParams",
+    "js": {
+      "call": "salaries.genderReportStatistics",
+      "args": [
+        {
+          "year": 2025
+        },
+        "company-2"
+      ]
+    },
+    "py": {
+      "call": "salaries.gender_report_statistics",
+      "args": [
+        "company-2"
+      ],
+      "kwargs": {
+        "params": {
+          "year": 2025
+        }
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/reports/company-2/gender-employees-statistics",
+          "query": [
+            [
+              "year",
+              "2025"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+]

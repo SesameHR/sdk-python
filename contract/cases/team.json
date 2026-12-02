@@ -1,0 +1,1371 @@
+[
+  {
+    "id": "team.status.default",
+    "js": {
+      "call": "team.status",
+      "args": []
+    },
+    "py": {
+      "call": "team.status"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana",
+            "email": "ana@x.com",
+            "status": "active",
+            "workStatus": "online",
+            "department": "Ops",
+            "office": "Valencia",
+            "jobCharge": "Dev"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.email",
+                "aggregate": null,
+                "alias": "email",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "aggregate": null,
+                "alias": "workStatus",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_job_charge.name",
+                "aggregate": null,
+                "alias": "jobCharge",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          },
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          }
+        }
+      ],
+      "result": [
+        {
+          "name": "Ana",
+          "email": "ana@x.com",
+          "status": "active",
+          "workStatus": "online",
+          "department": "Ops",
+          "office": "Valencia",
+          "jobCharge": "Dev"
+        }
+      ]
+    }
+  },
+  {
+    "id": "team.status.paged",
+    "js": {
+      "call": "team.status",
+      "args": [
+        {
+          "limit": 10,
+          "offset": 30
+        }
+      ]
+    },
+    "py": {
+      "call": "team.status",
+      "kwargs": {
+        "limit": 10,
+        "offset": 30
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.email",
+                "aggregate": null,
+                "alias": "email",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "aggregate": null,
+                "alias": "workStatus",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_job_charge.name",
+                "aggregate": null,
+                "alias": "jobCharge",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 10,
+            "offset": 30,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": []
+    }
+  },
+  {
+    "id": "team.working.default",
+    "js": {
+      "call": "team.working",
+      "args": []
+    },
+    "py": {
+      "call": "team.working"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.email",
+                "aggregate": null,
+                "alias": "email",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "aggregate": null,
+                "alias": "workStatus",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_job_charge.name",
+                "aggregate": null,
+                "alias": "jobCharge",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.work_status",
+                "operator": "IN",
+                "value": [
+                  "online",
+                  "remote"
+                ]
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "team.status_summary.default",
+    "js": {
+      "call": "team.statusSummary",
+      "args": []
+    },
+    "py": {
+      "call": "team.status_summary"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "group": "online",
+            "count": 3
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.work_status",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [
+              "core_context_employee.work_status"
+            ],
+            "order_by": [
+              {
+                "field": "count",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "group": "online",
+          "count": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "team.employee_checks.basic",
+    "js": {
+      "call": "team.employeeChecks",
+      "args": [
+        "antonio",
+        {
+          "from": "2026-03-01",
+          "to": "2026-03-31"
+        }
+      ]
+    },
+    "py": {
+      "call": "team.employee_checks",
+      "args": [
+        "antonio",
+        "2026-03-01",
+        "2026-03-31"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "date": "2026-03-02",
+            "checkIn": "2026-03-02 08:00:00",
+            "checkOut": "2026-03-02 16:00:00",
+            "secondsWorked": 28800,
+            "isRemote": "1",
+            "type": "work",
+            "employeeName": "Antonio"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": null,
+                "alias": "checkIn",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": null,
+                "alias": "checkOut",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": null,
+                "alias": "secondsWorked",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.is_remote",
+                "aggregate": null,
+                "alias": "isRemote",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%antonio%"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-03-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-03-31"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "date",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "date": "2026-03-02",
+          "checkIn": "2026-03-02 08:00:00",
+          "checkOut": "2026-03-02 16:00:00",
+          "secondsWorked": 28800,
+          "isRemote": "1",
+          "type": "work",
+          "employeeName": "Antonio"
+        }
+      ]
+    }
+  },
+  {
+    "id": "team.employee_checks.paged",
+    "js": {
+      "call": "team.employeeChecks",
+      "args": [
+        "antonio",
+        {
+          "from": "2026-03-01",
+          "to": "2026-03-31",
+          "limit": 5,
+          "offset": 10
+        }
+      ]
+    },
+    "py": {
+      "call": "team.employee_checks",
+      "args": [
+        "antonio",
+        "2026-03-01",
+        "2026-03-31"
+      ],
+      "kwargs": {
+        "limit": 5,
+        "offset": 10
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": null,
+                "alias": "checkIn",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": null,
+                "alias": "checkOut",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": null,
+                "alias": "secondsWorked",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.is_remote",
+                "aggregate": null,
+                "alias": "isRemote",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%antonio%"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-03-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-03-31"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "date",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 5,
+            "offset": 10,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "team.check_requests.default",
+    "js": {
+      "call": "team.checkRequests",
+      "args": []
+    },
+    "py": {
+      "call": "team.check_requests"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "status": "pending",
+            "type": "work",
+            "employeeName": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check_request",
+            "select": [
+              {
+                "field": "schedule_context_check_request.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check_request.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check_request.comment",
+                "aggregate": null,
+                "alias": "comment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check_request.created_at",
+                "aggregate": null,
+                "alias": "createdAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check_request.status",
+                "operator": "=",
+                "value": "pending"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "schedule_context_check_request.created_at",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "status": "pending",
+          "type": "work",
+          "employeeName": "Ana"
+        }
+      ]
+    }
+  },
+  {
+    "id": "team.check_requests.paged",
+    "js": {
+      "call": "team.checkRequests",
+      "args": [
+        {
+          "limit": 5,
+          "offset": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "team.check_requests",
+      "kwargs": {
+        "limit": 5,
+        "offset": 5
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_check_request",
+            "select": [
+              {
+                "field": "schedule_context_check_request.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check_request.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check_request.comment",
+                "aggregate": null,
+                "alias": "comment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check_request.created_at",
+                "aggregate": null,
+                "alias": "createdAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check_request.status",
+                "operator": "=",
+                "value": "pending"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "schedule_context_check_request.created_at",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 5,
+            "offset": 5,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "team.vacation_requests.default",
+    "js": {
+      "call": "team.vacationRequests",
+      "args": []
+    },
+    "py": {
+      "call": "team.vacation_requests"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_day_off_request",
+            "select": [
+              {
+                "field": "schedule_context_day_off_request.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.comment",
+                "aggregate": null,
+                "alias": "comment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.created_at",
+                "aggregate": null,
+                "alias": "createdAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_day_off_request.status",
+                "operator": "=",
+                "value": "pending"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "schedule_context_day_off_request.created_at",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "team.create_check.check_in_only",
+    "js": {
+      "call": "team.createCheck",
+      "args": [
+        "emp-2",
+        {
+          "checkIn": "2026-03-25T08:00:00"
+        }
+      ]
+    },
+    "py": {
+      "call": "team.create_check",
+      "args": [
+        "emp-2"
+      ],
+      "kwargs": {
+        "check_in": "2026-03-25T08:00:00"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/checks",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "employeeId": "emp-2",
+            "checkType": "work",
+            "checkIn": "2026-03-25T08:00:00"
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "team.create_check.with_check_out",
+    "js": {
+      "call": "team.createCheck",
+      "args": [
+        "emp-2",
+        {
+          "checkIn": "2026-03-25T08:00:00",
+          "checkOut": "2026-03-25T17:00:00"
+        }
+      ]
+    },
+    "py": {
+      "call": "team.create_check",
+      "args": [
+        "emp-2"
+      ],
+      "kwargs": {
+        "check_in": "2026-03-25T08:00:00",
+        "check_out": "2026-03-25T17:00:00"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/checks",
+          "query": [],
+          "json": {
+            "employeeId": "emp-2",
+            "checkType": "work",
+            "checkIn": "2026-03-25T08:00:00",
+            "checkOut": "2026-03-25T17:00:00"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "team.edit_check.check_out",
+    "js": {
+      "call": "team.editCheck",
+      "args": [
+        "check-1",
+        {
+          "checkOut": "2026-03-25T17:00:00"
+        }
+      ]
+    },
+    "py": {
+      "call": "team.edit_check",
+      "args": [
+        "check-1"
+      ],
+      "kwargs": {
+        "check_out": "2026-03-25T17:00:00"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/api/v3/checks/check-1",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "checkType": "work",
+            "checkOut": "2026-03-25T17:00:00"
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "team.edit_check.both",
+    "js": {
+      "call": "team.editCheck",
+      "args": [
+        "check-1",
+        {
+          "checkIn": "2026-03-25T08:30:00",
+          "checkOut": "2026-03-25T17:00:00"
+        }
+      ]
+    },
+    "py": {
+      "call": "team.edit_check",
+      "args": [
+        "check-1"
+      ],
+      "kwargs": {
+        "check_in": "2026-03-25T08:30:00",
+        "check_out": "2026-03-25T17:00:00"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/api/v3/checks/check-1",
+          "query": [],
+          "json": {
+            "checkType": "work",
+            "checkIn": "2026-03-25T08:30:00",
+            "checkOut": "2026-03-25T17:00:00"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "team.delete_check.basic",
+    "js": {
+      "call": "team.deleteCheck",
+      "args": [
+        "check-1"
+      ]
+    },
+    "py": {
+      "call": "team.delete_check",
+      "args": [
+        "check-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://back-eu1.sesametime.com/api/v3/checks/check-1",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "team.approve_check_request.basic",
+    "js": {
+      "call": "team.approveCheckRequest",
+      "args": [
+        "req-1"
+      ]
+    },
+    "py": {
+      "call": "team.approve_check_request",
+      "args": [
+        "req-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/accepted-check-requests/req-1",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "team.reject_check_request.basic",
+    "js": {
+      "call": "team.rejectCheckRequest",
+      "args": [
+        "req-1"
+      ]
+    },
+    "py": {
+      "call": "team.reject_check_request",
+      "args": [
+        "req-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/rejected-check-requests/req-1",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "team.approve_vacation.basic",
+    "js": {
+      "call": "team.approveVacation",
+      "args": [
+        "req-2"
+      ]
+    },
+    "py": {
+      "call": "team.approve_vacation",
+      "args": [
+        "req-2"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/accepted-day-off-requests/req-2",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "team.reject_vacation.basic",
+    "js": {
+      "call": "team.rejectVacation",
+      "args": [
+        "req-2"
+      ]
+    },
+    "py": {
+      "call": "team.reject_vacation",
+      "args": [
+        "req-2"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/rejected-day-off-requests/req-2",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "team.approve_vacation.not_found",
+    "js": {
+      "call": "team.approveVacation",
+      "args": [
+        "missing"
+      ]
+    },
+    "py": {
+      "call": "team.approve_vacation",
+      "args": [
+        "missing"
+      ]
+    },
+    "responses": [
+      {
+        "status": 404,
+        "json": {
+          "message": "Not found"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/accepted-day-off-requests/missing",
+          "query": [],
+          "json": null
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 404
+      }
+    }
+  }
+]

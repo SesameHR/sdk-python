@@ -1,4 +1,25 @@
+import re
+from typing import Literal
+
 from ._base import SesameModel
+
+SesameEnvironment = Literal["production", "development"]
+"""Which Sesame environment the SDK targets.
+
+- `production` (default): the normal `back-<region>.sesametime.com` datacenters.
+- `development`: the internal dev servers `back-sq1` … `back-sq13`. REST works
+  the same, but BI/analytics is NOT available there: BiClient raises in this
+  mode instead of querying production (unless `bi_base_url` points at a dev
+  gateway such as `gateway-sqx`).
+"""
+
+DEFAULT_BI_BASE_URL = "https://gateway.sesametime.com"
+"""Production BI gateway. BI stays blocked in development while `bi_base_url` points here."""
+
+# A `sqN` region is an internal dev server (back-sq1..back-sq13). ASCII-only
+# matching, like the JS `/^sq\d+$/i` (Python's Unicode mode would also accept
+# non-ASCII digits and case-fold "ſ" to "s").
+_DEV_REGION = re.compile(r"sq[0-9]+", re.IGNORECASE | re.ASCII)
 
 
 class SesameConfig(SesameModel):
@@ -11,6 +32,7 @@ class SesameConfig(SesameModel):
     region: str
     company_id: str
     employee_id: str
+    environment: SesameEnvironment | None = None
     base_url: str | None = None
     bi_base_url: str | None = None
     timeout: float | None = None
@@ -21,6 +43,7 @@ class ResolvedConfig(SesameModel):
     region: str
     company_id: str
     employee_id: str
+    environment: SesameEnvironment
     base_url: str
     bi_base_url: str
     timeout: float
@@ -43,12 +66,22 @@ def tenant_headers(config: ResolvedConfig) -> dict[str, str]:
 
 
 def resolve_config(config: SesameConfig) -> ResolvedConfig:
+    # Unset options fall back with `is None` checks, like the TS `??`: an
+    # explicit empty string is kept, not replaced by the default.
     return ResolvedConfig(
         token=config.token,
         region=config.region,
         company_id=config.company_id,
         employee_id=config.employee_id,
-        base_url=config.base_url or f"https://back-{config.region.lower()}.sesametime.com",
-        bi_base_url=config.bi_base_url or "https://gateway.sesametime.com",
+        # A `sqN` region defaults to development even when the caller didn't
+        # say so, which keeps BI guarded however the config was built (login,
+        # auto-login, manual). An explicit `environment` always wins.
+        environment=config.environment
+        if config.environment is not None
+        else ("development" if _DEV_REGION.fullmatch(config.region) else "production"),
+        base_url=config.base_url
+        if config.base_url is not None
+        else f"https://back-{config.region.lower()}.sesametime.com",
+        bi_base_url=config.bi_base_url if config.bi_base_url is not None else DEFAULT_BI_BASE_URL,
         timeout=config.timeout if config.timeout is not None else 30.0,
     )

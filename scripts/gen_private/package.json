@@ -1,0 +1,17 @@
+{
+  "name": "sesamehr-gen-private",
+  "private": true,
+  "description": "Generates src/sesamehr/private from the published @sesamehr/sdk Private API modules.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "node generate.mjs",
+    "check": "node generate.mjs --check"
+  },
+  "dependencies": {
+    "@sesamehr/sdk": "0.8.0-beta.10",
+    "typescript": "5.9.3"
+  }
+}

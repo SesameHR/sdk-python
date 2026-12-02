@@ -1,0 +1,8 @@
+{
+  "SesameSDK.fromCredentials": "OAuth helpers are intentionally absent in Python (PARITY.md idiom 6).",
+  "module.configFromCredentials": "OAuth helpers are intentionally absent in Python (PARITY.md idiom 6).",
+  "py:close": "Python idiom: releases the httpx client (SesameSDK is also a context manager).",
+  "nocase:module.resolveConfig": "Pure helper; timeout is ms in TS and seconds in Python (PARITY.md idiom 3). Covered by tests/test_config.py.",
+  "nocase:module.employeeFilter": "Pure helper with no HTTP traffic; its BI where clause is checked by every BI-backed contract case.",
+  "nocase:module.withRetry": "Takes a callable, which a JSON case cannot express. Retry behaviour is covered by contract/cases/core/runner.json and tests/test_retry.py."
+}

@@ -1,0 +1,1447 @@
+[
+  {
+    "id": "vacations.calendars.default",
+    "js": {
+      "call": "vacations.calendars",
+      "args": []
+    },
+    "py": {
+      "call": "vacations.calendars"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "year": 2026,
+            "maxDaysOff": 23,
+            "remainingDaysOff": 10.5,
+            "calendarType": "vacation",
+            "employeeName": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_calendar",
+            "select": [
+              {
+                "field": "schedule_context_calendar.year",
+                "aggregate": null,
+                "alias": "year",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.max_days_off",
+                "aggregate": null,
+                "alias": "maxDaysOff",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.remaining_days_off",
+                "aggregate": null,
+                "alias": "remainingDaysOff",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.calendar_type_type",
+                "aggregate": null,
+                "alias": "calendarType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_calendar.calendar_type_type",
+                "operator": "=",
+                "value": "vacation"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "core_context_employee.name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 500,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          },
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          }
+        }
+      ],
+      "result": [
+        {
+          "year": 2026,
+          "maxDaysOff": 23,
+          "remainingDaysOff": 10.5,
+          "calendarType": "vacation",
+          "employeeName": "Ana"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vacations.calendars.year_employee_paged",
+    "js": {
+      "call": "vacations.calendars",
+      "args": [
+        {
+          "year": 2025,
+          "employee": "ana@x.com",
+          "limit": 10,
+          "offset": 10
+        }
+      ]
+    },
+    "py": {
+      "call": "vacations.calendars",
+      "kwargs": {
+        "year": 2025,
+        "employee": "ana@x.com",
+        "limit": 10,
+        "offset": 10
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_calendar",
+            "select": [
+              {
+                "field": "schedule_context_calendar.year",
+                "aggregate": null,
+                "alias": "year",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.max_days_off",
+                "aggregate": null,
+                "alias": "maxDaysOff",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.remaining_days_off",
+                "aggregate": null,
+                "alias": "remainingDaysOff",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.calendar_type_type",
+                "aggregate": null,
+                "alias": "calendarType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.email",
+                "operator": "=",
+                "value": "ana@x.com"
+              },
+              {
+                "field": "schedule_context_calendar.calendar_type_type",
+                "operator": "=",
+                "value": "vacation"
+              },
+              {
+                "field": "schedule_context_calendar.year",
+                "operator": "=",
+                "value": "2025"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "core_context_employee.name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 10,
+            "offset": 10,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": []
+    }
+  },
+  {
+    "id": "vacations.balance_by_employee.current_year",
+    "now": "2026-06-10T10:00:00Z",
+    "js": {
+      "call": "vacations.balanceByEmployee",
+      "args": []
+    },
+    "py": {
+      "call": "vacations.balance_by_employee"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_calendar",
+            "select": [
+              {
+                "field": "schedule_context_calendar.year",
+                "aggregate": null,
+                "alias": "year",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.max_days_off",
+                "aggregate": null,
+                "alias": "maxDaysOff",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.remaining_days_off",
+                "aggregate": null,
+                "alias": "remainingDaysOff",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.calendar_type_type",
+                "aggregate": null,
+                "alias": "calendarType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_calendar.calendar_type_type",
+                "operator": "=",
+                "value": "vacation"
+              },
+              {
+                "field": "schedule_context_calendar.year",
+                "operator": "=",
+                "value": "2026"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "core_context_employee.name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 500,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vacations.balance_by_employee.year_end_utc",
+    "now": "2026-12-31T23:30:00Z",
+    "js": {
+      "call": "vacations.balanceByEmployee",
+      "args": [
+        {
+          "employee": "ana"
+        }
+      ]
+    },
+    "py": {
+      "call": "vacations.balance_by_employee",
+      "kwargs": {
+        "employee": "ana"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_calendar",
+            "select": [
+              {
+                "field": "schedule_context_calendar.year",
+                "aggregate": null,
+                "alias": "year",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.max_days_off",
+                "aggregate": null,
+                "alias": "maxDaysOff",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.remaining_days_off",
+                "aggregate": null,
+                "alias": "remainingDaysOff",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.calendar_type_type",
+                "aggregate": null,
+                "alias": "calendarType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%ana%"
+              },
+              {
+                "field": "schedule_context_calendar.calendar_type_type",
+                "operator": "=",
+                "value": "vacation"
+              },
+              {
+                "field": "schedule_context_calendar.year",
+                "operator": "=",
+                "value": "2026"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "core_context_employee.name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 500,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vacations.balance_by_employee.explicit_year",
+    "now": "2026-06-10T10:00:00Z",
+    "js": {
+      "call": "vacations.balanceByEmployee",
+      "args": [
+        {
+          "year": 2024,
+          "limit": 20
+        }
+      ]
+    },
+    "py": {
+      "call": "vacations.balance_by_employee",
+      "kwargs": {
+        "year": 2024,
+        "limit": 20
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_calendar",
+            "select": [
+              {
+                "field": "schedule_context_calendar.year",
+                "aggregate": null,
+                "alias": "year",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.max_days_off",
+                "aggregate": null,
+                "alias": "maxDaysOff",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.remaining_days_off",
+                "aggregate": null,
+                "alias": "remainingDaysOff",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_calendar.calendar_type_type",
+                "aggregate": null,
+                "alias": "calendarType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_calendar.calendar_type_type",
+                "operator": "=",
+                "value": "vacation"
+              },
+              {
+                "field": "schedule_context_calendar.year",
+                "operator": "=",
+                "value": "2024"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "core_context_employee.name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 20,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vacations.history.basic",
+    "js": {
+      "call": "vacations.history",
+      "args": [
+        {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        }
+      ]
+    },
+    "py": {
+      "call": "vacations.history",
+      "args": [
+        "2026-01-01",
+        "2026-12-31"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "date": "2026-04-01",
+            "name": "Vacaciones",
+            "seconds": 28800,
+            "startTime": null,
+            "endTime": null,
+            "employeeName": "Ana",
+            "absenceType": "Vacaciones"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_day_off",
+            "select": [
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.seconds",
+                "aggregate": null,
+                "alias": "seconds",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.start_time",
+                "aggregate": null,
+                "alias": "startTime",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.end_time",
+                "aggregate": null,
+                "alias": "endTime",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_absence_type.name",
+                "aggregate": null,
+                "alias": "absenceType",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": ">=",
+                "value": "2026-01-01"
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": "<=",
+                "value": "2026-12-31"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "date",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "date": "2026-04-01",
+          "name": "Vacaciones",
+          "seconds": 28800,
+          "startTime": null,
+          "endTime": null,
+          "employeeName": "Ana",
+          "absenceType": "Vacaciones"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vacations.history.employee_paged",
+    "js": {
+      "call": "vacations.history",
+      "args": [
+        {
+          "from": "2026-01-01",
+          "to": "2026-12-31",
+          "employee": "ana",
+          "limit": 5,
+          "offset": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "vacations.history",
+      "args": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "kwargs": {
+        "employee": "ana",
+        "limit": 5,
+        "offset": 5
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_day_off",
+            "select": [
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.seconds",
+                "aggregate": null,
+                "alias": "seconds",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.start_time",
+                "aggregate": null,
+                "alias": "startTime",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.end_time",
+                "aggregate": null,
+                "alias": "endTime",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_absence_type.name",
+                "aggregate": null,
+                "alias": "absenceType",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%ana%"
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": ">=",
+                "value": "2026-01-01"
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": "<=",
+                "value": "2026-12-31"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "date",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 5,
+            "offset": 5,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vacations.by_type.basic",
+    "js": {
+      "call": "vacations.byType",
+      "args": [
+        {
+          "from": "2026-01-01",
+          "to": "2026-12-31"
+        }
+      ]
+    },
+    "py": {
+      "call": "vacations.by_type",
+      "args": [
+        "2026-01-01",
+        "2026-12-31"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "group": "Vacaciones",
+            "count": 12
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_day_off",
+            "select": [
+              {
+                "field": "schedule_context_absence_type.name",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": ">=",
+                "value": "2026-01-01"
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": "<=",
+                "value": "2026-12-31"
+              }
+            ],
+            "group_by": [
+              "schedule_context_absence_type.name"
+            ],
+            "order_by": [
+              {
+                "field": "count",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "group": "Vacaciones",
+          "count": 12
+        }
+      ]
+    }
+  },
+  {
+    "id": "vacations.by_type.employee_limit",
+    "js": {
+      "call": "vacations.byType",
+      "args": [
+        {
+          "from": "2026-01-01",
+          "to": "2026-12-31",
+          "employee": "ana",
+          "limit": 3
+        }
+      ]
+    },
+    "py": {
+      "call": "vacations.by_type",
+      "args": [
+        "2026-01-01",
+        "2026-12-31"
+      ],
+      "kwargs": {
+        "employee": "ana",
+        "limit": 3
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_day_off",
+            "select": [
+              {
+                "field": "schedule_context_absence_type.name",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%ana%"
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": ">=",
+                "value": "2026-01-01"
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": "<=",
+                "value": "2026-12-31"
+              }
+            ],
+            "group_by": [
+              "schedule_context_absence_type.name"
+            ],
+            "order_by": [
+              {
+                "field": "count",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 3,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vacations.pending_requests.default",
+    "js": {
+      "call": "vacations.pendingRequests",
+      "args": []
+    },
+    "py": {
+      "call": "vacations.pending_requests"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "status": "pending",
+            "type": "vacation",
+            "employeeName": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_day_off_request",
+            "select": [
+              {
+                "field": "schedule_context_day_off_request.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.comment",
+                "aggregate": null,
+                "alias": "comment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.created_at",
+                "aggregate": null,
+                "alias": "createdAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_day_off_request.status",
+                "operator": "=",
+                "value": "pending"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "schedule_context_day_off_request.created_at",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "status": "pending",
+          "type": "vacation",
+          "employeeName": "Ana"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vacations.pending_requests.employee_paged",
+    "js": {
+      "call": "vacations.pendingRequests",
+      "args": [
+        {
+          "employee": "ana",
+          "limit": 5,
+          "offset": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "vacations.pending_requests",
+      "kwargs": {
+        "employee": "ana",
+        "limit": 5,
+        "offset": 5
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_day_off_request",
+            "select": [
+              {
+                "field": "schedule_context_day_off_request.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.comment",
+                "aggregate": null,
+                "alias": "comment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.created_at",
+                "aggregate": null,
+                "alias": "createdAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%ana%"
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "operator": "=",
+                "value": "pending"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "schedule_context_day_off_request.created_at",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 5,
+            "offset": 5,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vacations.requests_by_employee.default",
+    "js": {
+      "call": "vacations.requestsByEmployee",
+      "args": []
+    },
+    "py": {
+      "call": "vacations.requests_by_employee"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "group": "Ana",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_day_off_request",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_day_off_request.status",
+                "operator": "=",
+                "value": "pending"
+              }
+            ],
+            "group_by": [
+              "core_context_employee.name"
+            ],
+            "order_by": [
+              {
+                "field": "count",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 100,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "group": "Ana",
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "vacations.requests_by_employee.paged",
+    "js": {
+      "call": "vacations.requestsByEmployee",
+      "args": [
+        {
+          "limit": 10,
+          "offset": 20
+        }
+      ]
+    },
+    "py": {
+      "call": "vacations.requests_by_employee",
+      "kwargs": {
+        "limit": 10,
+        "offset": 20
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "schedule_context_day_off_request",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_day_off_request.status",
+                "operator": "=",
+                "value": "pending"
+              }
+            ],
+            "group_by": [
+              "core_context_employee.name"
+            ],
+            "order_by": [
+              {
+                "field": "count",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 10,
+            "offset": 20,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "vacations.request.with_comment",
+    "js": {
+      "call": "vacations.request",
+      "args": [
+        {
+          "calendarId": "cal-1",
+          "dates": [
+            "2026-04-01",
+            "2026-04-02"
+          ],
+          "comment": "Spring break"
+        }
+      ]
+    },
+    "py": {
+      "call": "vacations.request",
+      "kwargs": {
+        "calendar_id": "cal-1",
+        "dates": [
+          "2026-04-01",
+          "2026-04-02"
+        ],
+        "comment": "Spring break"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "req-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/day-off-requests",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "employeeId": "employee-1",
+            "calendarId": "cal-1",
+            "dates": [
+              "2026-04-01",
+              "2026-04-02"
+            ],
+            "comment": "Spring break"
+          }
+        }
+      ],
+      "result": {
+        "id": "req-1"
+      }
+    }
+  },
+  {
+    "id": "vacations.request.no_comment",
+    "js": {
+      "call": "vacations.request",
+      "args": [
+        {
+          "calendarId": "cal-1",
+          "dates": [
+            "2026-07-01"
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "vacations.request",
+      "kwargs": {
+        "calendar_id": "cal-1",
+        "dates": [
+          "2026-07-01"
+        ]
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "vac-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/day-off-requests",
+          "query": [],
+          "json": {
+            "employeeId": "employee-1",
+            "calendarId": "cal-1",
+            "dates": [
+              "2026-07-01"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "id": "vac-1"
+      }
+    }
+  },
+  {
+    "id": "vacations.cancel.basic",
+    "js": {
+      "call": "vacations.cancel",
+      "args": [
+        "req-1"
+      ]
+    },
+    "py": {
+      "call": "vacations.cancel",
+      "args": [
+        "req-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://back-eu1.sesametime.com/api/v3/day-off-requests/req-1",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  }
+]

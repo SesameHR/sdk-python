@@ -1,0 +1,16 @@
+{
+  "name": "sesamehr-contract-js",
+  "private": true,
+  "description": "Runs the shared contract cases against the TS SDK (@sesamehr/sdk).",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "contract": "node run.mjs",
+    "surface": "node ../surface/ts-surface.mjs"
+  },
+  "dependencies": {
+    "@sesamehr/sdk": "0.8.0-beta.10"
+  }
+}

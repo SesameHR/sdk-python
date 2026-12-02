@@ -138,11 +138,11 @@ class CommunityModule:
     ) -> CommunityPage[Post]:
         """List wall posts for an employee's feed (defaults to the authenticated one),
         ordered by most recent. Pass `channel_id` to read a single channel's posts."""
-        employee = employee_id or self._config.employee_id
+        employee = employee_id if employee_id is not None else self._config.employee_id
         params: dict[str, Any] = {
             "limit": limit if limit is not None else 20,
             "page": page if page is not None else 1,
-            "orderBy": order_by or "createdAt desc",
+            "orderBy": order_by if order_by is not None else "createdAt desc",
         }
         if channel_id:
             params["channelId"] = channel_id
@@ -187,7 +187,10 @@ class CommunityModule:
                 data["urlLink"] = url_link
             files = None
             if file is not None:
-                files = {"document": (file_name, file) if file_name else file}
+                # A FormData Blob appended without a name goes out as "blob";
+                # a file object keeps its own name (like a TS File).
+                name = file_name or ("blob" if isinstance(file, (bytes, bytearray)) else None)
+                files = {"document": (name, file) if name else file}
             response = self._http.upload(f"{_BASE}/post", data=data, files=files)
             return response["data"]
         return self._http.post_data(f"{_BASE}/post", {"channel": channel_id, "content": content})

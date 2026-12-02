@@ -1,0 +1,899 @@
+[
+  {
+    "id": "community.channels.default",
+    "js": {
+      "call": "community.channels",
+      "args": []
+    },
+    "py": {
+      "call": "community.channels"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "ch-1",
+              "companyId": "company-1",
+              "name": "General",
+              "createdById": "e-1",
+              "createdByName": "Ana",
+              "channelType": "public",
+              "createdAt": "2026-01-01T00:00:00+00:00",
+              "updatedAt": "2026-01-01T00:00:00+00:00",
+              "deletedAt": null,
+              "total": 10,
+              "subscribed": true,
+              "allCompany": true
+            }
+          ],
+          "meta": {
+            "currentPage": 1,
+            "lastPage": 3,
+            "total": 42,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/community/v1/company/channels",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": {
+        "data": [
+          {
+            "id": "ch-1",
+            "companyId": "company-1",
+            "name": "General",
+            "createdById": "e-1",
+            "createdByName": "Ana",
+            "channelType": "public",
+            "createdAt": "2026-01-01T00:00:00+00:00",
+            "updatedAt": "2026-01-01T00:00:00+00:00",
+            "deletedAt": null,
+            "total": 10,
+            "subscribed": true,
+            "allCompany": true
+          }
+        ],
+        "meta": {
+          "currentPage": 1,
+          "lastPage": 3,
+          "total": 42,
+          "perPage": 20
+        }
+      }
+    }
+  },
+  {
+    "id": "community.channels.paged",
+    "js": {
+      "call": "community.channels",
+      "args": [
+        {
+          "limit": 5,
+          "page": 3
+        }
+      ]
+    },
+    "py": {
+      "call": "community.channels",
+      "kwargs": {
+        "limit": 5,
+        "page": 3
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [],
+          "meta": {
+            "currentPage": 3,
+            "lastPage": 3,
+            "total": 11,
+            "perPage": 5
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/community/v1/company/channels",
+          "query": [
+            [
+              "limit",
+              "5"
+            ],
+            [
+              "page",
+              "3"
+            ]
+          ],
+          "json": null
+        }
+      ],
+      "result": {
+        "data": [],
+        "meta": {
+          "currentPage": 3,
+          "lastPage": 3,
+          "total": 11,
+          "perPage": 5
+        }
+      }
+    }
+  },
+  {
+    "id": "community.posts.default",
+    "js": {
+      "call": "community.posts",
+      "args": []
+    },
+    "py": {
+      "call": "community.posts"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "post-1",
+              "companyId": "company-1",
+              "channel": {
+                "channelId": "ch-1",
+                "channelName": "General",
+                "subscribed": true
+              },
+              "content": "Hola",
+              "contentUpdatedAt": null,
+              "createdBy": {
+                "id": "emp-2",
+                "firstName": "Luis",
+                "lastName": "Pérez",
+                "imageProfileURL": null
+              },
+              "createdAt": "2026-06-10T10:00:00+00:00",
+              "updatedAt": "2026-06-10T10:00:00+00:00",
+              "deletedAt": null,
+              "commentsCount": 2,
+              "reactions": [
+                {
+                  "type": "like",
+                  "employeeId": "emp-3"
+                }
+              ],
+              "iRead": true,
+              "image": null,
+              "document": null,
+              "openGraph": {
+                "title": "Example"
+              }
+            }
+          ],
+          "meta": {
+            "currentPage": 1,
+            "lastPage": 3,
+            "total": 42,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/community/v1/employee/employee-1/posts",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ],
+            [
+              "orderBy",
+              "createdAt desc"
+            ]
+          ],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": {
+        "data": [
+          {
+            "id": "post-1",
+            "companyId": "company-1",
+            "channel": {
+              "channelId": "ch-1",
+              "channelName": "General",
+              "subscribed": true
+            },
+            "content": "Hola",
+            "contentUpdatedAt": null,
+            "createdBy": {
+              "id": "emp-2",
+              "firstName": "Luis",
+              "lastName": "Pérez",
+              "imageProfileURL": null
+            },
+            "createdAt": "2026-06-10T10:00:00+00:00",
+            "updatedAt": "2026-06-10T10:00:00+00:00",
+            "deletedAt": null,
+            "commentsCount": 2,
+            "reactions": [
+              {
+                "type": "like",
+                "employeeId": "emp-3"
+              }
+            ],
+            "iRead": true,
+            "image": null,
+            "document": null,
+            "openGraph": {
+              "title": "Example"
+            }
+          }
+        ],
+        "meta": {
+          "currentPage": 1,
+          "lastPage": 3,
+          "total": 42,
+          "perPage": 20
+        }
+      }
+    }
+  },
+  {
+    "id": "community.posts.channel_employee_order",
+    "js": {
+      "call": "community.posts",
+      "args": [
+        {
+          "channelId": "ch-7",
+          "employeeId": "emp-99",
+          "limit": 5,
+          "page": 2,
+          "orderBy": "createdAt asc"
+        }
+      ]
+    },
+    "py": {
+      "call": "community.posts",
+      "kwargs": {
+        "channel_id": "ch-7",
+        "employee_id": "emp-99",
+        "limit": 5,
+        "page": 2,
+        "order_by": "createdAt asc"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [],
+          "meta": {
+            "currentPage": 1,
+            "lastPage": 3,
+            "total": 42,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/community/v1/employee/emp-99/posts",
+          "query": [
+            [
+              "limit",
+              "5"
+            ],
+            [
+              "page",
+              "2"
+            ],
+            [
+              "orderBy",
+              "createdAt asc"
+            ],
+            [
+              "channelId",
+              "ch-7"
+            ]
+          ],
+          "json": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "community.posts.empty_strings_are_kept",
+    "js": {
+      "call": "community.posts",
+      "args": [
+        {
+          "employeeId": "",
+          "orderBy": "",
+          "channelId": ""
+        }
+      ]
+    },
+    "py": {
+      "call": "community.posts",
+      "kwargs": {
+        "employee_id": "",
+        "order_by": "",
+        "channel_id": ""
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [],
+          "meta": {
+            "currentPage": 1,
+            "lastPage": 3,
+            "total": 42,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/community/v1/employee//posts",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ],
+            [
+              "orderBy",
+              ""
+            ]
+          ],
+          "json": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "community.post.basic",
+    "js": {
+      "call": "community.post",
+      "args": [
+        "post-1"
+      ]
+    },
+    "py": {
+      "call": "community.post",
+      "args": [
+        "post-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "post-1",
+            "companyId": "company-1",
+            "channel": {
+              "channelId": "ch-1",
+              "channelName": "General",
+              "subscribed": true
+            },
+            "content": "Hola",
+            "contentUpdatedAt": null,
+            "createdBy": {
+              "id": "emp-2",
+              "firstName": "Luis",
+              "lastName": "Pérez",
+              "imageProfileURL": null
+            },
+            "createdAt": "2026-06-10T10:00:00+00:00",
+            "updatedAt": "2026-06-10T10:00:00+00:00",
+            "deletedAt": null,
+            "commentsCount": 2,
+            "reactions": [
+              {
+                "type": "like",
+                "employeeId": "emp-3"
+              }
+            ],
+            "iRead": true,
+            "image": null,
+            "document": null,
+            "openGraph": {
+              "title": "Example"
+            }
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/community/v1/post/post-1",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": {
+        "id": "post-1",
+        "companyId": "company-1",
+        "channel": {
+          "channelId": "ch-1",
+          "channelName": "General",
+          "subscribed": true
+        },
+        "content": "Hola",
+        "contentUpdatedAt": null,
+        "createdBy": {
+          "id": "emp-2",
+          "firstName": "Luis",
+          "lastName": "Pérez",
+          "imageProfileURL": null
+        },
+        "createdAt": "2026-06-10T10:00:00+00:00",
+        "updatedAt": "2026-06-10T10:00:00+00:00",
+        "deletedAt": null,
+        "commentsCount": 2,
+        "reactions": [
+          {
+            "type": "like",
+            "employeeId": "emp-3"
+          }
+        ],
+        "iRead": true,
+        "image": null,
+        "document": null,
+        "openGraph": {
+          "title": "Example"
+        }
+      }
+    }
+  },
+  {
+    "id": "community.comments.default",
+    "js": {
+      "call": "community.comments",
+      "args": [
+        "post-1"
+      ]
+    },
+    "py": {
+      "call": "community.comments",
+      "args": [
+        "post-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "c-1",
+              "author": {
+                "id": "emp-2",
+                "firstName": "Luis",
+                "lastName": "Pérez",
+                "imageProfileURL": null
+              },
+              "comment": "Bien",
+              "commentUpdatedAt": null,
+              "createdAt": "2026-06-10T11:00:00+00:00",
+              "updatedAt": "2026-06-10T11:00:00+00:00",
+              "reactions": [],
+              "threadId": "t-1"
+            }
+          ],
+          "meta": {
+            "currentPage": 1,
+            "lastPage": 3,
+            "total": 42,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/community/v1/post/post-1/comments",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          "json": null
+        }
+      ],
+      "result": {
+        "data": [
+          {
+            "id": "c-1",
+            "author": {
+              "id": "emp-2",
+              "firstName": "Luis",
+              "lastName": "Pérez",
+              "imageProfileURL": null
+            },
+            "comment": "Bien",
+            "commentUpdatedAt": null,
+            "createdAt": "2026-06-10T11:00:00+00:00",
+            "updatedAt": "2026-06-10T11:00:00+00:00",
+            "reactions": [],
+            "threadId": "t-1"
+          }
+        ],
+        "meta": {
+          "currentPage": 1,
+          "lastPage": 3,
+          "total": 42,
+          "perPage": 20
+        }
+      }
+    }
+  },
+  {
+    "id": "community.comments.paged",
+    "js": {
+      "call": "community.comments",
+      "args": [
+        "post-1",
+        {
+          "limit": 50,
+          "page": 2
+        }
+      ]
+    },
+    "py": {
+      "call": "community.comments",
+      "args": [
+        "post-1"
+      ],
+      "kwargs": {
+        "limit": 50,
+        "page": 2
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [],
+          "meta": {
+            "currentPage": 1,
+            "lastPage": 3,
+            "total": 42,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/community/v1/post/post-1/comments",
+          "query": [
+            [
+              "limit",
+              "50"
+            ],
+            [
+              "page",
+              "2"
+            ]
+          ],
+          "json": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "community.create_post.text",
+    "js": {
+      "call": "community.createPost",
+      "args": [
+        {
+          "channelId": "ch-1",
+          "content": "Hola"
+        }
+      ]
+    },
+    "py": {
+      "call": "community.create_post",
+      "kwargs": {
+        "channel_id": "ch-1",
+        "content": "Hola"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "new-post"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/community/v1/post",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "channel": "ch-1",
+            "content": "Hola"
+          }
+        }
+      ],
+      "result": {
+        "id": "new-post"
+      }
+    }
+  },
+  {
+    "id": "community.create_post.no_content",
+    "js": {
+      "call": "community.createPost",
+      "args": [
+        {
+          "channelId": "ch-1"
+        }
+      ]
+    },
+    "py": {
+      "call": "community.create_post",
+      "kwargs": {
+        "channel_id": "ch-1"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "new-post"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/community/v1/post",
+          "query": [],
+          "json": {
+            "channel": "ch-1"
+          }
+        }
+      ],
+      "result": {
+        "id": "new-post"
+      }
+    }
+  },
+  {
+    "id": "community.create_post.url_link",
+    "js": {
+      "call": "community.createPost",
+      "args": [
+        {
+          "channelId": "ch-1",
+          "urlLink": "https://example.com"
+        }
+      ]
+    },
+    "py": {
+      "call": "community.create_post",
+      "kwargs": {
+        "channel_id": "ch-1",
+        "url_link": "https://example.com"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "new-post"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/community/v1/post",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "bodyContains": [
+            "name=\"channel\"\r\n\r\nch-1\r\n",
+            "name=\"urlLink\"\r\n\r\nhttps://example.com\r\n"
+          ]
+        }
+      ],
+      "result": {
+        "id": "new-post"
+      }
+    }
+  },
+  {
+    "id": "community.create_post.file",
+    "js": {
+      "call": "community.createPost",
+      "args": [
+        {
+          "channelId": "ch-1",
+          "content": "Con foto",
+          "file": {
+            "$blob": "ZmFrZS1wbmc=",
+            "type": "image/png"
+          },
+          "fileName": "photo.png"
+        }
+      ]
+    },
+    "py": {
+      "call": "community.create_post",
+      "kwargs": {
+        "channel_id": "ch-1",
+        "content": "Con foto",
+        "file": {
+          "$bytes": "ZmFrZS1wbmc="
+        },
+        "file_name": "photo.png"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "new-post"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/community/v1/post",
+          "query": [],
+          "bodyContains": [
+            "name=\"channel\"\r\n\r\nch-1\r\n",
+            "name=\"content\"\r\n\r\nCon foto\r\n",
+            "name=\"document\"; filename=\"photo.png\"\r\nContent-Type: image/png\r\n\r\nfake-png\r\n"
+          ]
+        }
+      ],
+      "result": {
+        "id": "new-post"
+      }
+    }
+  },
+  {
+    "id": "community.create_post.file_unnamed",
+    "js": {
+      "call": "community.createPost",
+      "args": [
+        {
+          "channelId": "ch-1",
+          "file": {
+            "$blob": "ZmFrZS1wbmc="
+          },
+          "urlLink": "https://example.com"
+        }
+      ]
+    },
+    "py": {
+      "call": "community.create_post",
+      "kwargs": {
+        "channel_id": "ch-1",
+        "file": {
+          "$bytes": "ZmFrZS1wbmc="
+        },
+        "url_link": "https://example.com"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "new-post"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/community/v1/post",
+          "query": [],
+          "bodyContains": [
+            "name=\"document\"; filename=\"blob\"\r\nContent-Type: application/octet-stream\r\n\r\nfake-png\r\n",
+            "name=\"urlLink\"\r\n\r\nhttps://example.com\r\n"
+          ]
+        }
+      ],
+      "result": {
+        "id": "new-post"
+      }
+    }
+  }
+]

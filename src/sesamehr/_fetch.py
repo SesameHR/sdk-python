@@ -8,12 +8,16 @@ import httpx
 from .errors import SesameApiError, SesameConnectionError
 from .retry import with_retry
 
-_SUBDOMAIN_PATTERN = re.compile(r"^[a-zA-Z0-9-]+$")
+_SUBDOMAIN_PATTERN = re.compile(r"[a-zA-Z0-9-]+")
 
 
 def validate_subdomain(value: str) -> None:
-    """Validate that a string is a safe subdomain (SSRF prevention)."""
-    if not _SUBDOMAIN_PATTERN.match(value):
+    """Validate that a string is a safe subdomain (SSRF prevention).
+
+    `fullmatch`, not `match` with `$`: Python's `$` also matches before a
+    trailing newline, so "back-eu1\n" would pass where the TS regex rejects it.
+    """
+    if not isinstance(value, str) or not _SUBDOMAIN_PATTERN.fullmatch(value):
         raise SesameApiError(400, {"message": f"Invalid subdomain format: {value}"})
 
 

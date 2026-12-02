@@ -1,0 +1,2641 @@
+[
+  {
+    "id": "announcements.list.limit",
+    "js": {
+      "call": "announcements.list",
+      "args": [
+        {
+          "limit": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.list",
+      "kwargs": {
+        "limit": 5
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "a-1",
+              "title": "News",
+              "iReadIt": false
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/employee-announcements",
+          "query": [
+            [
+              "limit",
+              "5"
+            ],
+            [
+              "orderBy",
+              "sentAt desc"
+            ],
+            [
+              "archivedAt[null]",
+              "true"
+            ]
+          ],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": [
+        {
+          "id": "a-1",
+          "title": "News",
+          "iReadIt": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.list.default",
+    "js": {
+      "call": "announcements.list",
+      "args": []
+    },
+    "py": {
+      "call": "announcements.list"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "ann-1",
+              "title": "T",
+              "type": "news",
+              "sentAt": "2026-06-01",
+              "iReadIt": true
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/employee-announcements",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "orderBy",
+              "sentAt desc"
+            ],
+            [
+              "archivedAt[null]",
+              "true"
+            ]
+          ],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": [
+        {
+          "id": "ann-1",
+          "title": "T",
+          "type": "news",
+          "sentAt": "2026-06-01",
+          "iReadIt": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.listSmall.default",
+    "js": {
+      "call": "announcements.listSmall",
+      "args": []
+    },
+    "py": {
+      "call": "announcements.list_small"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "ann-1",
+              "title": "T"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/employee-announcements-small",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "orderBy",
+              "sentAt desc"
+            ],
+            [
+              "archivedAt[null]",
+              "true"
+            ]
+          ]
+        }
+      ],
+      "result": [
+        {
+          "id": "ann-1",
+          "title": "T"
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.listSmall.limit",
+    "js": {
+      "call": "announcements.listSmall",
+      "args": [
+        {
+          "limit": 3
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.list_small",
+      "kwargs": {
+        "limit": 3
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/employee-announcements-small",
+          "query": [
+            [
+              "limit",
+              "3"
+            ],
+            [
+              "orderBy",
+              "sentAt desc"
+            ],
+            [
+              "archivedAt[null]",
+              "true"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.detail.basic",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "ann-1",
+            "title": "T",
+            "type": "news",
+            "sentAt": "2026-06-01",
+            "iReadIt": true
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": {
+        "id": "ann-1",
+        "title": "T",
+        "type": "news",
+        "sentAt": "2026-06-01",
+        "iReadIt": true
+      }
+    }
+  },
+  {
+    "id": "announcements.markAsRead.basic",
+    "js": {
+      "call": "announcements.markAsRead",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.mark_as_read",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1/read",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "announcements.getEmailConfig.deprecated",
+    "js": {
+      "call": "announcements.getEmailConfig",
+      "args": []
+    },
+    "py": {
+      "call": "announcements.get_email_config"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "enabled": true,
+            "subject": "News"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/companies/company-1/configurations/announcement-send-by-email",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": {
+        "enabled": true,
+        "subject": "News"
+      }
+    }
+  },
+  {
+    "id": "announcements.setEmailConfig.deprecated",
+    "js": {
+      "call": "announcements.setEmailConfig",
+      "args": [
+        {
+          "enabled": true,
+          "subject": "Hi"
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.set_email_config",
+      "kwargs": {
+        "enabled": true,
+        "subject": "Hi"
+      }
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/api/v3/companies/company-1/configurations/announcement-send-by-email",
+          "query": [],
+          "json": {
+            "enabled": true,
+            "subject": "Hi"
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "announcements.admin.create.minimal",
+    "js": {
+      "call": "announcements.admin.create",
+      "args": [
+        {
+          "senderId": "emp-1",
+          "status": "draft",
+          "title": "Hi"
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.create",
+      "kwargs": {
+        "sender_id": "emp-1",
+        "status": "draft",
+        "title": "Hi"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "ann-1",
+            "title": "T",
+            "type": "news",
+            "sentAt": "2026-06-01",
+            "iReadIt": true
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "senderId": "emp-1",
+            "status": "draft",
+            "title": "Hi"
+          }
+        }
+      ],
+      "result": {
+        "id": "ann-1",
+        "title": "T",
+        "type": "news",
+        "sentAt": "2026-06-01",
+        "iReadIt": true
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.create.full",
+    "js": {
+      "call": "announcements.admin.create",
+      "args": [
+        {
+          "senderId": "emp-1",
+          "status": "published",
+          "title": "Hi",
+          "message": "M",
+          "content": "<p>c</p>",
+          "type": "news",
+          "articleId": "art-1",
+          "allCompany": false,
+          "employeeIds": [
+            "e1"
+          ],
+          "departmentIds": [
+            "d1"
+          ],
+          "officeIds": [
+            "o1"
+          ],
+          "companyIds": [
+            "c1"
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.create",
+      "kwargs": {
+        "sender_id": "emp-1",
+        "status": "published",
+        "title": "Hi",
+        "message": "M",
+        "content": "<p>c</p>",
+        "type": "news",
+        "article_id": "art-1",
+        "all_company": false,
+        "employee_ids": [
+          "e1"
+        ],
+        "department_ids": [
+          "d1"
+        ],
+        "office_ids": [
+          "o1"
+        ],
+        "company_ids": [
+          "c1"
+        ]
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "ann-1",
+            "title": "T",
+            "type": "news",
+            "sentAt": "2026-06-01",
+            "iReadIt": true
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements",
+          "query": [],
+          "json": {
+            "senderId": "emp-1",
+            "status": "published",
+            "title": "Hi",
+            "message": "M",
+            "content": "<p>c</p>",
+            "type": "news",
+            "articleId": "art-1",
+            "allCompany": false,
+            "employeeIds": [
+              "e1"
+            ],
+            "departmentIds": [
+              "d1"
+            ],
+            "officeIds": [
+              "o1"
+            ],
+            "companyIds": [
+              "c1"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.update.basic",
+    "js": {
+      "call": "announcements.admin.update",
+      "args": [
+        "ann-1",
+        {
+          "status": "published",
+          "title": "T",
+          "message": "M",
+          "image": "img"
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.update",
+      "args": [
+        "ann-1"
+      ],
+      "kwargs": {
+        "status": "published",
+        "title": "T",
+        "message": "M",
+        "image": "img"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "ann-1",
+            "title": "T",
+            "type": "news",
+            "sentAt": "2026-06-01",
+            "iReadIt": true
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1",
+          "query": [],
+          "json": {
+            "status": "published",
+            "title": "T",
+            "message": "M",
+            "image": "img"
+          }
+        }
+      ],
+      "result": {
+        "id": "ann-1",
+        "title": "T",
+        "type": "news",
+        "sentAt": "2026-06-01",
+        "iReadIt": true
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.delete.basic",
+    "js": {
+      "call": "announcements.admin.delete",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.delete",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "announcements.admin.duplicate.basic",
+    "js": {
+      "call": "announcements.admin.duplicate",
+      "args": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.duplicate",
+      "args": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/duplicate",
+          "query": [],
+          "json": {
+            "announcementIds": [
+              "a",
+              "b"
+            ]
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "announcements.admin.archive.basic",
+    "js": {
+      "call": "announcements.admin.archive",
+      "args": [
+        [
+          "a"
+        ]
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.archive",
+      "args": [
+        [
+          "a"
+        ]
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/archive",
+          "query": [],
+          "json": {
+            "announcementIds": [
+              "a"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.unarchive.basic",
+    "js": {
+      "call": "announcements.admin.unarchive",
+      "args": [
+        [
+          "a"
+        ]
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.unarchive",
+      "args": [
+        [
+          "a"
+        ]
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/unarchive",
+          "query": [],
+          "json": {
+            "announcementIds": [
+              "a"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.bulkDelete.basic",
+    "js": {
+      "call": "announcements.admin.bulkDelete",
+      "args": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.bulk_delete",
+      "args": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/bulk-delete",
+          "query": [],
+          "json": {
+            "announcementIds": [
+              "a",
+              "b"
+            ]
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "announcements.admin.uploadImage.fileName",
+    "js": {
+      "call": "announcements.admin.uploadImage",
+      "args": [
+        "ann-1",
+        {
+          "$blob": "UE5HREFUQQ==",
+          "type": "image/png"
+        },
+        "pic.png"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.upload_image",
+      "args": [
+        "ann-1",
+        {
+          "$bytes": "UE5HREFUQQ=="
+        },
+        "pic.png"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1/image",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "bodyContains": [
+            "name=\"image\"; filename=\"pic.png\"",
+            "PNGDATA"
+          ]
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "announcements.admin.uploadImage.noFileName",
+    "js": {
+      "call": "announcements.admin.uploadImage",
+      "args": [
+        "ann-1",
+        {
+          "$blob": "UE5HREFUQQ==",
+          "type": "image/png"
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.upload_image",
+      "args": [
+        "ann-1",
+        {
+          "$bytes": "UE5HREFUQQ=="
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1/image",
+          "query": [],
+          "bodyContains": [
+            "name=\"image\"; filename=\"blob\"",
+            "PNGDATA"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.deleteImage.basic",
+    "js": {
+      "call": "announcements.admin.deleteImage",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.delete_image",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1/image",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "announcements.admin.list.default",
+    "js": {
+      "call": "announcements.admin.list",
+      "args": []
+    },
+    "py": {
+      "call": "announcements.admin.list"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "a-1",
+              "title": "News"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          "json": null
+        }
+      ],
+      "result": {
+        "data": [
+          {
+            "id": "a-1",
+            "title": "News"
+          }
+        ],
+        "meta": {
+          "total": 1,
+          "page": 1,
+          "lastPage": 1,
+          "perPage": 20
+        }
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.list.filters",
+    "js": {
+      "call": "announcements.admin.list",
+      "args": [
+        {
+          "page": 2,
+          "limit": 5,
+          "search": "q",
+          "orderBy": "sentAt desc"
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.list",
+      "kwargs": {
+        "page": 2,
+        "limit": 5,
+        "search": "q",
+        "order_by": "sentAt desc"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "a-1",
+              "title": "News"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements",
+          "query": [
+            [
+              "limit",
+              "5"
+            ],
+            [
+              "page",
+              "2"
+            ],
+            [
+              "search",
+              "q"
+            ],
+            [
+              "orderBy",
+              "sentAt desc"
+            ]
+          ],
+          "json": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.listAllGroup.default",
+    "js": {
+      "call": "announcements.admin.listAllGroup",
+      "args": []
+    },
+    "py": {
+      "call": "announcements.admin.list_all_group"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "a-1",
+              "title": "News"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements-all-group",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          "json": null
+        }
+      ],
+      "result": {
+        "data": [
+          {
+            "id": "a-1",
+            "title": "News"
+          }
+        ],
+        "meta": {
+          "total": 1,
+          "page": 1,
+          "lastPage": 1,
+          "perPage": 20
+        }
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.listAllGroup.search",
+    "js": {
+      "call": "announcements.admin.listAllGroup",
+      "args": [
+        {
+          "search": "x",
+          "page": 3
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.list_all_group",
+      "kwargs": {
+        "search": "x",
+        "page": 3
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "a-1",
+              "title": "News"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements-all-group",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "3"
+            ],
+            [
+              "search",
+              "x"
+            ]
+          ],
+          "json": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.listAllGroupDashboard.default",
+    "js": {
+      "call": "announcements.admin.listAllGroupDashboard",
+      "args": [
+        {
+          "limit": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.list_all_group_dashboard",
+      "kwargs": {
+        "limit": 5
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "a-1",
+              "title": "News"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements-all-group-dashboard",
+          "query": [
+            [
+              "limit",
+              "5"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          "json": null
+        }
+      ],
+      "result": {
+        "data": [
+          {
+            "id": "a-1",
+            "title": "News"
+          }
+        ],
+        "meta": {
+          "total": 1,
+          "page": 1,
+          "lastPage": 1,
+          "perPage": 20
+        }
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.viewers.default",
+    "js": {
+      "call": "announcements.admin.viewers",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.viewers",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1/viewers",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          "json": null
+        }
+      ],
+      "result": {
+        "data": [
+          {
+            "employeeId": "e1"
+          }
+        ],
+        "meta": {
+          "total": 1,
+          "page": 1,
+          "lastPage": 1,
+          "perPage": 20
+        }
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.viewers.paged",
+    "js": {
+      "call": "announcements.admin.viewers",
+      "args": [
+        "ann-1",
+        {
+          "limit": 50,
+          "page": 2
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.viewers",
+      "args": [
+        "ann-1"
+      ],
+      "kwargs": {
+        "limit": 50,
+        "page": 2
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1/viewers",
+          "query": [
+            [
+              "limit",
+              "50"
+            ],
+            [
+              "page",
+              "2"
+            ]
+          ],
+          "json": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.receivers.search",
+    "js": {
+      "call": "announcements.admin.receivers",
+      "args": [
+        "ann-1",
+        {
+          "search": "ana"
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.receivers",
+      "args": [
+        "ann-1"
+      ],
+      "kwargs": {
+        "search": "ana"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1/receivers",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ],
+            [
+              "search",
+              "ana"
+            ]
+          ],
+          "json": null
+        }
+      ],
+      "result": {
+        "data": [
+          {
+            "employeeId": "e1"
+          }
+        ],
+        "meta": {
+          "total": 1,
+          "page": 1,
+          "lastPage": 1,
+          "perPage": 20
+        }
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.deviceAnalytics.basic",
+    "js": {
+      "call": "announcements.admin.deviceAnalytics",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.device_analytics",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "web": 3,
+            "mobile": 4
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1/device-analytics",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": {
+        "web": 3,
+        "mobile": 4
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.reachAnalytics.basic",
+    "js": {
+      "call": "announcements.admin.reachAnalytics",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.reach_analytics",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "reach": 0.5
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1/reach-analytics",
+          "query": []
+        }
+      ],
+      "result": {
+        "reach": 0.5
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.trafficAnalytics.basic",
+    "js": {
+      "call": "announcements.admin.trafficAnalytics",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.traffic_analytics",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "day": "2026-06-01",
+              "views": 3
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1/traffic-analytics",
+          "query": []
+        }
+      ],
+      "result": [
+        {
+          "day": "2026-06-01",
+          "views": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.readStatus.default",
+    "js": {
+      "call": "announcements.admin.readStatus",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.read_status",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1/employee-read-status",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          "json": null
+        }
+      ],
+      "result": {
+        "data": [
+          {
+            "employeeId": "e1"
+          }
+        ],
+        "meta": {
+          "total": 1,
+          "page": 1,
+          "lastPage": 1,
+          "perPage": 20
+        }
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.unreadStatus.search",
+    "js": {
+      "call": "announcements.admin.unreadStatus",
+      "args": [
+        "ann-1",
+        {
+          "search": "a",
+          "page": 2
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.unread_status",
+      "args": [
+        "ann-1"
+      ],
+      "kwargs": {
+        "search": "a",
+        "page": 2
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1/employee-unread-status",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "2"
+            ],
+            [
+              "search",
+              "a"
+            ]
+          ],
+          "json": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.reactStatus.default",
+    "js": {
+      "call": "announcements.admin.reactStatus",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.react_status",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1/employee-react-status",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          "json": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.notReactStatus.default",
+    "js": {
+      "call": "announcements.admin.notReactStatus",
+      "args": [
+        "ann-1",
+        {
+          "limit": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.not_react_status",
+      "args": [
+        "ann-1"
+      ],
+      "kwargs": {
+        "limit": 5
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1/employee-not-react-status",
+          "query": [
+            [
+              "limit",
+              "5"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          "json": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.assigned.all",
+    "js": {
+      "call": "announcements.admin.assigned",
+      "args": [
+        "ann-1",
+        "all"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.assigned",
+      "args": [
+        "ann-1",
+        "all"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/companies/company-1/entity-announcement/announcements/ann-1/assigned-all",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          "json": null
+        }
+      ],
+      "result": {
+        "data": [
+          {
+            "employeeId": "e1"
+          }
+        ],
+        "meta": {
+          "total": 1,
+          "page": 1,
+          "lastPage": 1,
+          "perPage": 20
+        }
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.assigned.department",
+    "js": {
+      "call": "announcements.admin.assigned",
+      "args": [
+        "ann-1",
+        "department",
+        {
+          "search": "ops"
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.assigned",
+      "args": [
+        "ann-1",
+        "department"
+      ],
+      "kwargs": {
+        "search": "ops"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/companies/company-1/entity-announcement/announcements/ann-1/assigned-department",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ],
+            [
+              "search",
+              "ops"
+            ]
+          ],
+          "json": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.notAssigned.office",
+    "js": {
+      "call": "announcements.admin.notAssigned",
+      "args": [
+        "ann-1",
+        "office",
+        {
+          "page": 3
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.not_assigned",
+      "args": [
+        "ann-1",
+        "office"
+      ],
+      "kwargs": {
+        "page": 3
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/companies/company-1/entity-announcement/announcements/ann-1/not-assigned-office",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "3"
+            ]
+          ],
+          "json": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.assign.employee",
+    "js": {
+      "call": "announcements.admin.assign",
+      "args": [
+        "ann-1",
+        "employee",
+        "emp-9"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.assign",
+      "args": [
+        "ann-1",
+        "employee",
+        "emp-9"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/companies/company-1/entity-announcement/announcements/ann-1/employee",
+          "query": [],
+          "json": {
+            "entityReferenceId": "emp-9"
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "announcements.admin.unassign.department",
+    "js": {
+      "call": "announcements.admin.unassign",
+      "args": [
+        "ann-1",
+        "department",
+        "dep-3"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.unassign",
+      "args": [
+        "ann-1",
+        "department",
+        "dep-3"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/companies/company-1/entity-announcement/announcements/ann-1/department",
+          "query": [],
+          "json": {
+            "entityReferenceId": "dep-3"
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "announcements.admin.assignAll.empty",
+    "js": {
+      "call": "announcements.admin.assignAll",
+      "args": [
+        "ann-1",
+        "employee"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.assign_all",
+      "args": [
+        "ann-1",
+        "employee"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/companies/company-1/entity-announcement/announcements/ann-1/assign/all-employee",
+          "query": [],
+          "json": {}
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "announcements.admin.assignAll.filters",
+    "js": {
+      "call": "announcements.admin.assignAll",
+      "args": [
+        "ann-1",
+        "employee",
+        {
+          "officeIds": [
+            "o1"
+          ],
+          "departmentIds": [
+            "d1"
+          ],
+          "notAssigned": [
+            "e2"
+          ],
+          "entityGroupIds": [
+            "g1"
+          ],
+          "search": "a"
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.assign_all",
+      "args": [
+        "ann-1",
+        "employee"
+      ],
+      "kwargs": {
+        "office_ids": [
+          "o1"
+        ],
+        "department_ids": [
+          "d1"
+        ],
+        "not_assigned": [
+          "e2"
+        ],
+        "entity_group_ids": [
+          "g1"
+        ],
+        "search": "a"
+      }
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/companies/company-1/entity-announcement/announcements/ann-1/assign/all-employee",
+          "query": [],
+          "json": {
+            "officeIds": [
+              "o1"
+            ],
+            "departmentIds": [
+              "d1"
+            ],
+            "notAssigned": [
+              "e2"
+            ],
+            "entityGroupIds": [
+              "g1"
+            ],
+            "search": "a"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.totalAssigned.basic",
+    "js": {
+      "call": "announcements.admin.totalAssigned",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.total_assigned",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": 4
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/companies/company-1/entity-announcement/announcements/ann-1/total-assigned",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": 4
+    }
+  },
+  {
+    "id": "announcements.admin.bulkUnassign.office",
+    "js": {
+      "call": "announcements.admin.bulkUnassign",
+      "args": [
+        "ann-1",
+        "office"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.bulk_unassign",
+      "args": [
+        "ann-1",
+        "office"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/companies/company-1/entity-announcement/announcements/bulk/ann-1/office",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "announcements.admin.departments.default",
+    "js": {
+      "call": "announcements.admin.departments",
+      "args": []
+    },
+    "py": {
+      "call": "announcements.admin.departments"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/companies/company-1/announcements/departments",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          "json": null
+        }
+      ],
+      "result": {
+        "data": [
+          {
+            "employeeId": "e1"
+          }
+        ],
+        "meta": {
+          "total": 1,
+          "page": 1,
+          "lastPage": 1,
+          "perPage": 20
+        }
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.offices.search",
+    "js": {
+      "call": "announcements.admin.offices",
+      "args": [
+        {
+          "search": "mad"
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.offices",
+      "kwargs": {
+        "search": "mad"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/companies/company-1/announcements/offices",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ],
+            [
+              "search",
+              "mad"
+            ]
+          ],
+          "json": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "announcements.admin.groupCompanies.default",
+    "js": {
+      "call": "announcements.admin.groupCompanies",
+      "args": [
+        "grp-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.group_companies",
+      "args": [
+        "grp-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 1,
+            "lastPage": 1,
+            "perPage": 20
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/groups/grp-1/companies",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ],
+          "json": null
+        }
+      ],
+      "result": {
+        "data": [
+          {
+            "employeeId": "e1"
+          }
+        ],
+        "meta": {
+          "total": 1,
+          "page": 1,
+          "lastPage": 1,
+          "perPage": 20
+        }
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.companiesDetails.basic",
+    "js": {
+      "call": "announcements.admin.companiesDetails",
+      "args": [
+        [
+          "c1",
+          "c2"
+        ]
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.companies_details",
+      "args": [
+        [
+          "c1",
+          "c2"
+        ]
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "employees": 10
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/companies/details",
+          "query": [
+            [
+              "companyIds[]",
+              "c1"
+            ],
+            [
+              "companyIds[]",
+              "c2"
+            ]
+          ],
+          "json": null
+        }
+      ],
+      "result": {
+        "employees": 10
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.getShowViewers.basic",
+    "js": {
+      "call": "announcements.admin.getShowViewers",
+      "args": []
+    },
+    "py": {
+      "call": "announcements.admin.get_show_viewers"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "enabled": false
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/companies/company-1/configurations/show-viewers-announcement",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": {
+        "enabled": false
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.setShowViewers.basic",
+    "js": {
+      "call": "announcements.admin.setShowViewers",
+      "args": [
+        true
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.set_show_viewers",
+      "args": [
+        true
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/companies/company-1/configurations/show-viewers-announcement",
+          "query": [],
+          "json": {
+            "enabled": true
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "announcements.admin.getEmailConfig.basic",
+    "js": {
+      "call": "announcements.admin.getEmailConfig",
+      "args": []
+    },
+    "py": {
+      "call": "announcements.admin.get_email_config"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "enabled": true
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/companies/company-1/configurations/announcement-send-by-email",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": {
+        "enabled": true
+      }
+    }
+  },
+  {
+    "id": "announcements.admin.setEmailConfig.full",
+    "js": {
+      "call": "announcements.admin.setEmailConfig",
+      "args": [
+        {
+          "enabled": false,
+          "subject": "S",
+          "companyName": "ACME",
+          "companyLogoSource": "custom",
+          "companyLogoCustomUrl": "https://img/logo.png",
+          "companyLogoSizePx": 40,
+          "sesameLogoVisible": true,
+          "sesameLogoSizePx": 20
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.admin.set_email_config",
+      "kwargs": {
+        "enabled": false,
+        "subject": "S",
+        "company_name": "ACME",
+        "company_logo_source": "custom",
+        "company_logo_custom_url": "https://img/logo.png",
+        "company_logo_size_px": 40,
+        "sesame_logo_visible": true,
+        "sesame_logo_size_px": 20
+      }
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/api/v3/companies/company-1/configurations/announcement-send-by-email",
+          "query": [],
+          "json": {
+            "enabled": false,
+            "subject": "S",
+            "companyName": "ACME",
+            "companyLogoSource": "custom",
+            "companyLogoCustomUrl": "https://img/logo.png",
+            "companyLogoSizePx": 40,
+            "sesameLogoVisible": true,
+            "sesameLogoSizePx": 20
+          }
+        }
+      ],
+      "result": null
+    }
+  }
+]

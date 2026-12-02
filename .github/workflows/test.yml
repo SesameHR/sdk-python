@@ -16,5 +16,52 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - run: pip install -e . pytest
+      # `--group` (PEP 735 dependency groups) needs pip >= 25.1.
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e . --group dev
       - run: pytest
+
+  # The package ships py.typed, so its annotations are public API (pydantic plugin, see pyproject).
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e . --group dev
+      - run: mypy
+
+  # Shared contract cases against both SDKs + public surface parity. See contract/README.md.
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+          cache-dependency-path: |
+            contract/js/package-lock.json
+            scripts/gen_private/package-lock.json
+      - run: python -m pip install --upgrade pip
+      - run: pip install -e . --group dev
+      - run: npm ci --prefix contract/js
+      - run: npm ci --prefix scripts/gen_private
+      # src/sesamehr/private is generated from the pinned TS package: it must match the script.
+      - name: Generated private API is up to date
+        run: node scripts/gen_private/generate.mjs --check
+      - name: Contract cases (Python)
+        if: ${{ !cancelled() }}
+        run: pytest tests/test_contract.py
+      - name: Contract cases (TS, pinned @sesamehr/sdk)
+        if: ${{ !cancelled() }}
+        run: node contract/js/run.mjs
+      # Every TS method must exist in Python, and have a contract case.
+      - name: Surface check
+        if: ${{ !cancelled() }}
+        run: python contract/surface/check.py

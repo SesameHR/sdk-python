@@ -1,0 +1,7 @@
+{
+  "core.bi.v2-envelope-unwrapped": {
+    "side": "js",
+    "reason": "TS BiClient.query sends X-Bi-Version: 2 but returns the v2 {data, meta} envelope as is instead of its rows (published betas up to 0.8.0-beta.10; Sesame Studio patches it in its sandbox). Python unwraps (PARITY.md, BI v2).",
+    "ticket": ""
+  }
+}

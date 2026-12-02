@@ -1,0 +1,10 @@
+{
+  "checks.history.v2_envelope": {
+    "side": "js",
+    "reason": "TS beta returns BI v2 envelope unwrapped (fix: SesameHR/sdk-javascript#15)"
+  },
+  "reports.query.v2Envelope": {
+    "side": "js",
+    "reason": "TS beta returns BI v2 envelope unwrapped (fix: SesameHR/sdk-javascript#15)"
+  }
+}

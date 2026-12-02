@@ -1,0 +1,127 @@
+[
+  {
+    "id": "core.runner.headers.default",
+    "js": {"call": "announcements.detail", "args": ["ann-1"]},
+    "py": {"call": "announcements.detail", "args": ["ann-1"]},
+    "responses": [{"status": 200, "json": {"data": {"id": "ann-1"}}}],
+    "expect": {
+      "requests": [{
+        "method": "GET",
+        "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1",
+        "query": [],
+        "headers": {
+          "authorization": "Bearer test-token",
+          "accept": "application/json",
+          "csid": "company-1",
+          "esid": "employee-1",
+          "content-type": null
+        },
+        "json": null
+      }],
+      "result": {"id": "ann-1"}
+    }
+  },
+  {
+    "id": "core.runner.config.overrides",
+    "config": {"token": "other-token", "region": "EU2", "companyId": "company-9", "employeeId": ""},
+    "js": {"call": "announcements.detail", "args": ["ann-1"]},
+    "py": {"call": "announcements.detail", "args": ["ann-1"]},
+    "responses": [{"status": 200, "json": {"data": {"id": "ann-1"}}}],
+    "expect": {
+      "requests": [{
+        "url": "https://back-eu2.sesametime.com/private/notification/v1/announcements/ann-1",
+        "headers": {"authorization": "Bearer other-token", "csid": "company-9", "esid": null}
+      }]
+    }
+  },
+  {
+    "id": "core.runner.config.base-url",
+    "config": {"baseUrl": "https://api.example.test"},
+    "js": {"call": "announcements.detail", "args": ["ann-1"]},
+    "py": {"call": "announcements.detail", "args": ["ann-1"]},
+    "responses": [{"status": 200, "json": {"data": {"id": "ann-1"}}}],
+    "expect": {
+      "requests": [{"url": "https://api.example.test/private/notification/v1/announcements/ann-1"}]
+    }
+  },
+  {
+    "id": "core.runner.retry.5xx-then-success",
+    "js": {"call": "announcements.detail", "args": ["ann-1"]},
+    "py": {"call": "announcements.detail", "args": ["ann-1"]},
+    "responses": [
+      {"status": 502, "body": "Bad Gateway"},
+      {"status": 500, "json": {"message": "boom"}},
+      {"status": 200, "json": {"data": {"id": "ann-1", "title": "News"}}}
+    ],
+    "expect": {
+      "requests": [{"method": "GET"}, {"method": "GET"}, {"method": "GET"}],
+      "result": {"id": "ann-1", "title": "News"}
+    }
+  },
+  {
+    "id": "core.runner.retry.5xx-exhausted",
+    "js": {"call": "announcements.detail", "args": ["ann-1"]},
+    "py": {"call": "announcements.detail", "args": ["ann-1"]},
+    "responses": [{"status": 503, "json": {"error": {"status": 503, "message": "Service unavailable"}}}],
+    "expect": {
+      "requests": [{"method": "GET"}, {"method": "GET"}, {"method": "GET"}],
+      "error": {"name": "SesameApiError", "status": 503, "message": "Service unavailable"}
+    }
+  },
+  {
+    "id": "core.runner.retry.4xx-not-retried",
+    "js": {"call": "announcements.detail", "args": ["missing"]},
+    "py": {"call": "announcements.detail", "args": ["missing"]},
+    "responses": [{"status": 404, "json": {"error": {"status": 404, "message": "Not found"}}}],
+    "expect": {
+      "requests": [{"method": "GET"}],
+      "error": {"name": "SesameApiError", "status": 404, "message": "Not found"}
+    }
+  },
+  {
+    "id": "core.runner.retry.connection-then-success",
+    "js": {"call": "announcements.detail", "args": ["ann-1"]},
+    "py": {"call": "announcements.detail", "args": ["ann-1"]},
+    "responses": [{"error": "connection"}, {"status": 200, "json": {"data": {"id": "ann-1"}}}],
+    "expect": {
+      "requests": [{"method": "GET"}, {"method": "GET"}],
+      "result": {"id": "ann-1"}
+    }
+  },
+  {
+    "id": "core.runner.retry.timeout-not-retried",
+    "js": {"call": "announcements.detail", "args": ["ann-1"]},
+    "py": {"call": "announcements.detail", "args": ["ann-1"]},
+    "responses": [{"error": "timeout"}, {"status": 200, "json": {"data": {"id": "ann-1"}}}],
+    "expect": {
+      "requests": [{"method": "GET"}],
+      "error": {"name": "SesameConnectionError"}
+    }
+  },
+  {
+    "id": "core.runner.upload.multipart",
+    "js": {
+      "call": "documents.upload",
+      "args": [{"directoryId": "dir-1", "file": {"$blob": "aGVsbG8=", "type": "text/plain"}, "fileName": "hello.txt", "name": "Hello", "notifyEmployee": true}]
+    },
+    "py": {
+      "call": "documents.upload",
+      "kwargs": {"directory_id": "dir-1", "file": {"$bytes": "aGVsbG8="}, "file_name": "hello.txt", "name": "Hello", "notify_employee": true}
+    },
+    "responses": [{"status": 201, "json": {"data": {"id": "doc-1"}}}],
+    "expect": {
+      "requests": [{
+        "method": "POST",
+        "url": "https://back-eu1.sesametime.com/api/v3/directories/dir-1/documents",
+        "headers": {"authorization": "Bearer test-token", "csid": "company-1", "esid": "employee-1"},
+        "bodyContains": [
+          "name=\"document\"; filename=\"hello.txt\"",
+          "hello",
+          "name=\"name\"",
+          "Hello",
+          "name=\"notifyEmployee\""
+        ]
+      }]
+    }
+  }
+]

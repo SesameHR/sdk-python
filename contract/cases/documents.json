@@ -1,0 +1,418 @@
+[
+  {
+    "id": "documents.directories.default",
+    "js": {
+      "call": "documents.directories",
+      "args": []
+    },
+    "py": {
+      "call": "documents.directories"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "dir-1",
+              "name": "Contracts",
+              "type": "folder"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/public/document/v1/directories",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": [
+        {
+          "id": "dir-1",
+          "name": "Contracts",
+          "type": "folder"
+        }
+      ]
+    }
+  },
+  {
+    "id": "documents.directories.params",
+    "js": {
+      "call": "documents.directories",
+      "args": [
+        {
+          "search": "contracts",
+          "includeSharedFolders": true,
+          "page": 2
+        }
+      ]
+    },
+    "py": {
+      "call": "documents.directories",
+      "kwargs": {
+        "search": "contracts",
+        "include_shared_folders": true,
+        "params": {
+          "page": 2
+        }
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/public/document/v1/directories",
+          "query": [
+            [
+              "search",
+              "contracts"
+            ],
+            [
+              "includeSharedFolders",
+              "true"
+            ],
+            [
+              "page",
+              "2"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "documents.directory.basic",
+    "js": {
+      "call": "documents.directory",
+      "args": [
+        "dir-1"
+      ]
+    },
+    "py": {
+      "call": "documents.directory",
+      "args": [
+        "dir-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "dir-1",
+            "name": "Root"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/directories/dir-1",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": {
+        "id": "dir-1",
+        "name": "Root"
+      }
+    }
+  },
+  {
+    "id": "documents.list.default",
+    "js": {
+      "call": "documents.list",
+      "args": []
+    },
+    "py": {
+      "call": "documents.list"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "doc-1",
+              "name": "payroll.pdf"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "page": 2,
+            "lastPage": 2,
+            "perPage": 10
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/documents",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ],
+            [
+              "viewerReferenceType",
+              "employee"
+            ],
+            [
+              "viewerReferenceId",
+              "employee-1"
+            ]
+          ],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          }
+        }
+      ],
+      "result": {
+        "data": [
+          {
+            "id": "doc-1",
+            "name": "payroll.pdf"
+          }
+        ],
+        "meta": {
+          "total": 1,
+          "page": 2,
+          "lastPage": 2,
+          "perPage": 10
+        }
+      }
+    }
+  },
+  {
+    "id": "documents.list.paged",
+    "js": {
+      "call": "documents.list",
+      "args": [
+        {
+          "limit": 10,
+          "page": 2,
+          "parentDirectoryId": "dir-1"
+        }
+      ]
+    },
+    "py": {
+      "call": "documents.list",
+      "kwargs": {
+        "limit": 10,
+        "page": 2,
+        "parent_directory_id": "dir-1"
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/documents",
+          "query": [
+            [
+              "limit",
+              "10"
+            ],
+            [
+              "page",
+              "2"
+            ],
+            [
+              "parentDirectoryId",
+              "dir-1"
+            ],
+            [
+              "viewerReferenceType",
+              "employee"
+            ],
+            [
+              "viewerReferenceId",
+              "employee-1"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "documents.upload.minimal",
+    "js": {
+      "call": "documents.upload",
+      "args": [
+        {
+          "directoryId": "dir-1",
+          "file": {
+            "$blob": "cGRmLWJ5dGVz",
+            "type": "application/pdf"
+          },
+          "fileName": "contract.pdf"
+        }
+      ]
+    },
+    "py": {
+      "call": "documents.upload",
+      "kwargs": {
+        "directory_id": "dir-1",
+        "file": {
+          "$bytes": "cGRmLWJ5dGVz"
+        },
+        "file_name": "contract.pdf"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "id": "doc-2"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/directories/dir-1/documents",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "bodyContains": [
+            "name=\"document\"; filename=\"contract.pdf\"",
+            "pdf-bytes"
+          ]
+        }
+      ],
+      "result": {
+        "id": "doc-2"
+      }
+    }
+  },
+  {
+    "id": "documents.downloadUrl.nested",
+    "js": {
+      "call": "documents.downloadUrl",
+      "args": [
+        "doc-1"
+      ]
+    },
+    "py": {
+      "call": "documents.download_url",
+      "args": [
+        "doc-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "url": "https://cdn.example.com/file.pdf"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/documents/doc-1/url",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": "https://cdn.example.com/file.pdf"
+    }
+  },
+  {
+    "id": "documents.downloadUrl.topLevel",
+    "js": {
+      "call": "documents.downloadUrl",
+      "args": [
+        "doc-1"
+      ]
+    },
+    "py": {
+      "call": "documents.download_url",
+      "args": [
+        "doc-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "url": "https://cdn.example.com/top.pdf"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/documents/doc-1/url",
+          "query": []
+        }
+      ],
+      "result": "https://cdn.example.com/top.pdf"
+    }
+  },
+  {
+    "id": "documents.downloadUrl.missingUrl",
+    "js": {
+      "call": "documents.downloadUrl",
+      "args": [
+        "doc-1"
+      ]
+    },
+    "py": {
+      "call": "documents.download_url",
+      "args": [
+        "doc-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/documents/doc-1/url",
+          "query": []
+        }
+      ],
+      "error": {
+        "name": "SesameError",
+        "message": "Invalid download URL response"
+      }
+    }
+  }
+]
