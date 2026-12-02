@@ -1,8 +1,10 @@
 import json
+import re
 
 import httpx
+import pytest
 
-from sesamehr import BiClient
+from sesamehr import BiClient, SesameError
 from sesamehr.config import SesameConfig, resolve_config
 
 from conftest import Recorder
@@ -25,7 +27,8 @@ def test_url_and_headers():
     assert request.url == "https://gateway.sesametime.com/analytics/report-query"
     assert request.headers["Authorization"] == "Bearer test-token"
     assert request.headers["x-company-id"] == "company-1"
-    assert request.headers["X-Region"] == "EU1"
+    assert request.headers["X-Bi-Version"] == "2"
+    assert request.headers["X-Region"] == "eu1"
     assert request.headers["CSID"] == "company-1"
     assert request.headers["ESID"] == "employee-1"
 
@@ -102,3 +105,27 @@ def test_returns_rows():
     bi = make_bi(lambda request: httpx.Response(200, json=rows))
     result = bi.query({"from": "core_context_employee", "select": [{"field": "core_context_employee.name"}]})
     assert result == rows
+
+
+def test_unwraps_v2_envelope():
+    rows = [{"name": "Ana"}, {"name": "Luis"}]
+    payload = {"data": rows, "meta": {"total": 2, "limit": 50, "offset": 0}}
+    bi = make_bi(lambda request: httpx.Response(200, json=payload))
+    result = bi.query({"from": "core_context_employee", "select": [{"field": "core_context_employee.name"}]})
+    assert result == rows
+
+
+@pytest.mark.parametrize(
+    ("payload", "shape"),
+    [
+        ({"message": "ok"}, "object with keys [message]"),
+        ({"data": None, "meta": {}}, "object with keys [data, meta], data is null"),
+        ("rows", "str"),
+        (None, "null"),
+    ],
+)
+def test_rejects_unexpected_shape(payload, shape):
+    body = json.dumps(payload).encode()
+    bi = make_bi(lambda request: httpx.Response(200, content=body))
+    with pytest.raises(SesameError, match=re.escape(f"unexpected response shape ({shape})")):
+        bi.query({"from": "core_context_employee", "select": [{"field": "core_context_employee.name"}]})

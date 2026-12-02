@@ -49,7 +49,7 @@ from .modules.work_stats import WorkStatsModule, WorkStatsResult
 from .retry import with_retry
 from .types import Paginated, PaginationMeta, employee_filter
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     # Client

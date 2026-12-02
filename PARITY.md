@@ -21,7 +21,7 @@ http, bi, types, auth, autologin, client/exports):
 | Request body keys/values | identical |
 | BI query construction (from/select/where/group_by/order_by) | identical |
 | Retry policy (2 retries, 500 ms, 5xx + connection only) | identical |
-| Headers (Authorization/CSID/ESID/x-company-id/X-Region) | identical |
+| Headers (Authorization/CSID/ESID/x-company-id/X-Region/X-Bi-Version) | identical |
 | Public export surface | full parity (minus intentional idioms below) |
 
 Verification: a 25-unit adversarial source audit (each divergence re-checked by an
@@ -78,6 +78,19 @@ The audit + smoke test surfaced these; all are now resolved in the Python SDK:
 | `work_stats.summary` employee id | `or` truthiness (empty string fell through) | `is not None` check, matching TS `??` |
 | `auth` login token check | extra `isinstance` guard | falsiness-only, matching TS |
 | Public exports | `tenant_headers`, `default_should_retry` were public (TS keeps them internal) | removed from `__all__`; added `PermissionVisibilities`, `Reaction` to match TS |
+
+## BI v2 (0.1.1)
+
+The TS SDK moved BI to the gateway's v2 contract after the audit (`bc03e4a`, `79f5a97` on its
+`beta` branch); 0.1.0 still spoke v1. Without `X-Bi-Version: 2` the gateway sends a report-query
+down its legacy route, which only has upstreams for eu1 and eu2, so every BI-backed method failed
+in the other regions. 0.1.1 matches TS:
+
+- `X-Bi-Version: 2` on every report-query.
+- `X-Region` lower-cased (the gateway matches it case-sensitively).
+- Rows unwrapped from the v2 `{data, meta}` envelope; a bare v1 list is still accepted, and any
+  other shape raises `SesameError` naming the shape. The published TS betas return the envelope
+  as is; Sesame Studio patches that in its sandbox.
 
 ## Divergences fixed on the TypeScript side
 

@@ -109,3 +109,14 @@ def test_me_unwraps_array_response():
     assert me.is_validator is True
     assert me.entity_permissions[0].section == "payroll.complements"
     assert me.entity_permissions[0].read is True
+
+
+def test_list_parses_v2_envelope():
+    rows = [{"name": "Ana García", "email": "ana@company.com"}]
+    recorder = Recorder(lambda request: httpx.Response(200, json={"data": rows, "meta": {"total": 1}}))
+    sdk = make_sdk(recorder)
+
+    employees = sdk.employees.list()
+
+    assert recorder.last.headers["X-Bi-Version"] == "2"
+    assert [employee.name for employee in employees] == ["Ana García"]

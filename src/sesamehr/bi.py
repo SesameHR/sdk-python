@@ -6,8 +6,13 @@ from pydantic import Field
 from ._base import SesameModel
 from ._fetch import connection_error, safe_json
 from .config import ResolvedConfig, tenant_headers
-from .errors import SesameApiError
+from .errors import SesameApiError, SesameError
 from .retry import with_retry
+
+# The gateway sends a report-query without this header down its legacy v1 route,
+# which only has upstreams for some regions (eu1, eu2): every other region gets
+# a 5xx. The v2 route serves every region and wraps the rows in {data, meta}.
+_BI_VERSION = "2"
 
 
 class BiSelectField(SesameModel):
@@ -85,9 +90,9 @@ class BiClient:
         parsed = query if isinstance(query, BiQuery) else BiQuery.model_validate(query)
         url = f"{self._config.bi_base_url}/analytics/report-query"
         body = _build_body(parsed)
-        return with_retry(lambda: self._do_fetch(url, body))
+        return _unwrap_rows(with_retry(lambda: self._do_fetch(url, body)))
 
-    def _do_fetch(self, url: str, body: dict[str, Any]) -> list[dict[str, Any]]:
+    def _do_fetch(self, url: str, body: dict[str, Any]) -> Any:
         try:
             response = self._client.post(
                 url,
@@ -95,7 +100,10 @@ class BiClient:
                     "Content-Type": "application/json",
                     "Authorization": f"Bearer {self._config.token}",
                     "x-company-id": self._config.company_id,
-                    "X-Region": self._config.region,
+                    "X-Bi-Version": _BI_VERSION,
+                    # The gateway matches X-Region case-sensitively against lowercase
+                    # region names; anything else silently falls to the default upstream.
+                    "X-Region": self._config.region.lower(),
                     **tenant_headers(self._config),
                 },
                 json=body,
@@ -107,3 +115,37 @@ class BiClient:
             raise
         except Exception as exc:
             raise connection_error(exc) from exc
+
+
+def _unwrap_rows(body: Any) -> list[dict[str, Any]]:
+    """Return the rows of a report-query response, whichever contract answered.
+
+    v2 (``X-Bi-Version: 2``, what :class:`BiClient` sends) wraps them in a
+    ``{data, meta}`` envelope; v1 answers the bare row list. ``meta`` is dropped:
+    every caller pages with its own ``limit``/``offset``. Any other shape raises
+    here, naming the shape (never the values), instead of failing later in the
+    caller.
+    """
+    if isinstance(body, list):
+        return body
+    if isinstance(body, dict) and isinstance(body.get("data"), list):
+        return body["data"]
+    raise SesameError(
+        f"BI report-query returned an unexpected response shape ({_describe_shape(body)}); "
+        "expected a row list or a {data: [...]} envelope.",
+        response=body,
+    )
+
+
+def _describe_shape(value: Any) -> str:
+    """Describe a response body by its keys and types only, safe to log."""
+    if value is None:
+        return "null"
+    if not isinstance(value, dict):
+        return type(value).__name__
+    keys = [str(key) for key in list(value)[:10]]
+    listed = f"object with keys [{', '.join(keys)}]" if keys else "empty object"
+    if "data" not in value:
+        return listed
+    data = value["data"]
+    return f"{listed}, data is {'null' if data is None else type(data).__name__}"
