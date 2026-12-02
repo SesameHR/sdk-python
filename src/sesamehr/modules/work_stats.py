@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from pydantic import Field
 
 from .._base import SesameModel
@@ -39,6 +41,16 @@ class WorkStatsResult(SesameModel):
     checks_geo: ChecksGeo = Field(default_factory=ChecksGeo)
 
 
+class WorkedHoursEntry(SesameModel):
+    """A per-employee worked-vs-expected row from the public worked-hours report
+    (`SumComputedHourStatForApiView`)."""
+
+    employee_id: str | None = None
+    seconds_worked: int | None = None
+    seconds_to_work: int | None = None
+    seconds_balance: int | None = None
+
+
 class WorkStatsModule:
     """Work statistics — hours worked vs expected, balance, averages, and check origin breakdowns."""
 
@@ -57,3 +69,35 @@ class WorkStatsModule:
             },
         )
         return WorkStatsResult.model_validate(response["data"])
+
+    def worked_hours(
+        self,
+        from_: str,
+        to: str,
+        *,
+        employee_ids: list[str] | None = None,
+        with_checks: bool | None = None,
+        page: int | None = None,
+        items_per_page: int | None = None,
+    ) -> list[WorkedHoursEntry]:
+        """GET `/public/schedule/v1/reports/worked-hours` — worked vs expected hours
+        per employee for a date range, optionally restricted to `employee_ids`
+        (omit for the whole company). Unlike `summary` (single employee), this
+        report takes a multi-employee filter, so you can aggregate by department.
+
+        Deprecated: calls a Public API path with the user token, outside the SDK's
+        contract. Use `sdk.schedule.computed_hour_stat.list(...)` (private); it
+        returns one row per employee per day and filters by a single employee.
+        """
+        data = self._http.get_data(
+            "/public/schedule/v1/reports/worked-hours",
+            {
+                "from": from_,
+                "to": to,
+                "employeeIds": employee_ids,
+                "withChecks": with_checks,
+                "page": page,
+                "itemsPerPage": items_per_page,
+            },
+        )
+        return [WorkedHoursEntry.model_validate(item) for item in data]

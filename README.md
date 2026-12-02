@@ -1,6 +1,6 @@
 # Sesame HR Python SDK
 
-Official Python SDK for the [Sesame HR](https://www.sesamehr.com) API. Synchronous client built on `httpx` with `pydantic` models. Python port of [`@sesamehr/sdk`](https://github.com/SesameHR/sdk).
+Official Python SDK for the [Sesame HR](https://www.sesamehr.com) API. Synchronous client built on `httpx` with `pydantic` models. Python port of [`@sesamehr/sdk`](https://github.com/SesameHR/sdk-javascript): same methods, same requests (see [PARITY.md](PARITY.md)).
 
 ## Install
 
@@ -62,6 +62,21 @@ with SesameSDK.login("user@company.com", "****") as sdk:
 | `sdk.contracts` | Contracts, expirations, type/status breakdowns |
 | `sdk.notifications` | Push notifications to the mobile app |
 | `sdk.community` | Wall channels, posts and comments; publish posts |
+| `sdk.departments` | Departments |
+| `sdk.salaries` | Salary roster, history, current salary, gender pay reports |
+| `sdk.schedule_templates` | Schedule templates |
+| `sdk.analytics` | Ready-made BI analytics (absences, shifts, profile completeness, demographics, checks by device/office) |
+
+### Private API
+
+Every bounded context of the backend Private API (`/private/<context>/v<n>`) is available too, with one method per route: `sdk.core`, `sdk.schedule`, `sdk.contract_context`, `sdk.document_context`, `sdk.request`, `sdk.agenda`, `sdk.okr`, `sdk.payroll`, `sdk.ai` and the rest (40 contexts). They are imported the first time you use them.
+
+```python
+events = sdk.agenda.agenda.list(employee_id, from_="2026-06-01", to="2026-06-30")
+sdk.agenda.agenda.create(title="Review", start_date="2026-06-10", end_date="2026-06-10")
+```
+
+Optional arguments you leave out are not sent; passing `None` sends JSON `null`.
 
 All methods return pydantic models with snake_case attributes (the camelCase API fields are mapped automatically; unknown fields are kept in `model_extra`).
 
@@ -97,6 +112,23 @@ with open("photo.png", "rb") as f:
     )
 ```
 
+### Acting as another employee
+
+A multi-company or multi-employee user can act as any of their own employee records (this is not admin impersonation):
+
+```python
+acting = sdk.as_("11111111-2222-3333-4444-555555555555", company_id="...")
+acting.checks.clock_in()
+```
+
+### Development environments
+
+Regions `sq1`–`sq13` target the development backends (`environment="development"` is set for you). BI is blocked there unless you pass a `bi_base_url` such as the `gateway-sqx` gateway.
+
+```python
+sdk = SesameSDK.login("user@company.com", "****", server="sq1")
+```
+
 ## Error handling
 
 ```python
@@ -105,6 +137,7 @@ from sesamehr import SesameApiError, SesameConnectionError
 try:
     sdk.checks.clock_in()
 except SesameApiError as e:
+    # 422s carry the per-field detail: [{"field": "items.0.name", "message": "..."}]
     print(e.status, e.message, e.errors)
 except SesameConnectionError as e:
     print("network problem:", e)
@@ -115,6 +148,8 @@ Requests are retried automatically (2 retries, 500 ms delay) on connection error
 ## Differences vs the TypeScript SDK
 
 - Synchronous API (no `await`).
+- `sdk.as(...)` is `sdk.as_(...)` (`as` is a reserved word).
+- TS options objects become keyword arguments: `sdk.employees.list({ limit: 5 })` → `sdk.employees.list(limit=5)`. Free-form query objects go in `params={...}`.
 - Methods and fields are snake_case: `sdk.workStats.summary()` → `sdk.work_stats.summary()`, `employee.workStatus` → `employee.work_status`.
 - `timeout` is in **seconds** (TS uses milliseconds). Default: 30.
 - Date-range methods take `from`/`to` as positional arguments (`from` is a reserved word in Python): `sdk.checks.history("2026-06-01", "2026-06-12")`.
@@ -124,9 +159,22 @@ Requests are retried automatically (2 retries, 500 ms delay) on connection error
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -e . pytest
+pip install -e . --group dev   # pip >= 25.1
 pytest
+mypy
 ```
+
+Parity with the TS SDK (CI runs all of this, plus a weekly run against the latest TS beta):
+
+```bash
+npm ci --prefix contract/js && node contract/js/run.mjs   # contract cases against the TS SDK
+python contract/surface/check.py                           # every TS method exists here and has a case
+npm ci --prefix scripts/gen_private
+node scripts/gen_private/generate.mjs [--sdk <version>]    # regenerate src/sesamehr/private
+node scripts/gen_private/generate.mjs --check              # fail if generated code is stale
+```
+
+Versioning: the Python version is the TS version it matches, in PyPI spelling (`0.8.0b10` = TS `0.8.0-beta.10`).
 
 ## License
 

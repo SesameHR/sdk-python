@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import builtins
+from typing import Any
+
 from pydantic import Field
 
 from .._base import SesameModel
@@ -41,9 +44,9 @@ class ExpensePageMeta(SesameModel):
 
 class ExpensePage(SesameModel):
     """Envelope returned by the expenses endpoints: the list plus aggregate
-    totals, plus the pagination `meta`. NOTE: the TS SDK mistypes this as
-    `Paginated<Expense>` — the real API nests the list under `data.expenses`
-    alongside summary totals. Modeled here from the real response shape."""
+    totals, plus the pagination `meta`. The API nests the list under
+    `data.expenses` alongside summary totals — it is NOT the standard
+    `Paginated` envelope."""
 
     expenses: list[Expense] = Field(default_factory=list)
     total_amount: float | None = None
@@ -89,7 +92,7 @@ class ExpensesModule:
         data = self._http.get_data(f"/api/v3/expenses/{expense_id}")
         return Expense.model_validate(data)
 
-    def categories(self) -> list[ExpenseCategory]:
+    def categories(self) -> builtins.list[ExpenseCategory]:
         """Get available expense categories."""
         data = self._http.get_data("/api/v3/expense-categories")
         return [ExpenseCategory.model_validate(item) for item in data]
@@ -119,10 +122,12 @@ class ExpensesModule:
         return self._page(response)
 
     @staticmethod
-    def _page(response: dict) -> ExpensePage:
-        data = response.get("data") if isinstance(response, dict) else None
-        page = ExpensePage.model_validate(data or {})
-        meta = response.get("meta") if isinstance(response, dict) else None
-        if meta:
-            page.meta = ExpensePageMeta.model_validate(meta)
-        return page
+    def _page(response: Any) -> ExpensePage:
+        """`{...response.data, meta: response.meta}`, as the TS SDK builds it."""
+        body = response if isinstance(response, dict) else {}
+        data = body.get("data")
+        merged = dict(data) if isinstance(data, dict) else {}
+        merged.pop("meta", None)
+        if body.get("meta") is not None:
+            merged["meta"] = body["meta"]
+        return ExpensePage.model_validate(merged)

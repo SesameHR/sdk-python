@@ -1,0 +1,4732 @@
+[
+  {
+    "id": "analytics.vacationDaysOff.defaults",
+    "js": {
+      "call": "analytics.vacationDaysOff",
+      "args": [
+        {
+          "from": "2026-05-01",
+          "to": "2026-05-31"
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.vacation_days_off",
+      "args": [
+        "2026-05-01",
+        "2026-05-31"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "employeeId": "e2",
+            "date": "2026-05-06",
+            "timeType": "full_day",
+            "vacationType": "V",
+            "requestType": "create",
+            "requestStatus": "accepted"
+          },
+          {
+            "employeeId": "e1",
+            "date": "2026-05-04",
+            "timeType": "full_day",
+            "vacationType": "V",
+            "requestType": "create",
+            "requestStatus": "accepted"
+          },
+          {
+            "employeeId": "e1",
+            "date": "2026-05-04",
+            "timeType": "full_day",
+            "vacationType": "V",
+            "requestType": "delete",
+            "requestStatus": "accepted"
+          },
+          {
+            "employeeId": "e1",
+            "date": "2026-05-06",
+            "timeType": "full_day",
+            "vacationType": "V",
+            "requestType": "edit",
+            "requestStatus": "accepted"
+          },
+          {
+            "employeeId": "e1",
+            "date": "2026-05-06",
+            "timeType": "full_day",
+            "vacationType": "V",
+            "requestType": "create",
+            "requestStatus": "accepted"
+          },
+          {
+            "employeeId": "e2",
+            "date": "2026-05-05",
+            "timeType": "full_day",
+            "vacationType": "V",
+            "requestType": "create",
+            "requestStatus": "by_admin"
+          },
+          {
+            "employeeId": "e2",
+            "date": "2026-05-07",
+            "timeType": "full_day",
+            "vacationType": "V",
+            "requestType": "delete",
+            "requestStatus": "pending"
+          },
+          {
+            "employeeId": "e3",
+            "date": "2026-05-02",
+            "requestType": "create",
+            "requestStatus": "accepted"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_day_off",
+            "select": [
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employeeId",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.day_off_time_type",
+                "aggregate": null,
+                "alias": "timeType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_vacation_type.name",
+                "aggregate": null,
+                "alias": "vacationType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.type",
+                "aggregate": null,
+                "alias": "requestType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "aggregate": null,
+                "alias": "requestStatus",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": ">=",
+                "value": "2026-05-01"
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": "<=",
+                "value": "2026-05-31"
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "operator": "IN",
+                "value": [
+                  "accepted",
+                  "by_admin"
+                ]
+              },
+              {
+                "field": "schedule_context_vacation_type.id",
+                "operator": "IS NOT NULL"
+              }
+            ],
+            "group_by": [
+              "core_context_employee.id",
+              "schedule_context_day_off.date",
+              "schedule_context_day_off.day_off_time_type",
+              "schedule_context_vacation_type.name",
+              "schedule_context_day_off_request.type",
+              "schedule_context_day_off_request.status"
+            ],
+            "order_by": [],
+            "limit": 50000,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "employeeId": "e3",
+          "date": "2026-05-02",
+          "timeType": null,
+          "vacationType": null
+        },
+        {
+          "employeeId": "e1",
+          "date": "2026-05-06",
+          "timeType": "full_day",
+          "vacationType": "V"
+        },
+        {
+          "employeeId": "e2",
+          "date": "2026-05-06",
+          "timeType": "full_day",
+          "vacationType": "V"
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.vacationDaysOff.allOptions",
+    "js": {
+      "call": "analytics.vacationDaysOff",
+      "args": [
+        {
+          "from": "2026-05-01",
+          "to": "2026-05-31",
+          "employeeIds": [
+            "e1",
+            "e2"
+          ],
+          "statuses": [
+            "pending"
+          ],
+          "includeTimes": true,
+          "limit": 500
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.vacation_days_off",
+      "args": [
+        "2026-05-01",
+        "2026-05-31"
+      ],
+      "kwargs": {
+        "employee_ids": [
+          "e1",
+          "e2"
+        ],
+        "statuses": [
+          "pending"
+        ],
+        "include_times": true,
+        "limit": 500
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1",
+              "date": "2026-05-04",
+              "timeType": "partial_day",
+              "vacationType": "V",
+              "requestType": "create",
+              "requestStatus": "pending",
+              "startTime": "09:00",
+              "endTime": "11:00"
+            },
+            {
+              "employeeId": "e1",
+              "date": "2026-05-04",
+              "timeType": "partial_day",
+              "vacationType": "V",
+              "requestType": "create",
+              "requestStatus": "pending",
+              "startTime": "15:00",
+              "endTime": "17:00"
+            },
+            {
+              "employeeId": "e1",
+              "date": "2026-05-05",
+              "timeType": "full_day",
+              "vacationType": "A",
+              "requestType": "create",
+              "requestStatus": "pending"
+            },
+            {
+              "employeeId": "e1",
+              "date": "2026-05-05",
+              "timeType": "full_day",
+              "vacationType": "A",
+              "requestType": "delete",
+              "requestStatus": "accepted"
+            },
+            {
+              "employeeId": "e1",
+              "date": "2026-05-05",
+              "timeType": "full_day",
+              "vacationType": "B",
+              "requestType": "create",
+              "requestStatus": "pending"
+            },
+            {
+              "employeeId": "e2",
+              "date": "2026-05-08",
+              "timeType": "full_day",
+              "vacationType": "V",
+              "requestType": "create",
+              "requestStatus": "accepted"
+            }
+          ],
+          "meta": {
+            "currentPage": 1,
+            "perPage": 500,
+            "hasMore": false
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_day_off",
+            "select": [
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employeeId",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.day_off_time_type",
+                "aggregate": null,
+                "alias": "timeType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_vacation_type.name",
+                "aggregate": null,
+                "alias": "vacationType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.type",
+                "aggregate": null,
+                "alias": "requestType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "aggregate": null,
+                "alias": "requestStatus",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.start_time",
+                "aggregate": null,
+                "alias": "startTime",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.end_time",
+                "aggregate": null,
+                "alias": "endTime",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": ">=",
+                "value": "2026-05-01"
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": "<=",
+                "value": "2026-05-31"
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "operator": "IN",
+                "value": [
+                  "pending",
+                  "accepted",
+                  "by_admin"
+                ]
+              },
+              {
+                "field": "core_context_employee.id",
+                "operator": "IN",
+                "value": [
+                  "e1",
+                  "e2"
+                ]
+              },
+              {
+                "field": "schedule_context_vacation_type.id",
+                "operator": "IS NOT NULL"
+              }
+            ],
+            "group_by": [
+              "core_context_employee.id",
+              "schedule_context_day_off.date",
+              "schedule_context_day_off.day_off_time_type",
+              "schedule_context_vacation_type.name",
+              "schedule_context_day_off_request.type",
+              "schedule_context_day_off_request.status",
+              "schedule_context_day_off.start_time",
+              "schedule_context_day_off.end_time"
+            ],
+            "order_by": [],
+            "limit": 500,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "employeeId": "e1",
+          "date": "2026-05-04",
+          "timeType": "partial_day",
+          "vacationType": "V",
+          "startTime": "09:00",
+          "endTime": "11:00"
+        },
+        {
+          "employeeId": "e1",
+          "date": "2026-05-04",
+          "timeType": "partial_day",
+          "vacationType": "V",
+          "startTime": "15:00",
+          "endTime": "17:00"
+        },
+        {
+          "employeeId": "e1",
+          "date": "2026-05-05",
+          "timeType": "full_day",
+          "vacationType": "B",
+          "startTime": null,
+          "endTime": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.vacationDaysOff.truncated",
+    "js": {
+      "call": "analytics.vacationDaysOff",
+      "args": [
+        {
+          "from": "2026-05-01",
+          "to": "2026-05-31",
+          "limit": 1
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.vacation_days_off",
+      "args": [
+        "2026-05-01",
+        "2026-05-31"
+      ],
+      "kwargs": {
+        "limit": 1
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1",
+              "date": "2026-05-04",
+              "timeType": "full_day",
+              "vacationType": "V",
+              "requestType": "create",
+              "requestStatus": "accepted"
+            }
+          ],
+          "meta": {
+            "currentPage": 1,
+            "perPage": 1,
+            "hasMore": true
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_day_off",
+            "select": [
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employeeId",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.day_off_time_type",
+                "aggregate": null,
+                "alias": "timeType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_vacation_type.name",
+                "aggregate": null,
+                "alias": "vacationType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.type",
+                "aggregate": null,
+                "alias": "requestType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "aggregate": null,
+                "alias": "requestStatus",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": ">=",
+                "value": "2026-05-01"
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": "<=",
+                "value": "2026-05-31"
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "operator": "IN",
+                "value": [
+                  "accepted",
+                  "by_admin"
+                ]
+              },
+              {
+                "field": "schedule_context_vacation_type.id",
+                "operator": "IS NOT NULL"
+              }
+            ],
+            "group_by": [
+              "core_context_employee.id",
+              "schedule_context_day_off.date",
+              "schedule_context_day_off.day_off_time_type",
+              "schedule_context_vacation_type.name",
+              "schedule_context_day_off_request.type",
+              "schedule_context_day_off_request.status"
+            ],
+            "order_by": [],
+            "limit": 1,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "error": {
+        "name": "SesameError"
+      }
+    }
+  },
+  {
+    "id": "analytics.vacationDaysOff.unknownEnvelope",
+    "js": {
+      "call": "analytics.vacationDaysOff",
+      "args": [
+        {
+          "from": "2026-05-01",
+          "to": "2026-05-31"
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.vacation_days_off",
+      "args": [
+        "2026-05-01",
+        "2026-05-31"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "rows": [
+            {
+              "employeeId": "e1",
+              "date": "2026-05-04",
+              "timeType": "full_day",
+              "vacationType": "V",
+              "requestType": "create",
+              "requestStatus": "accepted"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_day_off",
+            "select": [
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employeeId",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.day_off_time_type",
+                "aggregate": null,
+                "alias": "timeType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_vacation_type.name",
+                "aggregate": null,
+                "alias": "vacationType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.type",
+                "aggregate": null,
+                "alias": "requestType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "aggregate": null,
+                "alias": "requestStatus",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": ">=",
+                "value": "2026-05-01"
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "operator": "<=",
+                "value": "2026-05-31"
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "operator": "IN",
+                "value": [
+                  "accepted",
+                  "by_admin"
+                ]
+              },
+              {
+                "field": "schedule_context_vacation_type.id",
+                "operator": "IS NOT NULL"
+              }
+            ],
+            "group_by": [
+              "core_context_employee.id",
+              "schedule_context_day_off.date",
+              "schedule_context_day_off.day_off_time_type",
+              "schedule_context_vacation_type.name",
+              "schedule_context_day_off_request.type",
+              "schedule_context_day_off_request.status"
+            ],
+            "order_by": [],
+            "limit": 50000,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": []
+    }
+  },
+  {
+    "id": "analytics.vacationDaysOff.emptyEmployeeIds",
+    "js": {
+      "call": "analytics.vacationDaysOff",
+      "args": [
+        {
+          "from": "2026-05-01",
+          "to": "2026-05-31",
+          "employeeIds": []
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.vacation_days_off",
+      "args": [
+        "2026-05-01",
+        "2026-05-31"
+      ],
+      "kwargs": {
+        "employee_ids": []
+      }
+    },
+    "expect": {
+      "requests": [],
+      "result": []
+    }
+  },
+  {
+    "id": "analytics.vacationDaysOff.emptyStatuses",
+    "js": {
+      "call": "analytics.vacationDaysOff",
+      "args": [
+        {
+          "from": "2026-05-01",
+          "to": "2026-05-31",
+          "statuses": []
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.vacation_days_off",
+      "args": [
+        "2026-05-01",
+        "2026-05-31"
+      ],
+      "kwargs": {
+        "statuses": []
+      }
+    },
+    "expect": {
+      "requests": [],
+      "result": []
+    }
+  },
+  {
+    "id": "analytics.vacationDaysOff.invalidDate",
+    "js": {
+      "call": "analytics.vacationDaysOff",
+      "args": [
+        {
+          "from": "2026-05-01",
+          "to": "2026-02-30"
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.vacation_days_off",
+      "args": [
+        "2026-05-01",
+        "2026-02-30"
+      ]
+    },
+    "expect": {
+      "requests": [],
+      "error": {
+        "name": "SesameError"
+      }
+    }
+  },
+  {
+    "id": "analytics.dayOffRequests.defaults",
+    "js": {
+      "call": "analytics.dayOffRequests",
+      "args": []
+    },
+    "py": {
+      "call": "analytics.day_off_requests"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "requestId": "r1",
+            "employeeId": "e1",
+            "status": "accepted",
+            "type": "create",
+            "comment": "Playa",
+            "resolutionComment": "",
+            "hasDocument": 0,
+            "createdAt": "2026-05-01 10:00:00",
+            "updatedAt": "2026-05-02 10:00:00",
+            "resolvedAt": "2026-05-02 10:00:00",
+            "autoAcceptedByExecutor": true,
+            "managerName": "Oscar",
+            "vacationType": "Sesame Valencia",
+            "absenceType": null,
+            "absencePrivacy": null,
+            "startDate": "2026-06-01",
+            "endDate": "2026-06-05",
+            "days": "5"
+          },
+          {
+            "requestId": "r1",
+            "employeeId": "e1",
+            "status": "accepted",
+            "type": "create",
+            "comment": "Playa",
+            "resolutionComment": "",
+            "hasDocument": 0,
+            "createdAt": "2026-05-01 10:00:00",
+            "updatedAt": "2026-05-02 10:00:00",
+            "resolvedAt": "2026-05-02 10:00:00",
+            "autoAcceptedByExecutor": true,
+            "managerName": "Cristina",
+            "vacationType": "Sesame Valencia",
+            "absenceType": null,
+            "absencePrivacy": null,
+            "startDate": "2026-06-01",
+            "endDate": "2026-06-05",
+            "days": "5"
+          },
+          {
+            "requestId": "r1",
+            "employeeId": "e1",
+            "status": "accepted",
+            "type": "create",
+            "comment": "Playa",
+            "resolutionComment": "",
+            "hasDocument": 0,
+            "createdAt": "2026-05-01 10:00:00",
+            "updatedAt": "2026-05-02 10:00:00",
+            "resolvedAt": "2026-05-02 10:00:00",
+            "autoAcceptedByExecutor": true,
+            "managerName": " ",
+            "vacationType": "Sesame Valencia",
+            "absenceType": null,
+            "absencePrivacy": null,
+            "startDate": "2026-06-01",
+            "endDate": "2026-06-05",
+            "days": "5"
+          },
+          {
+            "requestId": "r1",
+            "employeeId": "e1",
+            "status": "accepted",
+            "type": "create",
+            "comment": "Playa",
+            "resolutionComment": "",
+            "hasDocument": 0,
+            "createdAt": "2026-05-01 10:00:00",
+            "updatedAt": "2026-05-02 10:00:00",
+            "resolvedAt": "2026-05-02 10:00:00",
+            "autoAcceptedByExecutor": true,
+            "managerName": "Oscar",
+            "vacationType": "Sesame Valencia",
+            "absenceType": null,
+            "absencePrivacy": null,
+            "startDate": "2026-06-01",
+            "endDate": "2026-06-05",
+            "days": "5"
+          },
+          {
+            "requestId": "r2",
+            "employeeId": "e1",
+            "status": "pending",
+            "type": "create",
+            "comment": "Playa",
+            "resolutionComment": "",
+            "hasDocument": "1",
+            "createdAt": "2026-05-01 10:00:00",
+            "updatedAt": null,
+            "resolvedAt": null,
+            "autoAcceptedByExecutor": "0",
+            "managerName": null,
+            "vacationType": "Sesame Valencia",
+            "absenceType": null,
+            "absencePrivacy": null,
+            "startDate": null,
+            "endDate": null,
+            "days": 0
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_day_off_request",
+            "select": [
+              {
+                "field": "schedule_context_day_off_request.id",
+                "aggregate": null,
+                "alias": "requestId",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employeeId",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.comment",
+                "aggregate": null,
+                "alias": "comment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.resolution_comment",
+                "aggregate": null,
+                "alias": "resolutionComment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.has_document",
+                "aggregate": null,
+                "alias": "hasDocument",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.created_at",
+                "aggregate": null,
+                "alias": "createdAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.updated_at",
+                "aggregate": null,
+                "alias": "updatedAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.resolved_at",
+                "aggregate": null,
+                "alias": "resolvedAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.auto_accepted_by_executor",
+                "aggregate": null,
+                "alias": "autoAcceptedByExecutor",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request_manager.name",
+                "aggregate": null,
+                "alias": "managerName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_vacation_type.name",
+                "aggregate": null,
+                "alias": "vacationType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_absence_type.name",
+                "aggregate": null,
+                "alias": "absenceType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_absence_type.type",
+                "aggregate": null,
+                "alias": "absencePrivacy",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": "MIN",
+                "alias": "startDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": "MAX",
+                "alias": "endDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": "COUNT",
+                "alias": "days",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_vacation_type.id",
+                "operator": "IS NOT NULL"
+              }
+            ],
+            "group_by": [
+              "schedule_context_day_off_request.id",
+              "core_context_employee.id",
+              "schedule_context_day_off_request.status",
+              "schedule_context_day_off_request.type",
+              "schedule_context_day_off_request.comment",
+              "schedule_context_day_off_request.resolution_comment",
+              "schedule_context_day_off_request.has_document",
+              "schedule_context_day_off_request.created_at",
+              "schedule_context_day_off_request.updated_at",
+              "schedule_context_day_off_request.resolved_at",
+              "schedule_context_day_off_request.auto_accepted_by_executor",
+              "schedule_context_day_off_request_manager.name",
+              "schedule_context_vacation_type.name",
+              "schedule_context_absence_type.name",
+              "schedule_context_absence_type.type"
+            ],
+            "order_by": [],
+            "limit": 50000,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "requestId": "r1",
+          "employeeId": "e1",
+          "status": "accepted",
+          "type": "create",
+          "comment": "Playa",
+          "resolutionComment": null,
+          "hasDocument": false,
+          "createdAt": "2026-05-01 10:00:00",
+          "updatedAt": "2026-05-02 10:00:00",
+          "resolvedAt": "2026-05-02 10:00:00",
+          "autoAcceptedByExecutor": true,
+          "managerNames": [
+            "Oscar",
+            "Cristina"
+          ],
+          "vacationType": "Sesame Valencia",
+          "absenceType": null,
+          "absenceTypePrivate": false,
+          "startDate": "2026-06-01",
+          "endDate": "2026-06-05",
+          "days": 5
+        },
+        {
+          "requestId": "r2",
+          "employeeId": "e1",
+          "status": "pending",
+          "type": "create",
+          "comment": "Playa",
+          "resolutionComment": null,
+          "hasDocument": true,
+          "createdAt": "2026-05-01 10:00:00",
+          "updatedAt": null,
+          "resolvedAt": null,
+          "autoAcceptedByExecutor": false,
+          "managerNames": [],
+          "vacationType": "Sesame Valencia",
+          "absenceType": null,
+          "absenceTypePrivate": false,
+          "startDate": null,
+          "endDate": null,
+          "days": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.dayOffRequests.allOptions",
+    "js": {
+      "call": "analytics.dayOffRequests",
+      "args": [
+        {
+          "kind": "absence",
+          "status": "accepted",
+          "dateField": "resolved_at",
+          "fromDate": "2026-05-01",
+          "toDate": "2026-12-31",
+          "employeeIds": [
+            "employee-1",
+            "e2"
+          ],
+          "requestIds": [
+            "r1",
+            "r2",
+            "r3"
+          ],
+          "limit": 100
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.day_off_requests",
+      "kwargs": {
+        "kind": "absence",
+        "status": "accepted",
+        "date_field": "resolved_at",
+        "from_date": "2026-05-01",
+        "to_date": "2026-12-31",
+        "employee_ids": [
+          "employee-1",
+          "e2"
+        ],
+        "request_ids": [
+          "r1",
+          "r2",
+          "r3"
+        ],
+        "limit": 100
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "requestId": "r1",
+              "employeeId": "employee-1",
+              "status": "accepted",
+              "type": "create",
+              "comment": "Playa",
+              "resolutionComment": "",
+              "hasDocument": 0,
+              "createdAt": "2026-05-01 10:00:00",
+              "updatedAt": "2026-05-02 10:00:00",
+              "resolvedAt": "2026-05-02 10:00:00",
+              "autoAcceptedByExecutor": true,
+              "managerName": "Oscar",
+              "vacationType": null,
+              "absenceType": "Médica",
+              "absencePrivacy": "private",
+              "startDate": "2026-06-01",
+              "endDate": "2026-06-05",
+              "days": "5"
+            },
+            {
+              "requestId": "r2",
+              "employeeId": "e2",
+              "status": "accepted",
+              "type": "create",
+              "comment": "Playa",
+              "resolutionComment": "",
+              "hasDocument": 0,
+              "createdAt": "2026-05-01 10:00:00",
+              "updatedAt": "2026-05-02 10:00:00",
+              "resolvedAt": "2026-05-02 10:00:00",
+              "autoAcceptedByExecutor": true,
+              "managerName": "Oscar",
+              "vacationType": "",
+              "absenceType": "Médica",
+              "absencePrivacy": "private",
+              "startDate": "2026-06-01",
+              "endDate": "2026-06-05",
+              "days": "5"
+            },
+            {
+              "requestId": "r3",
+              "employeeId": "e2",
+              "status": "accepted",
+              "type": "create",
+              "comment": "Playa",
+              "resolutionComment": "",
+              "hasDocument": 0,
+              "createdAt": "2026-05-01 10:00:00",
+              "updatedAt": "2026-05-02 10:00:00",
+              "resolvedAt": "2026-05-02 10:00:00",
+              "autoAcceptedByExecutor": true,
+              "managerName": "Oscar",
+              "vacationType": null,
+              "absenceType": "entities.absenceType.remote",
+              "absencePrivacy": "public",
+              "startDate": "2026-06-01",
+              "endDate": "2026-06-05",
+              "days": 3
+            }
+          ],
+          "meta": {
+            "currentPage": 1,
+            "perPage": 100,
+            "hasMore": false
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_day_off_request",
+            "select": [
+              {
+                "field": "schedule_context_day_off_request.id",
+                "aggregate": null,
+                "alias": "requestId",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employeeId",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.comment",
+                "aggregate": null,
+                "alias": "comment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.resolution_comment",
+                "aggregate": null,
+                "alias": "resolutionComment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.has_document",
+                "aggregate": null,
+                "alias": "hasDocument",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.created_at",
+                "aggregate": null,
+                "alias": "createdAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.updated_at",
+                "aggregate": null,
+                "alias": "updatedAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.resolved_at",
+                "aggregate": null,
+                "alias": "resolvedAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.auto_accepted_by_executor",
+                "aggregate": null,
+                "alias": "autoAcceptedByExecutor",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request_manager.name",
+                "aggregate": null,
+                "alias": "managerName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_vacation_type.name",
+                "aggregate": null,
+                "alias": "vacationType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_absence_type.name",
+                "aggregate": null,
+                "alias": "absenceType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_absence_type.type",
+                "aggregate": null,
+                "alias": "absencePrivacy",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": "MIN",
+                "alias": "startDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": "MAX",
+                "alias": "endDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": "COUNT",
+                "alias": "days",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_absence_type.id",
+                "operator": "IS NOT NULL"
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "operator": "=",
+                "value": "accepted"
+              },
+              {
+                "field": "schedule_context_day_off_request.resolved_at",
+                "operator": ">=",
+                "value": "2026-05-01"
+              },
+              {
+                "field": "schedule_context_day_off_request.resolved_at",
+                "operator": "<",
+                "value": "2027-01-01"
+              },
+              {
+                "field": "core_context_employee.id",
+                "operator": "IN",
+                "value": [
+                  "employee-1",
+                  "e2"
+                ]
+              },
+              {
+                "field": "schedule_context_day_off_request.id",
+                "operator": "IN",
+                "value": [
+                  "r1",
+                  "r2",
+                  "r3"
+                ]
+              }
+            ],
+            "group_by": [
+              "schedule_context_day_off_request.id",
+              "core_context_employee.id",
+              "schedule_context_day_off_request.status",
+              "schedule_context_day_off_request.type",
+              "schedule_context_day_off_request.comment",
+              "schedule_context_day_off_request.resolution_comment",
+              "schedule_context_day_off_request.has_document",
+              "schedule_context_day_off_request.created_at",
+              "schedule_context_day_off_request.updated_at",
+              "schedule_context_day_off_request.resolved_at",
+              "schedule_context_day_off_request.auto_accepted_by_executor",
+              "schedule_context_day_off_request_manager.name",
+              "schedule_context_vacation_type.name",
+              "schedule_context_absence_type.name",
+              "schedule_context_absence_type.type"
+            ],
+            "order_by": [],
+            "limit": 100,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "requestId": "r1",
+          "employeeId": "employee-1",
+          "status": "accepted",
+          "type": "create",
+          "comment": "Playa",
+          "resolutionComment": null,
+          "hasDocument": false,
+          "createdAt": "2026-05-01 10:00:00",
+          "updatedAt": "2026-05-02 10:00:00",
+          "resolvedAt": "2026-05-02 10:00:00",
+          "autoAcceptedByExecutor": true,
+          "managerNames": [
+            "Oscar"
+          ],
+          "vacationType": null,
+          "absenceType": "Médica",
+          "absenceTypePrivate": true,
+          "startDate": "2026-06-01",
+          "endDate": "2026-06-05",
+          "days": 5
+        },
+        {
+          "requestId": "r2",
+          "employeeId": "e2",
+          "status": "accepted",
+          "type": "create",
+          "comment": "Playa",
+          "resolutionComment": null,
+          "hasDocument": false,
+          "createdAt": "2026-05-01 10:00:00",
+          "updatedAt": "2026-05-02 10:00:00",
+          "resolvedAt": "2026-05-02 10:00:00",
+          "autoAcceptedByExecutor": true,
+          "managerNames": [
+            "Oscar"
+          ],
+          "vacationType": null,
+          "absenceType": null,
+          "absenceTypePrivate": true,
+          "startDate": "2026-06-01",
+          "endDate": "2026-06-05",
+          "days": 5
+        },
+        {
+          "requestId": "r3",
+          "employeeId": "e2",
+          "status": "accepted",
+          "type": "create",
+          "comment": "Playa",
+          "resolutionComment": null,
+          "hasDocument": false,
+          "createdAt": "2026-05-01 10:00:00",
+          "updatedAt": "2026-05-02 10:00:00",
+          "resolvedAt": "2026-05-02 10:00:00",
+          "autoAcceptedByExecutor": true,
+          "managerNames": [
+            "Oscar"
+          ],
+          "vacationType": null,
+          "absenceType": "entities.absenceType.remote",
+          "absenceTypePrivate": false,
+          "startDate": "2026-06-01",
+          "endDate": "2026-06-05",
+          "days": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.dayOffRequests.kindAnyLeapDay",
+    "js": {
+      "call": "analytics.dayOffRequests",
+      "args": [
+        {
+          "kind": "any",
+          "toDate": "2028-02-28"
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.day_off_requests",
+      "kwargs": {
+        "kind": "any",
+        "to_date": "2028-02-28"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_day_off_request",
+            "select": [
+              {
+                "field": "schedule_context_day_off_request.id",
+                "aggregate": null,
+                "alias": "requestId",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employeeId",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.comment",
+                "aggregate": null,
+                "alias": "comment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.resolution_comment",
+                "aggregate": null,
+                "alias": "resolutionComment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.has_document",
+                "aggregate": null,
+                "alias": "hasDocument",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.created_at",
+                "aggregate": null,
+                "alias": "createdAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.updated_at",
+                "aggregate": null,
+                "alias": "updatedAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.resolved_at",
+                "aggregate": null,
+                "alias": "resolvedAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.auto_accepted_by_executor",
+                "aggregate": null,
+                "alias": "autoAcceptedByExecutor",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request_manager.name",
+                "aggregate": null,
+                "alias": "managerName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_vacation_type.name",
+                "aggregate": null,
+                "alias": "vacationType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_absence_type.name",
+                "aggregate": null,
+                "alias": "absenceType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_absence_type.type",
+                "aggregate": null,
+                "alias": "absencePrivacy",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": "MIN",
+                "alias": "startDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": "MAX",
+                "alias": "endDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": "COUNT",
+                "alias": "days",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_day_off_request.created_at",
+                "operator": "<",
+                "value": "2028-02-29"
+              }
+            ],
+            "group_by": [
+              "schedule_context_day_off_request.id",
+              "core_context_employee.id",
+              "schedule_context_day_off_request.status",
+              "schedule_context_day_off_request.type",
+              "schedule_context_day_off_request.comment",
+              "schedule_context_day_off_request.resolution_comment",
+              "schedule_context_day_off_request.has_document",
+              "schedule_context_day_off_request.created_at",
+              "schedule_context_day_off_request.updated_at",
+              "schedule_context_day_off_request.resolved_at",
+              "schedule_context_day_off_request.auto_accepted_by_executor",
+              "schedule_context_day_off_request_manager.name",
+              "schedule_context_vacation_type.name",
+              "schedule_context_absence_type.name",
+              "schedule_context_absence_type.type"
+            ],
+            "order_by": [],
+            "limit": 50000,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": []
+    }
+  },
+  {
+    "id": "analytics.dayOffRequests.truncated",
+    "js": {
+      "call": "analytics.dayOffRequests",
+      "args": [
+        {
+          "limit": 10
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.day_off_requests",
+      "kwargs": {
+        "limit": 10
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [],
+          "meta": {
+            "currentPage": 1,
+            "perPage": 10,
+            "hasMore": true
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_day_off_request",
+            "select": [
+              {
+                "field": "schedule_context_day_off_request.id",
+                "aggregate": null,
+                "alias": "requestId",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employeeId",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.comment",
+                "aggregate": null,
+                "alias": "comment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.resolution_comment",
+                "aggregate": null,
+                "alias": "resolutionComment",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.has_document",
+                "aggregate": null,
+                "alias": "hasDocument",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.created_at",
+                "aggregate": null,
+                "alias": "createdAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.updated_at",
+                "aggregate": null,
+                "alias": "updatedAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.resolved_at",
+                "aggregate": null,
+                "alias": "resolvedAt",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request.auto_accepted_by_executor",
+                "aggregate": null,
+                "alias": "autoAcceptedByExecutor",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off_request_manager.name",
+                "aggregate": null,
+                "alias": "managerName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_vacation_type.name",
+                "aggregate": null,
+                "alias": "vacationType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_absence_type.name",
+                "aggregate": null,
+                "alias": "absenceType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_absence_type.type",
+                "aggregate": null,
+                "alias": "absencePrivacy",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": "MIN",
+                "alias": "startDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": "MAX",
+                "alias": "endDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_day_off.date",
+                "aggregate": "COUNT",
+                "alias": "days",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_vacation_type.id",
+                "operator": "IS NOT NULL"
+              }
+            ],
+            "group_by": [
+              "schedule_context_day_off_request.id",
+              "core_context_employee.id",
+              "schedule_context_day_off_request.status",
+              "schedule_context_day_off_request.type",
+              "schedule_context_day_off_request.comment",
+              "schedule_context_day_off_request.resolution_comment",
+              "schedule_context_day_off_request.has_document",
+              "schedule_context_day_off_request.created_at",
+              "schedule_context_day_off_request.updated_at",
+              "schedule_context_day_off_request.resolved_at",
+              "schedule_context_day_off_request.auto_accepted_by_executor",
+              "schedule_context_day_off_request_manager.name",
+              "schedule_context_vacation_type.name",
+              "schedule_context_absence_type.name",
+              "schedule_context_absence_type.type"
+            ],
+            "order_by": [],
+            "limit": 10,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "error": {
+        "name": "SesameError"
+      }
+    }
+  },
+  {
+    "id": "analytics.dayOffRequests.emptyRequestIds",
+    "js": {
+      "call": "analytics.dayOffRequests",
+      "args": [
+        {
+          "requestIds": []
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.day_off_requests",
+      "kwargs": {
+        "request_ids": []
+      }
+    },
+    "expect": {
+      "requests": [],
+      "result": []
+    }
+  },
+  {
+    "id": "analytics.dayOffRequests.invalidToDate",
+    "js": {
+      "call": "analytics.dayOffRequests",
+      "args": [
+        {
+          "toDate": "2026-13-01"
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.day_off_requests",
+      "kwargs": {
+        "to_date": "2026-13-01"
+      }
+    },
+    "expect": {
+      "requests": [],
+      "error": {
+        "name": "SesameError"
+      }
+    }
+  },
+  {
+    "id": "analytics.dailyShifts.defaults",
+    "js": {
+      "call": "analytics.dailyShifts",
+      "args": [
+        {
+          "from": "2026-05-01",
+          "to": "2026-05-02"
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.daily_shifts",
+      "args": [
+        "2026-05-01",
+        "2026-05-02"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "employee_id": "b",
+            "date": "2026-05-01",
+            "type": "work",
+            "break_name": null,
+            "longest_session_seconds": "100",
+            "total_seconds": "100",
+            "count": "1",
+            "last_check_out": "2026-05-01 10:00:00",
+            "closed_count": "1"
+          },
+          {
+            "employee_id": "a",
+            "date": "2026-05-02",
+            "type": "work",
+            "break_name": null,
+            "longest_session_seconds": "50",
+            "total_seconds": "50",
+            "count": "1",
+            "last_check_out": null,
+            "closed_count": "0"
+          },
+          {
+            "employee_id": "a",
+            "date": "2026-05-01",
+            "type": "work",
+            "break_name": "",
+            "longest_session_seconds": "3600",
+            "total_seconds": "3600",
+            "count": "2",
+            "last_check_out": "2026-05-01 12:00:00",
+            "closed_count": "1"
+          },
+          {
+            "employee_id": "a",
+            "date": "2026-05-01",
+            "type": "WORK",
+            "break_name": "",
+            "longest_session_seconds": 7200,
+            "total_seconds": 7200,
+            "count": 1,
+            "last_check_out": "2026-05-01 18:00:00",
+            "closed_count": 1
+          },
+          {
+            "employee_id": "a",
+            "date": "2026-05-01",
+            "type": "pause",
+            "break_name": " Coffee ",
+            "count": "2"
+          },
+          {
+            "employee_id": "a",
+            "date": "2026-05-01",
+            "type": "pause",
+            "break_name": "Coffee",
+            "count": 1
+          },
+          {
+            "employee_id": "a",
+            "date": "2026-05-01",
+            "type": "pause",
+            "break_name": "  ",
+            "count": "1"
+          },
+          {
+            "employee_id": "b",
+            "date": "2026-05-01",
+            "type": "work",
+            "break_name": "x",
+            "longest_session_seconds": 10,
+            "total_seconds": 10,
+            "count": 1,
+            "last_check_out": null
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employee_id",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_work_break.name",
+                "aggregate": null,
+                "alias": "break_name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": "MAX",
+                "alias": "longest_session_seconds",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.accumulated_seconds",
+                "aggregate": "SUM",
+                "alias": "total_seconds",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.accumulated_seconds",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": "MAX",
+                "alias": "last_check_out",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": "COUNT",
+                "alias": "closed_count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-05-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-05-02"
+              }
+            ],
+            "group_by": [
+              "core_context_employee.id",
+              "schedule_context_check.date",
+              "schedule_context_check.type",
+              "schedule_context_work_break.name"
+            ],
+            "order_by": [],
+            "limit": 50000,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "employeeId": "a",
+          "date": "2026-05-01",
+          "workSeconds": 10800,
+          "longestSessionSeconds": 7200,
+          "workSegments": 3,
+          "openSessions": 1,
+          "lastCheckOut": "2026-05-01 18:00:00",
+          "breaksTaken": {
+            "Coffee": 3
+          }
+        },
+        {
+          "employeeId": "b",
+          "date": "2026-05-01",
+          "workSeconds": 110,
+          "longestSessionSeconds": 100,
+          "workSegments": 2,
+          "openSessions": 0,
+          "lastCheckOut": "2026-05-01 10:00:00",
+          "breaksTaken": {}
+        },
+        {
+          "employeeId": "a",
+          "date": "2026-05-02",
+          "workSeconds": 50,
+          "longestSessionSeconds": 50,
+          "workSegments": 1,
+          "openSessions": 1,
+          "lastCheckOut": null,
+          "breaksTaken": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.dailyShifts.employeeIdsInstants",
+    "js": {
+      "call": "analytics.dailyShifts",
+      "args": [
+        {
+          "from": "2026-10-27",
+          "to": "2026-10-27",
+          "employeeIds": [
+            "a"
+          ],
+          "limit": 20
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.daily_shifts",
+      "args": [
+        "2026-10-27",
+        "2026-10-27"
+      ],
+      "kwargs": {
+        "employee_ids": [
+          "a"
+        ],
+        "limit": 20
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employee_id": "a",
+              "date": "2026-10-27",
+              "type": "work",
+              "break_name": null,
+              "count": 1,
+              "total_seconds": 5,
+              "longest_session_seconds": 5,
+              "last_check_out": "2026-10-27T18:00:00+01:00",
+              "closed_count": 1
+            },
+            {
+              "employee_id": "a",
+              "date": "2026-10-27",
+              "type": "work",
+              "break_name": "x",
+              "count": 1,
+              "total_seconds": 5,
+              "longest_session_seconds": 5,
+              "last_check_out": "2026-10-27T17:30:00Z",
+              "closed_count": 1
+            }
+          ],
+          "meta": {
+            "currentPage": 1,
+            "perPage": 20,
+            "hasMore": false
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employee_id",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": null,
+                "alias": "date",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.type",
+                "aggregate": null,
+                "alias": "type",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_work_break.name",
+                "aggregate": null,
+                "alias": "break_name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.seconds_worked",
+                "aggregate": "MAX",
+                "alias": "longest_session_seconds",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.accumulated_seconds",
+                "aggregate": "SUM",
+                "alias": "total_seconds",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.accumulated_seconds",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": "MAX",
+                "alias": "last_check_out",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_out_check_datetime",
+                "aggregate": "COUNT",
+                "alias": "closed_count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-10-27"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-10-27"
+              },
+              {
+                "field": "core_context_employee.id",
+                "operator": "IN",
+                "value": [
+                  "a"
+                ]
+              }
+            ],
+            "group_by": [
+              "core_context_employee.id",
+              "schedule_context_check.date",
+              "schedule_context_check.type",
+              "schedule_context_work_break.name"
+            ],
+            "order_by": [],
+            "limit": 20,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "employeeId": "a",
+          "date": "2026-10-27",
+          "workSeconds": 10,
+          "longestSessionSeconds": 5,
+          "workSegments": 2,
+          "openSessions": 0,
+          "lastCheckOut": "2026-10-27T17:30:00Z",
+          "breaksTaken": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.dailyShifts.emptyEmployeeIds",
+    "js": {
+      "call": "analytics.dailyShifts",
+      "args": [
+        {
+          "from": "2026-05-01",
+          "to": "2026-05-02",
+          "employeeIds": []
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.daily_shifts",
+      "args": [
+        "2026-05-01",
+        "2026-05-02"
+      ],
+      "kwargs": {
+        "employee_ids": []
+      }
+    },
+    "expect": {
+      "requests": [],
+      "result": []
+    }
+  },
+  {
+    "id": "analytics.employeeProfileCompleteness.defaults",
+    "js": {
+      "call": "analytics.employeeProfileCompleteness",
+      "args": []
+    },
+    "py": {
+      "call": "analytics.employee_profile_completeness"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "employee_id": "a",
+            "emergency_phone": "600",
+            "personal_email": "a@x.com",
+            "address": "C/ 1",
+            "city": " ",
+            "province": "V",
+            "country": "ES",
+            "nationality": "[\"ES\"]",
+            "marital_status": ""
+          },
+          {
+            "employee_id": "a",
+            "emergency_phone": null
+          },
+          {
+            "employee_id": "b"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employee_id",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee_profile.emergency_phone",
+                "aggregate": null,
+                "alias": "emergency_phone",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee_profile.personal_email",
+                "aggregate": null,
+                "alias": "personal_email",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee_profile.address",
+                "aggregate": null,
+                "alias": "address",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee_profile.city",
+                "aggregate": null,
+                "alias": "city",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee_profile.province",
+                "aggregate": null,
+                "alias": "province",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee_profile.country",
+                "aggregate": null,
+                "alias": "country",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee_profile.nationality",
+                "aggregate": null,
+                "alias": "nationality",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee_profile.marital_status",
+                "aggregate": null,
+                "alias": "marital_status",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [],
+            "order_by": [],
+            "limit": 50000,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "employeeId": "a",
+          "missing": [
+            "city",
+            "maritalStatus"
+          ]
+        },
+        {
+          "employeeId": "b",
+          "missing": [
+            "emergencyPhone",
+            "personalEmail",
+            "address",
+            "city",
+            "province",
+            "country",
+            "nationality",
+            "maritalStatus"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.employeeProfileCompleteness.fieldsAndIds",
+    "js": {
+      "call": "analytics.employeeProfileCompleteness",
+      "args": [
+        {
+          "fields": [
+            "emergencyPhone",
+            "maritalStatus"
+          ],
+          "employeeIds": [
+            "a",
+            "b"
+          ],
+          "limit": 2
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.employee_profile_completeness",
+      "kwargs": {
+        "fields": [
+          "emergencyPhone",
+          "maritalStatus"
+        ],
+        "employee_ids": [
+          "a",
+          "b"
+        ],
+        "limit": 2
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employee_id": "a",
+              "emergency_phone": 600,
+              "marital_status": null
+            }
+          ],
+          "meta": {
+            "hasMore": false
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employee_id",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee_profile.emergency_phone",
+                "aggregate": null,
+                "alias": "emergency_phone",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee_profile.marital_status",
+                "aggregate": null,
+                "alias": "marital_status",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              },
+              {
+                "field": "core_context_employee.id",
+                "operator": "IN",
+                "value": [
+                  "a",
+                  "b"
+                ]
+              }
+            ],
+            "group_by": [],
+            "order_by": [],
+            "limit": 2,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "employeeId": "a",
+          "missing": [
+            "maritalStatus"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.employeeProfileCompleteness.zipRejected",
+    "js": {
+      "call": "analytics.employeeProfileCompleteness",
+      "args": [
+        {
+          "fields": [
+            "city",
+            "zip"
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.employee_profile_completeness",
+      "kwargs": {
+        "fields": [
+          "city",
+          "zip"
+        ]
+      }
+    },
+    "expect": {
+      "requests": [],
+      "error": {
+        "name": "SesameError"
+      }
+    }
+  },
+  {
+    "id": "analytics.employeeProfileCompleteness.emptyFields",
+    "js": {
+      "call": "analytics.employeeProfileCompleteness",
+      "args": [
+        {
+          "fields": []
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.employee_profile_completeness",
+      "kwargs": {
+        "fields": []
+      }
+    },
+    "expect": {
+      "requests": [],
+      "result": []
+    }
+  },
+  {
+    "id": "analytics.profileDistribution.nationality",
+    "js": {
+      "call": "analytics.profileDistribution",
+      "args": [
+        {
+          "field": "nationality"
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.profile_distribution",
+      "args": [
+        "nationality"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "employee_id": "1",
+            "nationality": "[\"ES\"]"
+          },
+          {
+            "employee_id": "2",
+            "nationality": "[\"es\",\"IT\"],[\"ES\"]"
+          },
+          {
+            "employee_id": "3",
+            "nationality": null
+          },
+          {
+            "employee_id": "4",
+            "nationality": "Española"
+          },
+          {
+            "employee_id": "5",
+            "nationality": "española "
+          },
+          {
+            "employee_id": "6",
+            "nationality": "[broken"
+          },
+          {
+            "employee_id": "1",
+            "nationality": "[\"FR\"]"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employee_id",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee_profile.nationality",
+                "aggregate": null,
+                "alias": "nationality",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [],
+            "order_by": [],
+            "limit": 50000,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "value": "ES",
+          "count": 2
+        },
+        {
+          "value": "Española",
+          "count": 2
+        },
+        {
+          "value": "(sin informar)",
+          "count": 1
+        },
+        {
+          "value": "IT",
+          "count": 1
+        },
+        {
+          "value": "[broken",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.profileDistribution.city",
+    "js": {
+      "call": "analytics.profileDistribution",
+      "args": [
+        {
+          "field": "city",
+          "employeeIds": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "limit": 10
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.profile_distribution",
+      "args": [
+        "city"
+      ],
+      "kwargs": {
+        "employee_ids": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "limit": 10
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employee_id": "1",
+              "city": "València"
+            },
+            {
+              "employee_id": "2",
+              "city": "Valencia"
+            },
+            {
+              "employee_id": "3",
+              "city": "Valencia "
+            },
+            {
+              "employee_id": "4",
+              "city": "Bilbao"
+            }
+          ],
+          "meta": {
+            "hasMore": false
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employee_id",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee_profile.city",
+                "aggregate": null,
+                "alias": "city",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              },
+              {
+                "field": "core_context_employee.id",
+                "operator": "IN",
+                "value": [
+                  "1",
+                  "2",
+                  "3",
+                  "4"
+                ]
+              }
+            ],
+            "group_by": [],
+            "order_by": [],
+            "limit": 10,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "value": "Valencia",
+          "count": 3
+        },
+        {
+          "value": "Bilbao",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.profileDistribution.freeTextRejected",
+    "js": {
+      "call": "analytics.profileDistribution",
+      "args": [
+        {
+          "field": "personalEmail"
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.profile_distribution",
+      "args": [
+        "personalEmail"
+      ]
+    },
+    "expect": {
+      "requests": [],
+      "error": {
+        "name": "SesameError"
+      }
+    }
+  },
+  {
+    "id": "analytics.workforceDemographics.filters",
+    "js": {
+      "call": "analytics.workforceDemographics",
+      "args": [
+        {
+          "departmentName": "ventas",
+          "officeName": "HQ",
+          "referenceDate": "2026-06-14",
+          "minGroupSize": 2
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.workforce_demographics",
+      "kwargs": {
+        "department_name": "ventas",
+        "office_name": "HQ",
+        "reference_date": "2026-06-14",
+        "min_group_size": 2
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "employee_id": "a",
+            "birthday": "2000-06-15",
+            "nationality": "ES",
+            "department": "Ventas",
+            "office": "HQ,HQ"
+          },
+          {
+            "employee_id": "a",
+            "birthday": "1990-01-01",
+            "nationality": "FR",
+            "department": "Ventas",
+            "office": "HQ"
+          },
+          {
+            "employee_id": "b",
+            "birthday": "1980-01-01",
+            "nationality": "es",
+            "department": "VENTÁS norte",
+            "office": "hq"
+          },
+          {
+            "employee_id": "c",
+            "birthday": null,
+            "nationality": null,
+            "department": "Ventas",
+            "office": "HQ"
+          },
+          {
+            "employee_id": "x",
+            "birthday": "1970-01-01",
+            "nationality": "ES",
+            "department": "IT",
+            "office": "HQ"
+          },
+          {
+            "employee_id": "y",
+            "birthday": "1970-01-01",
+            "nationality": "ES",
+            "department": "Ventas",
+            "office": "Remote"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employee_id",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.birthday",
+                "aggregate": null,
+                "alias": "birthday",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee_profile.nationality",
+                "aggregate": null,
+                "alias": "nationality",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [],
+            "order_by": [],
+            "limit": 50000,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": {
+        "headcount": 3,
+        "withBirthday": 2,
+        "ageStatsWithheld": false,
+        "averageAge": 35.5,
+        "medianAge": 35.5,
+        "ageBuckets": [
+          {
+            "label": "<25",
+            "count": 0
+          },
+          {
+            "label": "25-34",
+            "count": 1
+          },
+          {
+            "label": "35-44",
+            "count": 0
+          },
+          {
+            "label": "45-54",
+            "count": 1
+          },
+          {
+            "label": "55+",
+            "count": 0
+          }
+        ],
+        "nationalities": [
+          {
+            "value": "ES",
+            "count": 2
+          },
+          {
+            "value": "(sin informar)",
+            "count": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "analytics.workforceDemographics.todayAndSmallGroups",
+    "now": "2026-06-14T23:30:00Z",
+    "js": {
+      "call": "analytics.workforceDemographics",
+      "args": []
+    },
+    "py": {
+      "call": "analytics.workforce_demographics"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employee_id": "a",
+              "birthday": "2000-06-15",
+              "nationality": "[\"ES\"]"
+            },
+            {
+              "employee_id": "b",
+              "birthday": "1980-01-01 00:00:00",
+              "nationality": "[\"ES\"]"
+            },
+            {
+              "employee_id": "c",
+              "birthday": "1966-06-15",
+              "nationality": "[\"ES\"],[\"ES\",\"PT\"]"
+            },
+            {
+              "employee_id": "d",
+              "birthday": "2001-02-30",
+              "nationality": "[\"FR\"]"
+            },
+            {
+              "employee_id": "e",
+              "birthday": "2001-02-01",
+              "nationality": ""
+            }
+          ],
+          "meta": {
+            "hasMore": false
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.id",
+                "aggregate": null,
+                "alias": "employee_id",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.birthday",
+                "aggregate": null,
+                "alias": "birthday",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee_profile.nationality",
+                "aggregate": null,
+                "alias": "nationality",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [],
+            "order_by": [],
+            "limit": 50000,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": {
+        "headcount": 5,
+        "withBirthday": 4,
+        "ageStatsWithheld": false,
+        "averageAge": 38.8,
+        "medianAge": 35.5,
+        "ageBuckets": [
+          {
+            "label": "<25",
+            "count": 0
+          },
+          {
+            "label": "25-34",
+            "count": 2
+          },
+          {
+            "label": "35-44",
+            "count": 0
+          },
+          {
+            "label": "45-54",
+            "count": 1
+          },
+          {
+            "label": "55+",
+            "count": 1
+          }
+        ],
+        "nationalities": [
+          {
+            "value": "ES",
+            "count": 3
+          },
+          {
+            "value": "(sin informar)",
+            "count": 1
+          },
+          {
+            "value": "(others)",
+            "count": 2
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "analytics.workforceDemographics.badMinGroupSize",
+    "js": {
+      "call": "analytics.workforceDemographics",
+      "args": [
+        {
+          "minGroupSize": 0
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.workforce_demographics",
+      "kwargs": {
+        "min_group_size": 0
+      }
+    },
+    "expect": {
+      "requests": [],
+      "error": {
+        "name": "SesameError"
+      }
+    }
+  },
+  {
+    "id": "analytics.employeesByRole.defaults",
+    "js": {
+      "call": "analytics.employeesByRole",
+      "args": []
+    },
+    "py": {
+      "call": "analytics.employees_by_role"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Admin",
+            "count": "2"
+          },
+          {
+            "name": "",
+            "count": 1
+          },
+          {
+            "name": "Employee"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_role.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.id",
+                "aggregate": "COUNT_DISTINCT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [
+              "core_context_role.name"
+            ],
+            "order_by": [],
+            "limit": 50000,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "role": "Admin",
+          "count": 2
+        },
+        {
+          "role": null,
+          "count": 1
+        },
+        {
+          "role": "Employee",
+          "count": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.employeesByGroup.employeeIds",
+    "js": {
+      "call": "analytics.employeesByGroup",
+      "args": [
+        {
+          "employeeIds": [
+            "e1"
+          ],
+          "limit": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.employees_by_group",
+      "kwargs": {
+        "employee_ids": [
+          "e1"
+        ],
+        "limit": 5
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "name": "Backend",
+              "count": 1
+            }
+          ],
+          "meta": {
+            "hasMore": false
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_group.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.id",
+                "aggregate": "COUNT_DISTINCT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              },
+              {
+                "field": "core_context_employee.id",
+                "operator": "IN",
+                "value": [
+                  "e1"
+                ]
+              }
+            ],
+            "group_by": [
+              "core_context_group.name"
+            ],
+            "order_by": [],
+            "limit": 5,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "group": "Backend",
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.employeesByGroup.emptyEmployeeIds",
+    "js": {
+      "call": "analytics.employeesByGroup",
+      "args": [
+        {
+          "employeeIds": []
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.employees_by_group",
+      "kwargs": {
+        "employee_ids": []
+      }
+    },
+    "expect": {
+      "requests": [],
+      "result": []
+    }
+  },
+  {
+    "id": "analytics.entityGroups.limit",
+    "js": {
+      "call": "analytics.entityGroups",
+      "args": [
+        {
+          "limit": 10
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.entity_groups",
+      "kwargs": {
+        "limit": 10
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "A"
+          },
+          {
+            "name": "A"
+          },
+          {
+            "name": " "
+          },
+          {
+            "name": null
+          },
+          {
+            "name": "B"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_entity_group.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [
+              "core_context_entity_group.name"
+            ],
+            "order_by": [],
+            "limit": 10,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "id": "analytics.companyInfo.defaults",
+    "js": {
+      "call": "analytics.companyInfo",
+      "args": []
+    },
+    "py": {
+      "call": "analytics.company_info"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Acme",
+            "vat": "B1",
+            "address": "",
+            "city": "BCN",
+            "zip": 8001,
+            "phone": null
+          },
+          {
+            "name": "Beta",
+            "vat": "B2",
+            "address": "x",
+            "city": "MAD",
+            "zip": "28001",
+            "phone": "1"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_company.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_company.vat",
+                "aggregate": null,
+                "alias": "vat",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_company.address",
+                "aggregate": null,
+                "alias": "address",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_company.city",
+                "aggregate": null,
+                "alias": "city",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_company.zip",
+                "aggregate": null,
+                "alias": "zip",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_company.phone",
+                "aggregate": null,
+                "alias": "phone",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [
+              "core_context_company.name",
+              "core_context_company.vat",
+              "core_context_company.address",
+              "core_context_company.city",
+              "core_context_company.zip",
+              "core_context_company.phone"
+            ],
+            "order_by": [],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "name": "Acme",
+          "vat": "B1",
+          "address": null,
+          "city": "BCN",
+          "zip": "8001",
+          "phone": null
+        },
+        {
+          "name": "Beta",
+          "vat": "B2",
+          "address": "x",
+          "city": "MAD",
+          "zip": "28001",
+          "phone": "1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.companyInfo.truncated",
+    "js": {
+      "call": "analytics.companyInfo",
+      "args": []
+    },
+    "py": {
+      "call": "analytics.company_info"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [],
+          "meta": {
+            "hasMore": true
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_company.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_company.vat",
+                "aggregate": null,
+                "alias": "vat",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_company.address",
+                "aggregate": null,
+                "alias": "address",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_company.city",
+                "aggregate": null,
+                "alias": "city",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_company.zip",
+                "aggregate": null,
+                "alias": "zip",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_company.phone",
+                "aggregate": null,
+                "alias": "phone",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [
+              "core_context_company.name",
+              "core_context_company.vat",
+              "core_context_company.address",
+              "core_context_company.city",
+              "core_context_company.zip",
+              "core_context_company.phone"
+            ],
+            "order_by": [],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "error": {
+        "name": "SesameError"
+      }
+    }
+  },
+  {
+    "id": "analytics.checksByDevice.employeeIds",
+    "js": {
+      "call": "analytics.checksByDevice",
+      "args": [
+        {
+          "from": "2026-10-01",
+          "to": "2026-10-31",
+          "employeeIds": [
+            "e1"
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.checks_by_device",
+      "args": [
+        "2026-10-01",
+        "2026-10-31"
+      ],
+      "kwargs": {
+        "employee_ids": [
+          "e1"
+        ]
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "device": "Kiosk",
+            "office": "",
+            "count": "4"
+          },
+          {
+            "device": null,
+            "office": "HQ",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check_in_device.name",
+                "aggregate": null,
+                "alias": "device",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check_in_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-10-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-10-31"
+              },
+              {
+                "field": "schedule_context_check.type",
+                "operator": "=",
+                "value": "work"
+              },
+              {
+                "field": "core_context_employee.id",
+                "operator": "IN",
+                "value": [
+                  "e1"
+                ]
+              }
+            ],
+            "group_by": [
+              "schedule_context_check_in_device.name",
+              "schedule_context_check_in_office.name"
+            ],
+            "order_by": [],
+            "limit": 50000,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "device": "Kiosk",
+          "office": null,
+          "count": 4
+        },
+        {
+          "device": null,
+          "office": "HQ",
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.checksByDevice.invalidDate",
+    "js": {
+      "call": "analytics.checksByDevice",
+      "args": [
+        {
+          "from": "nope",
+          "to": "2026-10-31"
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.checks_by_device",
+      "args": [
+        "nope",
+        "2026-10-31"
+      ]
+    },
+    "expect": {
+      "requests": [],
+      "error": {
+        "name": "SesameError"
+      }
+    }
+  },
+  {
+    "id": "analytics.checksByOffice.defaults",
+    "js": {
+      "call": "analytics.checksByOffice",
+      "args": [
+        {
+          "from": "2026-10-01",
+          "to": "2026-10-02"
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.checks_by_office",
+      "args": [
+        "2026-10-01",
+        "2026-10-02"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "office": "HQ",
+            "count": 3
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check_in_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-10-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-10-02"
+              },
+              {
+                "field": "schedule_context_check.type",
+                "operator": "=",
+                "value": "work"
+              }
+            ],
+            "group_by": [
+              "schedule_context_check_in_office.name"
+            ],
+            "order_by": [],
+            "limit": 50000,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "office": "HQ",
+          "count": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.checksByOffice.outAllTypes",
+    "js": {
+      "call": "analytics.checksByOffice",
+      "args": [
+        {
+          "from": "2026-10-01",
+          "to": "2026-10-02",
+          "direction": "out",
+          "checkType": "all",
+          "limit": 7
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.checks_by_office",
+      "args": [
+        "2026-10-01",
+        "2026-10-02"
+      ],
+      "kwargs": {
+        "direction": "out",
+        "check_type": "all",
+        "limit": 7
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "office": null,
+              "count": 1
+            },
+            {
+              "office": "HQ",
+              "count": "3"
+            }
+          ],
+          "meta": {
+            "hasMore": false
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check_out_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-10-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-10-02"
+              }
+            ],
+            "group_by": [
+              "schedule_context_check_out_office.name"
+            ],
+            "order_by": [],
+            "limit": 7,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "office": null,
+          "count": 1
+        },
+        {
+          "office": "HQ",
+          "count": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.checksByWorkCheckType.pause",
+    "js": {
+      "call": "analytics.checksByWorkCheckType",
+      "args": [
+        {
+          "from": "2026-10-01",
+          "to": "2026-10-02",
+          "checkType": "pause"
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.checks_by_work_check_type",
+      "args": [
+        "2026-10-01",
+        "2026-10-02"
+      ],
+      "kwargs": {
+        "check_type": "pause"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "workCheckType": "remote",
+            "count": 2
+          },
+          {
+            "workCheckType": " ",
+            "count": 1
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_work_check_type.name",
+                "aggregate": null,
+                "alias": "workCheckType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_check.check_in_check_datetime",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.date",
+                "operator": ">=",
+                "value": "2026-10-01"
+              },
+              {
+                "field": "schedule_context_check.date",
+                "operator": "<=",
+                "value": "2026-10-02"
+              },
+              {
+                "field": "schedule_context_check.type",
+                "operator": "=",
+                "value": "pause"
+              }
+            ],
+            "group_by": [
+              "schedule_context_work_check_type.name"
+            ],
+            "order_by": [],
+            "limit": 50000,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "workCheckType": "remote",
+          "count": 2
+        },
+        {
+          "workCheckType": null,
+          "count": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.checksByWorkCheckType.emptyEmployeeIds",
+    "js": {
+      "call": "analytics.checksByWorkCheckType",
+      "args": [
+        {
+          "from": "2026-10-01",
+          "to": "2026-10-02",
+          "employeeIds": []
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.checks_by_work_check_type",
+      "args": [
+        "2026-10-01",
+        "2026-10-02"
+      ],
+      "kwargs": {
+        "employee_ids": []
+      }
+    },
+    "expect": {
+      "requests": [],
+      "result": []
+    }
+  },
+  {
+    "id": "analytics.scheduleTemplates.defaults",
+    "js": {
+      "call": "analytics.scheduleTemplates",
+      "args": []
+    },
+    "py": {
+      "call": "analytics.schedule_templates"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "T",
+            "scheduleRange": "weekly",
+            "weekday": 1,
+            "startTime": "09:00:00",
+            "endTime": ""
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_schedule_template",
+            "select": [
+              {
+                "field": "schedule_context_schedule_template.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_schedule_template.schedule_range",
+                "aggregate": null,
+                "alias": "scheduleRange",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_weekday_range.weekday",
+                "aggregate": null,
+                "alias": "weekday",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_weekday_range.start_time",
+                "aggregate": null,
+                "alias": "startTime",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_weekday_range.end_time",
+                "aggregate": null,
+                "alias": "endTime",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [],
+            "group_by": [
+              "schedule_context_schedule_template.name",
+              "schedule_context_schedule_template.schedule_range",
+              "schedule_context_weekday_range.weekday",
+              "schedule_context_weekday_range.start_time",
+              "schedule_context_weekday_range.end_time"
+            ],
+            "order_by": [],
+            "limit": 50000,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "name": "T",
+          "scheduleRange": "weekly",
+          "weekday": "1",
+          "startTime": "09:00:00",
+          "endTime": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "analytics.scheduleTemplates.limit",
+    "js": {
+      "call": "analytics.scheduleTemplates",
+      "args": [
+        {
+          "limit": 3
+        }
+      ]
+    },
+    "py": {
+      "call": "analytics.schedule_templates",
+      "kwargs": {
+        "limit": 3
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [],
+          "meta": {
+            "hasMore": false
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "schedule_context_schedule_template",
+            "select": [
+              {
+                "field": "schedule_context_schedule_template.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_schedule_template.schedule_range",
+                "aggregate": null,
+                "alias": "scheduleRange",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_weekday_range.weekday",
+                "aggregate": null,
+                "alias": "weekday",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_weekday_range.start_time",
+                "aggregate": null,
+                "alias": "startTime",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "schedule_context_weekday_range.end_time",
+                "aggregate": null,
+                "alias": "endTime",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [],
+            "group_by": [
+              "schedule_context_schedule_template.name",
+              "schedule_context_schedule_template.schedule_range",
+              "schedule_context_weekday_range.weekday",
+              "schedule_context_weekday_range.start_time",
+              "schedule_context_weekday_range.end_time"
+            ],
+            "order_by": [],
+            "limit": 3,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": []
+    }
+  }
+]

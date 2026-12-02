@@ -132,3 +132,74 @@ def test_channels_parses_page():
     assert recorder.last.url.path == "/private/community/v1/company/channels"
     assert page.data[0].name == "General"
     assert page.data[0].all_company is True
+
+
+EMPTY_PAGE = {"data": [], "meta": {"currentPage": 1, "lastPage": 1, "total": 0, "perPage": 20}}
+
+
+def test_channels_defaults_and_pagination_params():
+    recorder = Recorder(EMPTY_PAGE)
+    sdk = make_sdk(recorder)
+
+    sdk.community.channels()
+    assert dict(recorder.last.url.params) == {"limit": "20", "page": "1"}
+
+    sdk.community.channels(limit=5, page=3)
+    assert dict(recorder.last.url.params) == {"limit": "5", "page": "3"}
+
+
+def test_posts_honors_explicit_employee_id_even_when_empty():
+    recorder = Recorder(EMPTY_PAGE)
+    sdk = make_sdk(recorder)
+
+    # `employeeId ?? config.employeeId` in TS: only None falls back.
+    sdk.community.posts(employee_id="", order_by="")
+
+    assert recorder.last.url.path == "/private/community/v1/employee//posts"
+    assert recorder.last.url.params["orderBy"] == ""
+
+
+def test_post_fetches_a_single_post():
+    recorder = Recorder({"data": POSTS_PAYLOAD["data"][0]})
+    sdk = make_sdk(recorder)
+
+    post = sdk.community.post("post-1")
+
+    assert recorder.last.url.path == "/private/community/v1/post/post-1"
+    assert post.created_by.image_profile_url is None
+    assert post.comments_count == 2
+
+
+def test_comments_lists_comments_with_pagination():
+    recorder = Recorder(
+        {
+            "data": [{"id": "c-1", "comment": "Nice", "threadId": "t-1", "reactions": [{"type": "like"}]}],
+            "meta": {"currentPage": 2, "lastPage": 2, "total": 21, "perPage": 20},
+        }
+    )
+    sdk = make_sdk(recorder)
+
+    page = sdk.community.comments("post-1", page=2)
+
+    assert recorder.last.url.path == "/private/community/v1/post/post-1/comments"
+    assert dict(recorder.last.url.params) == {"limit": "20", "page": "2"}
+    assert page.data[0].thread_id == "t-1"
+    assert page.data[0].reactions[0].model_extra == {"type": "like"}
+
+
+def test_create_post_allows_omitting_content():
+    recorder = Recorder({"data": {"id": "new-post"}})
+    sdk = make_sdk(recorder)
+
+    sdk.community.create_post(channel_id="ch-1")
+
+    assert json.loads(recorder.last.content) == {"channel": "ch-1"}
+
+
+def test_create_post_with_unnamed_bytes_uses_blob_filename():
+    recorder = Recorder({"data": {"id": "new-post"}})
+    sdk = make_sdk(recorder)
+
+    sdk.community.create_post(channel_id="ch-1", file=b"raw-bytes")
+
+    assert b'name="document"; filename="blob"' in recorder.last.content

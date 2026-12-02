@@ -1,0 +1,525 @@
+[
+  {
+    "id": "core.config.sq-region.rest-base-url",
+    "config": {
+      "region": "SQ1"
+    },
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "ann-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-sq1.sesametime.com/private/notification/v1/announcements/ann-1",
+          "headers": {
+            "csid": "company-1",
+            "esid": "employee-1"
+          }
+        }
+      ],
+      "result": {
+        "id": "ann-1"
+      }
+    }
+  },
+  {
+    "id": "core.config.sq-region.lowercase-region",
+    "config": {
+      "region": "sq13"
+    },
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "ann-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-sq13.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.config.sq-region.bi-blocked",
+    "config": {
+      "region": "SQ1"
+    },
+    "js": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "py": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "name": "SesameError",
+        "message": "BI/analytics is not available in development environments (back-sqN). BI queries only work in production for now."
+      }
+    }
+  },
+  {
+    "id": "core.config.sq-region.bi-dev-gateway",
+    "config": {
+      "region": "SQ3",
+      "biBaseUrl": "https://gateway-sqx.sesametime.com"
+    },
+    "js": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "py": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway-sqx.sesametime.com/analytics/report-query",
+          "headers": {
+            "x-region": "sq3",
+            "x-bi-version": "2",
+            "x-company-id": "company-1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [],
+            "group_by": [],
+            "order_by": [],
+            "limit": 1,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "name": "Ana"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.config.environment.explicit-development-blocks-bi",
+    "config": {
+      "environment": "development"
+    },
+    "js": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "py": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "name": "SesameError",
+        "message": "BI/analytics is not available in development environments (back-sqN). BI queries only work in production for now."
+      }
+    }
+  },
+  {
+    "id": "core.config.environment.explicit-development-keeps-rest",
+    "config": {
+      "environment": "development"
+    },
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "ann-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "result": {
+        "id": "ann-1"
+      }
+    }
+  },
+  {
+    "id": "core.config.environment.explicit-production-wins-over-sq",
+    "config": {
+      "region": "SQ1",
+      "environment": "production"
+    },
+    "js": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "py": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "headers": {
+            "x-region": "sq1"
+          }
+        }
+      ],
+      "result": [
+        {
+          "name": "Ana"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.config.region.non-sq-stays-production",
+    "config": {
+      "region": "SQ"
+    },
+    "js": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "py": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "headers": {
+            "x-region": "sq"
+          }
+        }
+      ],
+      "result": [
+        {
+          "name": "Ana"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.config.region.mobile",
+    "config": {
+      "region": "MOBILE-EU1"
+    },
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "ann-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-mobile-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.config.region.mobile-bi-x-region",
+    "config": {
+      "region": "MOBILE-EU1"
+    },
+    "js": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "py": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "headers": {
+            "x-region": "mobile-eu1"
+          }
+        }
+      ]
+    }
+  }
+]

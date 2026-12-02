@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+import builtins
 from typing import Any, Union
 
 from pydantic import Field
 
 from .._base import SesameModel
+from ..auth import MeProfileRecord, parse_me_profiles
 from ..bi import BiClient
 from ..config import ResolvedConfig
 from ..http import HttpClient
@@ -149,7 +151,7 @@ class EmployeesModule:
         employee: str | None = None,
         limit: int | None = None,
         offset: int | None = None,
-    ) -> list[Employee]:
+    ) -> builtins.list[Employee]:
         """List employees with optional filters by status, department, or office."""
         where = [*employee_filter(employee)]
         if status:
@@ -160,7 +162,9 @@ class EmployeesModule:
             where.append({"field": "core_context_office.name", "operator": "LIKE", "value": f"%{office}%"})
         return self._query_employees(where, limit, offset)
 
-    def working(self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None) -> list[Employee]:
+    def working(
+        self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None
+    ) -> builtins.list[Employee]:
         """Get employees currently working (online or remote)."""
         return self._query_employees(
             [
@@ -171,7 +175,9 @@ class EmployeesModule:
             offset,
         )
 
-    def on_break(self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None) -> list[Employee]:
+    def on_break(
+        self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None
+    ) -> builtins.list[Employee]:
         """Get employees currently on a break (paused)."""
         return self._query_employees(
             [
@@ -182,7 +188,9 @@ class EmployeesModule:
             offset,
         )
 
-    def remote(self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None) -> list[Employee]:
+    def remote(
+        self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None
+    ) -> builtins.list[Employee]:
         """Get employees currently working remotely."""
         return self._query_employees(
             [
@@ -193,7 +201,9 @@ class EmployeesModule:
             offset,
         )
 
-    def offline(self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None) -> list[Employee]:
+    def offline(
+        self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None
+    ) -> builtins.list[Employee]:
         """Get employees currently offline (not clocked in)."""
         return self._query_employees(
             [
@@ -204,27 +214,38 @@ class EmployeesModule:
             offset,
         )
 
-    def search(self, query: str, *, limit: int | None = None, offset: int | None = None) -> list[Employee]:
+    def search(
+        self, query: str, *, employee: str | None = None, limit: int | None = None, offset: int | None = None
+    ) -> builtins.list[Employee]:
         """Search employees by name (partial match)."""
         return self._query_employees(
-            [{"field": "core_context_employee.name", "operator": "LIKE", "value": f"%{query}%"}],
+            [
+                *employee_filter(employee),
+                {"field": "core_context_employee.name", "operator": "LIKE", "value": f"%{query}%"},
+            ],
             limit,
             offset,
         )
 
-    def by_department(self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None) -> list[EmployeeGroupCount]:
+    def by_department(
+        self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None
+    ) -> builtins.list[EmployeeGroupCount]:
         """Count active employees grouped by department."""
         return self._count_grouped_by("core_context_department.name", employee, limit, offset)
 
-    def by_office(self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None) -> list[EmployeeGroupCount]:
+    def by_office(
+        self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None
+    ) -> builtins.list[EmployeeGroupCount]:
         """Count active employees grouped by office."""
         return self._count_grouped_by("core_context_office.name", employee, limit, offset)
 
-    def by_job_charge(self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None) -> list[EmployeeGroupCount]:
+    def by_job_charge(
+        self, *, employee: str | None = None, limit: int | None = None, offset: int | None = None
+    ) -> builtins.list[EmployeeGroupCount]:
         """Count active employees grouped by job position."""
         return self._count_grouped_by("core_context_job_charge.name", employee, limit, offset)
 
-    def count(self) -> list[EmployeeGroupCount]:
+    def count(self) -> builtins.list[EmployeeGroupCount]:
         """Count employees grouped by status (active/inactive)."""
         return self._count_grouped_by("core_context_employee.status")
 
@@ -235,15 +256,49 @@ class EmployeesModule:
         last check, and the employee's roles & permissions (`highest_role`,
         `entity_permissions`, `permission_visibilities`, and capability flags
         like `is_group_owner`/`is_validator`).
+
+        `/me` returns one record per company for multi-company accounts. The
+        record is picked in this order: the one whose employee id matches the
+        configured `employee_id` (ESID), else the first whose company matches the
+        configured `company_id` (CSID), else the first employee record.
         """
         data = self._http.get_data("/api/v3/security/me")
-        # Endpoint returns an array with one entry — unwrap it
-        record = data[0] if isinstance(data, list) else data
-        return MeProfile.model_validate(record)
+        if not isinstance(data, list):
+            return MeProfile.model_validate(data)
+        return MeProfile.model_validate(self._pick_me_record(data))
 
     # --- Helpers ---
 
-    def _query_employees(self, where: list[dict], limit: int | None, offset: int | None) -> list[Employee]:
+    def _pick_me_record(self, records: builtins.list[Any]) -> Any:
+        # Reuse the shared `/me` parser to read each record's identity, so flat and
+        # nested serializations are handled exactly like the auth flows do.
+        def identity_of(record: Any) -> MeProfileRecord | None:
+            parsed = parse_me_profiles({"data": record})
+            return parsed[0] if parsed else None
+
+        employee_id = self._config.employee_id
+        if employee_id:
+            for record in records:
+                identity = identity_of(record)
+                if identity is not None and identity.id == employee_id:
+                    return record
+
+        company_id = self._config.company_id
+        if company_id:
+            for record in records:
+                identity = identity_of(record)
+                if identity is not None and identity.company_id == company_id:
+                    return record
+
+        # No tenant configured (or no match): fall back to the first employee record.
+        for record in records:
+            if identity_of(record) is not None:
+                return record
+        return records[0] if records else None
+
+    def _query_employees(
+        self, where: builtins.list[dict], limit: int | None, offset: int | None
+    ) -> builtins.list[Employee]:
         rows = self._bi.query(
             {
                 "from": "core_context_employee",
@@ -262,7 +317,7 @@ class EmployeesModule:
         employee: str | None = None,
         limit: int | None = None,
         offset: int | None = None,
-    ) -> list[EmployeeGroupCount]:
+    ) -> builtins.list[EmployeeGroupCount]:
         rows = self._bi.query(
             {
                 "from": "core_context_employee",

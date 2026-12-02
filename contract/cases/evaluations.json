@@ -1,0 +1,2965 @@
+[
+  {
+    "id": "evaluations.list.default",
+    "js": {
+      "call": "evaluations.list",
+      "args": []
+    },
+    "py": {
+      "call": "evaluations.list"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "eval-1",
+              "title": "Q3",
+              "publishType": "draft",
+              "evaluationType": "poll"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations",
+          "query": [
+            [
+              "limit",
+              "20"
+            ]
+          ],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": [
+        {
+          "id": "eval-1",
+          "title": "Q3",
+          "publishType": "draft",
+          "evaluationType": "poll"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.list.filters",
+    "js": {
+      "call": "evaluations.list",
+      "args": [
+        {
+          "formType": "performance",
+          "publishType": "active",
+          "limit": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.list",
+      "kwargs": {
+        "form_type": "performance",
+        "publish_type": "active",
+        "limit": 5
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations",
+          "query": [
+            [
+              "limit",
+              "5"
+            ],
+            [
+              "formType",
+              "performance"
+            ],
+            [
+              "publishType",
+              "active"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.detail.basic",
+    "js": {
+      "call": "evaluations.detail",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.detail",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "eval-1",
+            "title": "Q3",
+            "publishType": "draft",
+            "evaluationType": "poll"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations/eval-1",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": {
+        "id": "eval-1",
+        "title": "Q3",
+        "publishType": "draft",
+        "evaluationType": "poll"
+      }
+    }
+  },
+  {
+    "id": "evaluations.createEvaluation.defaults",
+    "js": {
+      "call": "evaluations.createEvaluation",
+      "args": [
+        {
+          "formId": "form-1",
+          "evaluationType": "poll"
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.create_evaluation",
+      "kwargs": {
+        "form_id": "form-1",
+        "evaluation_type": "poll"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "eval-1",
+            "title": "Q3",
+            "publishType": "draft",
+            "evaluationType": "poll"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "formId": "form-1",
+            "evaluationType": "poll",
+            "title": "",
+            "description": null,
+            "anonymous": false,
+            "publishType": "draft",
+            "scheduleType": "manual"
+          }
+        }
+      ],
+      "result": {
+        "id": "eval-1",
+        "title": "Q3",
+        "publishType": "draft",
+        "evaluationType": "poll"
+      }
+    }
+  },
+  {
+    "id": "evaluations.createEvaluation.explicit",
+    "js": {
+      "call": "evaluations.createEvaluation",
+      "args": [
+        {
+          "formId": "form-1",
+          "evaluationType": "evaluation",
+          "title": "Q3",
+          "description": "<p>d</p>",
+          "anonymous": true,
+          "publishType": "active",
+          "scheduleType": "automatic",
+          "showResults": false
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.create_evaluation",
+      "kwargs": {
+        "form_id": "form-1",
+        "evaluation_type": "evaluation",
+        "title": "Q3",
+        "description": "<p>d</p>",
+        "anonymous": true,
+        "publish_type": "active",
+        "schedule_type": "automatic",
+        "show_results": false
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "eval-1",
+            "title": "Q3",
+            "publishType": "draft",
+            "evaluationType": "poll"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations",
+          "query": [],
+          "json": {
+            "formId": "form-1",
+            "evaluationType": "evaluation",
+            "title": "Q3",
+            "description": "<p>d</p>",
+            "anonymous": true,
+            "publishType": "active",
+            "scheduleType": "automatic",
+            "showResults": false
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.updateEvaluation.defaults",
+    "js": {
+      "call": "evaluations.updateEvaluation",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.update_evaluation",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "eval-1",
+            "title": "Q3",
+            "publishType": "draft",
+            "evaluationType": "poll"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations/eval-1",
+          "query": [],
+          "json": {
+            "title": "",
+            "description": null,
+            "anonymous": false,
+            "formId": null,
+            "publishType": "draft",
+            "scheduleType": "manual",
+            "showResults": false
+          }
+        }
+      ],
+      "result": {
+        "id": "eval-1",
+        "title": "Q3",
+        "publishType": "draft",
+        "evaluationType": "poll"
+      }
+    }
+  },
+  {
+    "id": "evaluations.updateEvaluation.explicit",
+    "js": {
+      "call": "evaluations.updateEvaluation",
+      "args": [
+        "eval-1",
+        {
+          "title": "Q3",
+          "description": "<p>x</p>",
+          "anonymous": true,
+          "formId": "form-9",
+          "publishType": "active",
+          "scheduleType": "automatic",
+          "showResults": true
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.update_evaluation",
+      "args": [
+        "eval-1"
+      ],
+      "kwargs": {
+        "title": "Q3",
+        "description": "<p>x</p>",
+        "anonymous": true,
+        "form_id": "form-9",
+        "publish_type": "active",
+        "schedule_type": "automatic",
+        "show_results": true
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "eval-1",
+            "title": "Q3",
+            "publishType": "draft",
+            "evaluationType": "poll"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations/eval-1",
+          "query": [],
+          "json": {
+            "title": "Q3",
+            "description": "<p>x</p>",
+            "anonymous": true,
+            "formId": "form-9",
+            "publishType": "active",
+            "scheduleType": "automatic",
+            "showResults": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.updateSchedule.both",
+    "js": {
+      "call": "evaluations.updateSchedule",
+      "args": [
+        "eval-1",
+        {
+          "recurrence": {
+            "type": "daily",
+            "cancelNextShipments": false,
+            "start": {
+              "weekDay": null,
+              "monthDay": null,
+              "month": 1,
+              "hour": "09:00"
+            },
+            "end": {
+              "days": null,
+              "hour": "23:59"
+            }
+          },
+          "one_time": {
+            "start": {
+              "hour": "08:20",
+              "date": "2026-07-13"
+            },
+            "end": null
+          }
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.update_schedule",
+      "args": [
+        "eval-1"
+      ],
+      "kwargs": {
+        "recurrence": {
+          "type": "daily",
+          "cancelNextShipments": false,
+          "start": {
+            "weekDay": null,
+            "monthDay": null,
+            "month": 1,
+            "hour": "09:00"
+          },
+          "end": {
+            "days": null,
+            "hour": "23:59"
+          }
+        },
+        "one_time": {
+          "start": {
+            "hour": "08:20",
+            "date": "2026-07-13"
+          },
+          "end": null
+        }
+      }
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations/eval-1/scheduled",
+          "query": [],
+          "json": {
+            "scheduled": {
+              "recurrence": {
+                "type": "daily",
+                "cancelNextShipments": false,
+                "start": {
+                  "weekDay": null,
+                  "monthDay": null,
+                  "month": 1,
+                  "hour": "09:00"
+                },
+                "end": {
+                  "days": null,
+                  "hour": "23:59"
+                }
+              },
+              "one_time": {
+                "start": {
+                  "hour": "08:20",
+                  "date": "2026-07-13"
+                },
+                "end": null
+              }
+            }
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "evaluations.updateSchedule.nullRecurrence",
+    "js": {
+      "call": "evaluations.updateSchedule",
+      "args": [
+        "eval-1",
+        {
+          "recurrence": null
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.update_schedule",
+      "args": [
+        "eval-1"
+      ],
+      "kwargs": {
+        "recurrence": null
+      }
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations/eval-1/scheduled",
+          "query": [],
+          "json": {
+            "scheduled": {
+              "recurrence": null
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.duplicate.default",
+    "js": {
+      "call": "evaluations.duplicate",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.duplicate",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "eval-1",
+            "title": "Q3",
+            "publishType": "draft",
+            "evaluationType": "poll"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations/evaluations-copy/eval-1",
+          "query": [],
+          "json": {
+            "companies": [
+              "company-1"
+            ]
+          }
+        }
+      ],
+      "result": {
+        "id": "eval-1",
+        "title": "Q3",
+        "publishType": "draft",
+        "evaluationType": "poll"
+      }
+    }
+  },
+  {
+    "id": "evaluations.duplicate.explicit",
+    "js": {
+      "call": "evaluations.duplicate",
+      "args": [
+        "eval-1",
+        {
+          "companies": [
+            "comp-2",
+            "comp-3"
+          ],
+          "fields": [
+            "title"
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.duplicate",
+      "args": [
+        "eval-1"
+      ],
+      "kwargs": {
+        "companies": [
+          "comp-2",
+          "comp-3"
+        ],
+        "fields": [
+          "title"
+        ]
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "eval-1",
+            "title": "Q3",
+            "publishType": "draft",
+            "evaluationType": "poll"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations/evaluations-copy/eval-1",
+          "query": [],
+          "json": {
+            "companies": [
+              "comp-2",
+              "comp-3"
+            ],
+            "fields": [
+              "title"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.duplicate.emptyFields",
+    "js": {
+      "call": "evaluations.duplicate",
+      "args": [
+        "eval-1",
+        {
+          "fields": []
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.duplicate",
+      "args": [
+        "eval-1"
+      ],
+      "kwargs": {
+        "fields": []
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "eval-1",
+            "title": "Q3",
+            "publishType": "draft",
+            "evaluationType": "poll"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations/evaluations-copy/eval-1",
+          "query": [],
+          "json": {
+            "companies": [
+              "company-1"
+            ],
+            "fields": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.updatePublishType.basic",
+    "js": {
+      "call": "evaluations.updatePublishType",
+      "args": [
+        "eval-1",
+        "inactive"
+      ]
+    },
+    "py": {
+      "call": "evaluations.update_publish_type",
+      "args": [
+        "eval-1",
+        "inactive"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations/publish-types/eval-1",
+          "query": [],
+          "json": {
+            "publishType": "inactive"
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "evaluations.cancelNextShipment.basic",
+    "js": {
+      "call": "evaluations.cancelNextShipment",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.cancel_next_shipment",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations/publish-types/eval-1",
+          "query": [],
+          "json": {
+            "publishType": "draft"
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "evaluations.sendReminder.basic",
+    "js": {
+      "call": "evaluations.sendReminder",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.send_reminder",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/entity-reference-evaluations/entities-pending-to-answer/eval-1",
+          "query": [],
+          "json": {}
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "evaluations.createForm.defaults",
+    "js": {
+      "call": "evaluations.createForm",
+      "args": [
+        {
+          "type": "standard"
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.create_form",
+      "kwargs": {
+        "type": "standard"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "form-1",
+            "type": "standard"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/forms",
+          "query": [],
+          "json": {
+            "type": "standard",
+            "title": "",
+            "description": ""
+          }
+        }
+      ],
+      "result": {
+        "id": "form-1",
+        "type": "standard"
+      }
+    }
+  },
+  {
+    "id": "evaluations.createForm.explicit",
+    "js": {
+      "call": "evaluations.createForm",
+      "args": [
+        {
+          "type": "work_environment",
+          "title": "Clima 2026",
+          "description": "<p>hola</p>"
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.create_form",
+      "kwargs": {
+        "type": "work_environment",
+        "title": "Clima 2026",
+        "description": "<p>hola</p>"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "form-2"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/forms",
+          "query": [],
+          "json": {
+            "type": "work_environment",
+            "title": "Clima 2026",
+            "description": "<p>hola</p>"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.forms.default",
+    "js": {
+      "call": "evaluations.forms",
+      "args": []
+    },
+    "py": {
+      "call": "evaluations.forms"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "form-1",
+              "showScore": true
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/forms",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "result": [
+        {
+          "id": "form-1",
+          "showScore": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.forms.filters",
+    "js": {
+      "call": "evaluations.forms",
+      "args": [
+        {
+          "title": "clima",
+          "type": "work_environment",
+          "limit": 5,
+          "page": 2
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.forms",
+      "kwargs": {
+        "title": "clima",
+        "type": "work_environment",
+        "limit": 5,
+        "page": 2
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/forms",
+          "query": [
+            [
+              "limit",
+              "5"
+            ],
+            [
+              "page",
+              "2"
+            ],
+            [
+              "title[contains]",
+              "clima"
+            ],
+            [
+              "type[in][]",
+              "work_environment"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.forms.emptyFilters",
+    "js": {
+      "call": "evaluations.forms",
+      "args": [
+        {
+          "title": "",
+          "type": ""
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.forms",
+      "kwargs": {
+        "title": "",
+        "type": ""
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/forms",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.defaultForms.default",
+    "js": {
+      "call": "evaluations.defaultForms",
+      "args": []
+    },
+    "py": {
+      "call": "evaluations.default_forms"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "tpl-1"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/forms/companies/company-1/default-forms",
+          "query": [
+            [
+              "limit",
+              "300"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "result": [
+        {
+          "id": "tpl-1"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.defaultForms.explicit",
+    "js": {
+      "call": "evaluations.defaultForms",
+      "args": [
+        {
+          "companyId": "comp-9",
+          "limit": 50,
+          "page": 2
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.default_forms",
+      "kwargs": {
+        "company_id": "comp-9",
+        "limit": 50,
+        "page": 2
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/forms/companies/comp-9/default-forms",
+          "query": [
+            [
+              "limit",
+              "50"
+            ],
+            [
+              "page",
+              "2"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.form.basic",
+    "js": {
+      "call": "evaluations.form",
+      "args": [
+        "form-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.form",
+      "args": [
+        "form-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "form-1",
+            "questions": [
+              {
+                "id": "q-1"
+              }
+            ],
+            "scoreMax": 10
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/forms/form-1",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": {
+        "id": "form-1",
+        "questions": [
+          {
+            "id": "q-1"
+          }
+        ],
+        "scoreMax": 10
+      }
+    }
+  },
+  {
+    "id": "evaluations.assignedEmployees.default",
+    "js": {
+      "call": "evaluations.assignedEmployees",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.assigned_employees",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1",
+              "firstName": "Ana"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/entity-reference-evaluations/evaluations/eval-1/assigned-evaluation",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "result": [
+        {
+          "employeeId": "e1",
+          "firstName": "Ana"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.assignedEmployees.paged",
+    "js": {
+      "call": "evaluations.assignedEmployees",
+      "args": [
+        "eval-1",
+        {
+          "limit": 50,
+          "page": 3
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.assigned_employees",
+      "args": [
+        "eval-1"
+      ],
+      "kwargs": {
+        "limit": 50,
+        "page": 3
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/entity-reference-evaluations/evaluations/eval-1/assigned-evaluation",
+          "query": [
+            [
+              "limit",
+              "50"
+            ],
+            [
+              "page",
+              "3"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.evaluatedEmployees.paged",
+    "js": {
+      "call": "evaluations.evaluatedEmployees",
+      "args": [
+        "eval-1",
+        {
+          "limit": 50,
+          "page": 2
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.evaluated_employees",
+      "args": [
+        "eval-1"
+      ],
+      "kwargs": {
+        "limit": 50,
+        "page": 2
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/employees-evaluated/eval-1/employees",
+          "query": [
+            [
+              "limit",
+              "50"
+            ],
+            [
+              "page",
+              "2"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.evaluators.default",
+    "js": {
+      "call": "evaluations.evaluators",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.evaluators",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "e2",
+              "name": "Luis"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluators-group/eval-1/employees",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "result": [
+        {
+          "id": "e2",
+          "name": "Luis"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.formTypes.basic",
+    "js": {
+      "call": "evaluations.formTypes",
+      "args": []
+    },
+    "py": {
+      "call": "evaluations.form_types"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "type": "standard",
+              "count": 2
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/forms/companies/form-types",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": [
+        {
+          "type": "standard",
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.formEvaluations.linked",
+    "js": {
+      "call": "evaluations.formEvaluations",
+      "args": [
+        "form-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.form_evaluations",
+      "args": [
+        "form-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "eval-1",
+            "title": "Q3",
+            "publishType": "draft",
+            "evaluationType": "poll"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/forms/form-1/evaluations",
+          "query": []
+        }
+      ],
+      "result": {
+        "id": "eval-1",
+        "title": "Q3",
+        "publishType": "draft",
+        "evaluationType": "poll"
+      }
+    }
+  },
+  {
+    "id": "evaluations.formEvaluations.none",
+    "js": {
+      "call": "evaluations.formEvaluations",
+      "args": [
+        "form-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.form_evaluations",
+      "args": [
+        "form-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": []
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/forms/form-1/evaluations",
+          "query": []
+        }
+      ],
+      "result": []
+    }
+  },
+  {
+    "id": "evaluations.blocks.default",
+    "js": {
+      "call": "evaluations.blocks",
+      "args": [
+        "form-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.blocks",
+      "args": [
+        "form-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "b1",
+              "order": 0,
+              "subBlocks": []
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/blocks/forms/form-1",
+          "query": [
+            [
+              "limit",
+              "100"
+            ],
+            [
+              "page",
+              "1"
+            ]
+          ]
+        }
+      ],
+      "result": [
+        {
+          "id": "b1",
+          "order": 0,
+          "subBlocks": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.blocks.paged",
+    "js": {
+      "call": "evaluations.blocks",
+      "args": [
+        "form-1",
+        {
+          "limit": 10,
+          "page": 2
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.blocks",
+      "args": [
+        "form-1"
+      ],
+      "kwargs": {
+        "limit": 10,
+        "page": 2
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/blocks/forms/form-1",
+          "query": [
+            [
+              "limit",
+              "10"
+            ],
+            [
+              "page",
+              "2"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.createBlock.input",
+    "js": {
+      "call": "evaluations.createBlock",
+      "args": [
+        "form-1",
+        {
+          "title": "Objetivos",
+          "description": "<p>d</p>",
+          "order": 1
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.create_block",
+      "args": [
+        "form-1"
+      ],
+      "kwargs": {
+        "title": "Objetivos",
+        "description": "<p>d</p>",
+        "order": 1
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "block-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/blocks/forms/form-1",
+          "query": [],
+          "json": {
+            "title": "Objetivos",
+            "description": "<p>d</p>",
+            "order": 1
+          }
+        }
+      ],
+      "result": {
+        "id": "block-1"
+      }
+    }
+  },
+  {
+    "id": "evaluations.createBlock.empty",
+    "js": {
+      "call": "evaluations.createBlock",
+      "args": [
+        "form-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.create_block",
+      "args": [
+        "form-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "block-2"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/blocks/forms/form-1",
+          "query": [],
+          "json": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.block.basic",
+    "js": {
+      "call": "evaluations.block",
+      "args": [
+        "block-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.block",
+      "args": [
+        "block-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "block-1",
+            "order": 1,
+            "scoreMax": 5
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/blocks/block-1",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": {
+        "id": "block-1",
+        "order": 1,
+        "scoreMax": 5
+      }
+    }
+  },
+  {
+    "id": "evaluations.updateBlock.input",
+    "js": {
+      "call": "evaluations.updateBlock",
+      "args": [
+        "block-1",
+        {
+          "title": "Nuevo título"
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.update_block",
+      "args": [
+        "block-1"
+      ],
+      "kwargs": {
+        "title": "Nuevo título"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "block-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/blocks/block-1",
+          "query": [],
+          "json": {
+            "title": "Nuevo título"
+          }
+        }
+      ],
+      "result": {
+        "id": "block-1"
+      }
+    }
+  },
+  {
+    "id": "evaluations.updateBlock.empty",
+    "js": {
+      "call": "evaluations.updateBlock",
+      "args": [
+        "block-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.update_block",
+      "args": [
+        "block-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "block-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/blocks/block-1",
+          "query": [],
+          "json": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.deleteBlock.basic",
+    "js": {
+      "call": "evaluations.deleteBlock",
+      "args": [
+        "block-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.delete_block",
+      "args": [
+        "block-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/blocks/block-1",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "evaluations.createSubBlock.input",
+    "js": {
+      "call": "evaluations.createSubBlock",
+      "args": [
+        "block-1",
+        {
+          "title": "Sub",
+          "order": 1
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.create_sub_block",
+      "args": [
+        "block-1"
+      ],
+      "kwargs": {
+        "title": "Sub",
+        "order": 1
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "sub-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/sub-blocks/blocks/block-1",
+          "query": [],
+          "json": {
+            "title": "Sub",
+            "order": 1
+          }
+        }
+      ],
+      "result": {
+        "id": "sub-1"
+      }
+    }
+  },
+  {
+    "id": "evaluations.createSubBlock.empty",
+    "js": {
+      "call": "evaluations.createSubBlock",
+      "args": [
+        "block-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.create_sub_block",
+      "args": [
+        "block-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "sub-2"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/sub-blocks/blocks/block-1",
+          "query": [],
+          "json": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.updateSubBlock.input",
+    "js": {
+      "call": "evaluations.updateSubBlock",
+      "args": [
+        "sub-1",
+        {
+          "description": "<p>n</p>",
+          "order": 2
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.update_sub_block",
+      "args": [
+        "sub-1"
+      ],
+      "kwargs": {
+        "description": "<p>n</p>",
+        "order": 2
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "sub-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/sub-blocks/sub-1",
+          "query": [],
+          "json": {
+            "description": "<p>n</p>",
+            "order": 2
+          }
+        }
+      ],
+      "result": {
+        "id": "sub-1"
+      }
+    }
+  },
+  {
+    "id": "evaluations.deleteSubBlock.basic",
+    "js": {
+      "call": "evaluations.deleteSubBlock",
+      "args": [
+        "sub-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.delete_sub_block",
+      "args": [
+        "sub-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/sub-blocks/sub-1",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "evaluations.createQuestion.basic",
+    "js": {
+      "call": "evaluations.createQuestion",
+      "args": [
+        "poll-1",
+        {
+          "name": "¿Cómo estás?",
+          "type": "radio",
+          "order": 2
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.create_question",
+      "args": [
+        "poll-1"
+      ],
+      "kwargs": {
+        "name": "¿Cómo estás?",
+        "type": "radio",
+        "order": 2
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "q-1",
+            "type": "radio",
+            "order": 2
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/polls/poll-1/questions",
+          "query": [],
+          "json": {
+            "name": "¿Cómo estás?",
+            "type": "radio",
+            "order": 2
+          }
+        }
+      ],
+      "result": {
+        "id": "q-1",
+        "type": "radio",
+        "order": 2
+      }
+    }
+  },
+  {
+    "id": "evaluations.createQuestion.options",
+    "js": {
+      "call": "evaluations.createQuestion",
+      "args": [
+        "poll-1",
+        {
+          "name": "Q",
+          "type": "check",
+          "options": [
+            {
+              "option": "A",
+              "color": null
+            },
+            "B"
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.create_question",
+      "args": [
+        "poll-1"
+      ],
+      "kwargs": {
+        "name": "Q",
+        "type": "check",
+        "options": [
+          {
+            "option": "A",
+            "color": null
+          },
+          "B"
+        ]
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "q-2"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/polls/poll-1/questions",
+          "query": [],
+          "json": {
+            "name": "Q",
+            "type": "check",
+            "options": [
+              {
+                "option": "A",
+                "color": null
+              },
+              "B"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.question.basic",
+    "js": {
+      "call": "evaluations.question",
+      "args": [
+        "q-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.question",
+      "args": [
+        "q-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "q-1",
+            "subBlockId": "sub-1",
+            "tags": [
+              "x"
+            ]
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/questions/q-1",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": {
+        "id": "q-1",
+        "subBlockId": "sub-1",
+        "tags": [
+          "x"
+        ]
+      }
+    }
+  },
+  {
+    "id": "evaluations.updateQuestion.input",
+    "js": {
+      "call": "evaluations.updateQuestion",
+      "args": [
+        "q-1",
+        {
+          "name": "Nuevo enunciado",
+          "required": true,
+          "block": "block-1",
+          "subBlockId": "sub-1"
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.update_question",
+      "args": [
+        "q-1"
+      ],
+      "kwargs": {
+        "name": "Nuevo enunciado",
+        "required": true,
+        "block": "block-1",
+        "sub_block_id": "sub-1"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "q-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/api/v3/questions/q-1",
+          "query": [],
+          "json": {
+            "name": "Nuevo enunciado",
+            "required": true,
+            "block": "block-1",
+            "subBlockId": "sub-1"
+          }
+        }
+      ],
+      "result": {
+        "id": "q-1"
+      }
+    }
+  },
+  {
+    "id": "evaluations.updateQuestion.empty",
+    "js": {
+      "call": "evaluations.updateQuestion",
+      "args": [
+        "q-1",
+        {}
+      ]
+    },
+    "py": {
+      "call": "evaluations.update_question",
+      "args": [
+        "q-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "q-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/api/v3/questions/q-1",
+          "query": [],
+          "json": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.deleteQuestion.basic",
+    "js": {
+      "call": "evaluations.deleteQuestion",
+      "args": [
+        "q-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.delete_question",
+      "args": [
+        "q-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://back-eu1.sesametime.com/api/v3/questions/q-1",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "evaluations.duplicateQuestion.basic",
+    "js": {
+      "call": "evaluations.duplicateQuestion",
+      "args": [
+        "eval-1",
+        "q-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.duplicate_question",
+      "args": [
+        "eval-1",
+        "q-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "q-9"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/questions/evaluations/eval-1/duplicate/q-1",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": {
+        "id": "q-9"
+      }
+    }
+  },
+  {
+    "id": "evaluations.questionOptions.basic",
+    "js": {
+      "call": "evaluations.questionOptions",
+      "args": [
+        "q-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.question_options",
+      "args": [
+        "q-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "opt-1",
+              "option": "Sí",
+              "color": "ssm-lime",
+              "score": 10
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/questions/q-1/question-options",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": [
+        {
+          "id": "opt-1",
+          "option": "Sí",
+          "color": "ssm-lime",
+          "score": 10
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.createQuestionOption.input",
+    "js": {
+      "call": "evaluations.createQuestionOption",
+      "args": [
+        "q-1",
+        {
+          "option": "Sí",
+          "order": 1,
+          "color": "ssm-lime",
+          "score": 10,
+          "knockout": false
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.create_question_option",
+      "args": [
+        "q-1"
+      ],
+      "kwargs": {
+        "option": "Sí",
+        "order": 1,
+        "color": "ssm-lime",
+        "score": 10,
+        "knockout": false
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "opt-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/questions/q-1/question-options",
+          "query": [],
+          "json": {
+            "option": "Sí",
+            "order": 1,
+            "color": "ssm-lime",
+            "score": 10,
+            "knockout": false
+          }
+        }
+      ],
+      "result": {
+        "id": "opt-1"
+      }
+    }
+  },
+  {
+    "id": "evaluations.createQuestionOption.empty",
+    "js": {
+      "call": "evaluations.createQuestionOption",
+      "args": [
+        "q-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.create_question_option",
+      "args": [
+        "q-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "opt-2"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/questions/q-1/question-options",
+          "query": [],
+          "json": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.questionOption.basic",
+    "js": {
+      "call": "evaluations.questionOption",
+      "args": [
+        "opt-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.question_option",
+      "args": [
+        "opt-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "opt-1",
+            "question": {
+              "id": "q-1",
+              "type": "radio"
+            }
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/question-options/opt-1",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": {
+        "id": "opt-1",
+        "question": {
+          "id": "q-1",
+          "type": "radio"
+        }
+      }
+    }
+  },
+  {
+    "id": "evaluations.updateQuestionOption.input",
+    "js": {
+      "call": "evaluations.updateQuestionOption",
+      "args": [
+        "opt-1",
+        {
+          "option": "No",
+          "knockout": true
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.update_question_option",
+      "args": [
+        "opt-1"
+      ],
+      "kwargs": {
+        "option": "No",
+        "knockout": true
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "opt-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/api/v3/question-options/opt-1",
+          "query": [],
+          "json": {
+            "option": "No",
+            "knockout": true
+          }
+        }
+      ],
+      "result": {
+        "id": "opt-1"
+      }
+    }
+  },
+  {
+    "id": "evaluations.updateQuestionOption.empty",
+    "js": {
+      "call": "evaluations.updateQuestionOption",
+      "args": [
+        "opt-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.update_question_option",
+      "args": [
+        "opt-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "opt-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PUT",
+          "url": "https://back-eu1.sesametime.com/api/v3/question-options/opt-1",
+          "query": [],
+          "json": {}
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.deleteQuestionOption.basic",
+    "js": {
+      "call": "evaluations.deleteQuestionOption",
+      "args": [
+        "opt-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.delete_question_option",
+      "args": [
+        "opt-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "DELETE",
+          "url": "https://back-eu1.sesametime.com/api/v3/question-options/opt-1",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "evaluations.results.basic",
+    "js": {
+      "call": "evaluations.results",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.results",
+      "args": [
+        "eval-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "evaluationId": "eval-1",
+            "totalAnswers": 3,
+            "answers": [
+              {
+                "q": 1
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/form-answers/evaluations-results/eval-1",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": {
+        "evaluationId": "eval-1",
+        "totalAnswers": 3,
+        "answers": [
+          {
+            "q": 1
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "evaluations.myEvaluations.default",
+    "js": {
+      "call": "evaluations.myEvaluations",
+      "args": []
+    },
+    "py": {
+      "call": "evaluations.my_evaluations"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "evaluationId": "eval-1",
+              "evaluationTitle": "Q3"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations/employees-all-forms",
+          "query": [
+            [
+              "limit",
+              "20"
+            ],
+            [
+              "orderType",
+              "desc"
+            ],
+            [
+              "publishType",
+              "active"
+            ]
+          ]
+        }
+      ],
+      "result": [
+        {
+          "evaluationId": "eval-1",
+          "evaluationTitle": "Q3"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.myEvaluations.search",
+    "js": {
+      "call": "evaluations.myEvaluations",
+      "args": [
+        {
+          "search": "q3",
+          "limit": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.my_evaluations",
+      "kwargs": {
+        "search": "q3",
+        "limit": 5
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations/employees-all-forms",
+          "query": [
+            [
+              "limit",
+              "5"
+            ],
+            [
+              "orderType",
+              "desc"
+            ],
+            [
+              "publishType",
+              "active"
+            ],
+            [
+              "search",
+              "q3"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.pending.basic",
+    "js": {
+      "call": "evaluations.pending",
+      "args": []
+    },
+    "py": {
+      "call": "evaluations.pending"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "ere-1",
+              "status": "pending"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/entity-reference-evaluations",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": [
+        {
+          "id": "ere-1",
+          "status": "pending"
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.employeeAnswers.basic",
+    "js": {
+      "call": "evaluations.employeeAnswers",
+      "args": [
+        "emp-1",
+        "ere-1"
+      ]
+    },
+    "py": {
+      "call": "evaluations.employee_answers",
+      "args": [
+        "emp-1",
+        "ere-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "form-1",
+              "answeredAt": null,
+              "questions": [
+                {
+                  "id": "q-1",
+                  "answer": "4"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/evaluations/employees/emp-1",
+          "query": [
+            [
+              "entityReferenceEvaluationId",
+              "ere-1"
+            ]
+          ]
+        }
+      ],
+      "result": [
+        {
+          "id": "form-1",
+          "answeredAt": null,
+          "questions": [
+            {
+              "id": "q-1",
+              "answer": "4"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "evaluations.submitEmployeeAnswers.default",
+    "js": {
+      "call": "evaluations.submitEmployeeAnswers",
+      "args": [
+        "ere-1",
+        {
+          "answers": [
+            {
+              "questionId": "q-1",
+              "questionOptionIds": [
+                "opt-1"
+              ],
+              "answer": null
+            },
+            {
+              "questionId": "q-2",
+              "answer": "hello"
+            }
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.submit_employee_answers",
+      "args": [
+        "ere-1"
+      ],
+      "kwargs": {
+        "answers": [
+          {
+            "questionId": "q-1",
+            "questionOptionIds": [
+              "opt-1"
+            ],
+            "answer": null
+          },
+          {
+            "questionId": "q-2",
+            "answer": "hello"
+          }
+        ]
+      }
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/form-answers/employee-evaluation/ere-1",
+          "query": [],
+          "json": {
+            "answers": [
+              {
+                "questionId": "q-1",
+                "questionOptionIds": [
+                  "opt-1"
+                ],
+                "answer": null
+              },
+              {
+                "questionId": "q-2",
+                "answer": "hello"
+              }
+            ],
+            "formAnswerStatus": "completed"
+          }
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "evaluations.submitEmployeeAnswers.incomplete",
+    "js": {
+      "call": "evaluations.submitEmployeeAnswers",
+      "args": [
+        "ere-1",
+        {
+          "answers": [
+            {
+              "questionId": "q-2",
+              "answer": "hello"
+            }
+          ],
+          "formAnswerStatus": "incomplete"
+        }
+      ]
+    },
+    "py": {
+      "call": "evaluations.submit_employee_answers",
+      "args": [
+        "ere-1"
+      ],
+      "kwargs": {
+        "answers": [
+          {
+            "questionId": "q-2",
+            "answer": "hello"
+          }
+        ],
+        "form_answer_status": "incomplete"
+      }
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/poll/v1/form-answers/employee-evaluation/ere-1",
+          "query": [],
+          "json": {
+            "answers": [
+              {
+                "questionId": "q-2",
+                "answer": "hello"
+              }
+            ],
+            "formAnswerStatus": "incomplete"
+          }
+        }
+      ]
+    }
+  }
+]

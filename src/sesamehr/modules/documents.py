@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import builtins
 from typing import IO, Any, Union
 
 from .._base import SesameModel
@@ -28,6 +29,25 @@ class DocumentsModule:
     def __init__(self, http: HttpClient, config: ResolvedConfig) -> None:
         self._http = http
         self._config = config
+
+    def directories(
+        self,
+        *,
+        search: str | None = None,
+        include_shared_folders: bool | None = None,
+        params: dict[str, Any] | None = None,
+    ) -> builtins.list[Directory]:
+        """List the company's document directories (folders).
+        GET `/public/document/v1/directories`.
+
+        Deprecated: calls a Public API path with the user token, outside the SDK's
+        contract. Use `sdk.document_context.directory.list_root_by_company(company_id)`
+        (it returns root folders only, filtered to what the caller may see).
+        """
+        known = {"search": search, "includeSharedFolders": include_shared_folders}
+        query = {**(params or {}), **{key: value for key, value in known.items() if value is not None}}
+        data = self._http.get_data("/public/document/v1/directories", query)
+        return [Directory.model_validate(item) for item in data]
 
     def directory(self, directory_id: str) -> Directory:
         """Get directory details by ID."""

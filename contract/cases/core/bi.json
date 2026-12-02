@@ -1,0 +1,497 @@
+[
+  {
+    "id": "core.bi.headers-and-body",
+    "js": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "py": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "content-type": "application/json",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [],
+            "group_by": [],
+            "order_by": [],
+            "limit": 1,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "name": "Ana"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.bi.empty-employee-omits-esid",
+    "config": {
+      "employeeId": ""
+    },
+    "js": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "py": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "headers": {
+            "x-company-id": "company-1",
+            "csid": "company-1",
+            "esid": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.bi.where-order-defaults",
+    "js": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "schedule_context_check",
+          "select": [
+            {
+              "field": "schedule_context_check.date",
+              "aggregate": "COUNT",
+              "format": "date"
+            }
+          ],
+          "where": [
+            {
+              "field": "schedule_context_check.date",
+              "operation": "TODAY"
+            },
+            {
+              "field": "core_context_employee.work_status",
+              "operator": "IN",
+              "value": [
+                "online",
+                "remote"
+              ]
+            },
+            {
+              "field": "core_context_employee.name",
+              "operator": "LIKE"
+            }
+          ],
+          "groupBy": [
+            "schedule_context_check.date"
+          ],
+          "orderBy": [
+            {
+              "field": "date",
+              "direction": "DESC"
+            },
+            {
+              "field": "name"
+            }
+          ],
+          "offset": 20
+        }
+      ]
+    },
+    "py": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "schedule_context_check",
+          "select": [
+            {
+              "field": "schedule_context_check.date",
+              "aggregate": "COUNT",
+              "format": "date"
+            }
+          ],
+          "where": [
+            {
+              "field": "schedule_context_check.date",
+              "operation": "TODAY"
+            },
+            {
+              "field": "core_context_employee.work_status",
+              "operator": "IN",
+              "value": [
+                "online",
+                "remote"
+              ]
+            },
+            {
+              "field": "core_context_employee.name",
+              "operator": "LIKE"
+            }
+          ],
+          "group_by": [
+            "schedule_context_check.date"
+          ],
+          "order_by": [
+            {
+              "field": "date",
+              "direction": "DESC"
+            },
+            {
+              "field": "name"
+            }
+          ],
+          "offset": 20
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "json": {
+            "from": "schedule_context_check",
+            "select": [
+              {
+                "field": "schedule_context_check.date",
+                "aggregate": "COUNT",
+                "alias": null,
+                "placeholder": null,
+                "format": "date"
+              }
+            ],
+            "where": [
+              {
+                "field": "schedule_context_check.date",
+                "operation": "TODAY"
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "operator": "IN",
+                "value": [
+                  "online",
+                  "remote"
+                ]
+              },
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE"
+              }
+            ],
+            "group_by": [
+              "schedule_context_check.date"
+            ],
+            "order_by": [
+              {
+                "field": "date",
+                "direction": "DESC"
+              },
+              {
+                "field": "name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 50,
+            "offset": 20,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.bi.v2-envelope-unwrapped",
+    "js": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "py": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "name": "Ana"
+            }
+          ],
+          "meta": {
+            "total": 1,
+            "limit": 1,
+            "offset": 0
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://gateway.sesametime.com/analytics/report-query"
+        }
+      ],
+      "result": [
+        {
+          "name": "Ana"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.bi.error-422-field-errors",
+    "js": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "py": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "error": {
+            "status": 422,
+            "message": "Unprocessable entity",
+            "errors": {
+              "select": [
+                {
+                  "field": [
+                    "Unknown field."
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://gateway.sesametime.com/analytics/report-query"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "message": "Unprocessable entity: select.0.field: Unknown field.",
+        "errors": [
+          {
+            "field": "select.0.field",
+            "message": "Unknown field."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.bi.5xx-retried",
+    "js": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "py": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 502,
+        "json": {
+          "message": "Bad gateway"
+        }
+      },
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://gateway.sesametime.com/analytics/report-query"
+        },
+        {
+          "url": "https://gateway.sesametime.com/analytics/report-query"
+        }
+      ],
+      "result": [
+        {
+          "name": "Ana"
+        }
+      ]
+    }
+  }
+]

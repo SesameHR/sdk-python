@@ -1,0 +1,479 @@
+[
+  {
+    "id": "notifications.sendPush.success",
+    "js": {
+      "call": "notifications.sendPush",
+      "args": [
+        {
+          "employeeId": "emp-2",
+          "title": "Hi",
+          "message": "Hello",
+          "applicationId": "app-1"
+        }
+      ]
+    },
+    "py": {
+      "call": "notifications.send_push",
+      "kwargs": {
+        "employee_id": "emp-2",
+        "title": "Hi",
+        "message": "Hello",
+        "application_id": "app-1"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/external-push-notifications",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "employeeId": "emp-2",
+            "title": "Hi",
+            "message": "Hello",
+            "clickAction": "ApiPushNotificationSent",
+            "clickActionPayload": {
+              "id": "app-1",
+              "employeeId": ""
+            }
+          }
+        }
+      ],
+      "result": true
+    }
+  },
+  {
+    "id": "notifications.sendPush.apiError",
+    "js": {
+      "call": "notifications.sendPush",
+      "args": [
+        {
+          "employeeId": "emp-2",
+          "title": "Hi",
+          "message": "Hello",
+          "applicationId": "app-1"
+        }
+      ]
+    },
+    "py": {
+      "call": "notifications.send_push",
+      "kwargs": {
+        "employee_id": "emp-2",
+        "title": "Hi",
+        "message": "Hello",
+        "application_id": "app-1"
+      }
+    },
+    "responses": [
+      {
+        "status": 403,
+        "json": {
+          "message": "forbidden"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/external-push-notifications",
+          "query": [],
+          "json": {
+            "employeeId": "emp-2",
+            "title": "Hi",
+            "message": "Hello",
+            "clickAction": "ApiPushNotificationSent",
+            "clickActionPayload": {
+              "id": "app-1",
+              "employeeId": ""
+            }
+          }
+        }
+      ],
+      "result": false
+    }
+  },
+  {
+    "id": "notifications.sendPush.connectionError",
+    "js": {
+      "call": "notifications.sendPush",
+      "args": [
+        {
+          "employeeId": "emp-2",
+          "title": "Hi",
+          "message": "Hello",
+          "applicationId": "app-1"
+        }
+      ]
+    },
+    "py": {
+      "call": "notifications.send_push",
+      "kwargs": {
+        "employee_id": "emp-2",
+        "title": "Hi",
+        "message": "Hello",
+        "application_id": "app-1"
+      }
+    },
+    "responses": [
+      {
+        "error": "connection"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/external-push-notifications",
+          "query": []
+        },
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/external-push-notifications",
+          "query": []
+        },
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/external-push-notifications",
+          "query": []
+        }
+      ],
+      "error": {
+        "name": "SesameConnectionError"
+      }
+    }
+  },
+  {
+    "id": "notifications.list.default",
+    "js": {
+      "call": "notifications.list",
+      "args": []
+    },
+    "py": {
+      "call": "notifications.list"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "n-1",
+              "title": "Evaluation done",
+              "content": "...",
+              "status": "unread",
+              "triggerEntityReference": {
+                "type": "evaluation",
+                "id": "ev-1"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/notifications",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": [
+        {
+          "id": "n-1",
+          "title": "Evaluation done",
+          "content": "...",
+          "status": "unread",
+          "triggerEntityReference": {
+            "type": "evaluation",
+            "id": "ev-1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "notifications.list.filters",
+    "js": {
+      "call": "notifications.list",
+      "args": [
+        {
+          "status": "unread",
+          "triggerEntityReferenceType": "evaluation",
+          "title[in]": [
+            "A",
+            "B"
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "notifications.list",
+      "kwargs": {
+        "status": "unread",
+        "trigger_entity_reference_type": "evaluation",
+        "params": {
+          "title[in]": [
+            "A",
+            "B"
+          ]
+        }
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/notifications",
+          "query": [
+            [
+              "status",
+              "unread"
+            ],
+            [
+              "triggerEntityReferenceType",
+              "evaluation"
+            ],
+            [
+              "title[in][]",
+              "A"
+            ],
+            [
+              "title[in][]",
+              "B"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "notifications.payroll.default",
+    "js": {
+      "call": "notifications.payroll",
+      "args": []
+    },
+    "py": {
+      "call": "notifications.payroll"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "n-1",
+              "title": "Evaluation done",
+              "content": "...",
+              "status": "unread",
+              "triggerEntityReference": {
+                "type": "evaluation",
+                "id": "ev-1"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/notifications-payroll",
+          "query": []
+        }
+      ],
+      "result": [
+        {
+          "id": "n-1",
+          "title": "Evaluation done",
+          "content": "...",
+          "status": "unread",
+          "triggerEntityReference": {
+            "type": "evaluation",
+            "id": "ev-1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "notifications.payroll.paging",
+    "js": {
+      "call": "notifications.payroll",
+      "args": [
+        {
+          "page": 2,
+          "itemsPerPage": 10,
+          "title": "Nómina"
+        }
+      ]
+    },
+    "py": {
+      "call": "notifications.payroll",
+      "kwargs": {
+        "page": 2,
+        "items_per_page": 10,
+        "title": "Nómina"
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/notifications-payroll",
+          "query": [
+            [
+              "page",
+              "2"
+            ],
+            [
+              "itemsPerPage",
+              "10"
+            ],
+            [
+              "title",
+              "Nómina"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "notifications.get.basic",
+    "js": {
+      "call": "notifications.get",
+      "args": [
+        "notif-9"
+      ]
+    },
+    "py": {
+      "call": "notifications.get",
+      "args": [
+        "notif-9"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "notif-9",
+            "title": "Evaluation done",
+            "content": "...",
+            "status": "unread",
+            "triggerEntityReference": {
+              "type": "evaluation",
+              "id": "ev-1"
+            }
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/notifications/notif-9",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": {
+        "id": "notif-9",
+        "title": "Evaluation done",
+        "content": "...",
+        "status": "unread",
+        "triggerEntityReference": {
+          "type": "evaluation",
+          "id": "ev-1"
+        }
+      }
+    }
+  },
+  {
+    "id": "notifications.markAsRead.basic",
+    "js": {
+      "call": "notifications.markAsRead",
+      "args": [
+        "notif-9"
+      ]
+    },
+    "py": {
+      "call": "notifications.mark_as_read",
+      "args": [
+        "notif-9"
+      ]
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PATCH",
+          "url": "https://back-eu1.sesametime.com/api/v3/notifications/notif-9",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  },
+  {
+    "id": "notifications.markAllAsRead.basic",
+    "js": {
+      "call": "notifications.markAllAsRead",
+      "args": []
+    },
+    "py": {
+      "call": "notifications.mark_all_as_read"
+    },
+    "responses": [
+      {
+        "status": 204,
+        "body": ""
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "PATCH",
+          "url": "https://back-eu1.sesametime.com/api/v3/notifications",
+          "query": [],
+          "json": null
+        }
+      ],
+      "result": null
+    }
+  }
+]

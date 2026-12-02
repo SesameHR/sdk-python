@@ -1,5 +1,9 @@
-from datetime import datetime
+import math
+import re
+from datetime import datetime, timezone
 from typing import Any
+
+from pydantic import Field
 
 from .._base import SesameModel
 from ..bi import BiClient
@@ -40,13 +44,89 @@ class WorkBreak(SesameModel):
     active: bool = False
 
 
+class CheckType(SesameModel):
+    """A work check type (jornada) as returned by the public Schedule API (`CheckTypeView`)."""
+
+    id: str | None = None
+    name: str | None = None
+    company_id: str | None = None
+
+
+class CheckPunchCoordinates(SesameModel):
+    """A coordinate pair on a check punch (None when no GPS was recorded)."""
+
+    latitude: float | None = None
+    longitude: float | None = None
+
+
+class CheckPunch(SesameModel):
+    """One punch (check-in or check-out) as serialized by the backend
+    `CheckForApiView`. Nullable fields come back as None."""
+
+    online: bool | None = None
+    can_edit: bool | None = None
+    coordinates: CheckPunchCoordinates | None = None
+    # ISO 8601 datetime with offset, e.g. `2026-07-15T14:56:21+02:00`.
+    date: str | None = None
+    device_id: str | None = None
+    device_name: str | None = None
+    inside_office: bool | None = None
+    ip: str | None = None
+    is_suprema: bool | None = None
+    location_id: str | None = None
+    location_name: str | None = None
+    office_id: str | None = None
+    office_name: str | None = None
+    origin: str | None = None
+    performed_by_employee_id: str | None = None
+    performed_by_employee_image_profile: str | None = None
+    performed_by_employee_name: str | None = None
+    real_date: str | None = None
+    timezone: str | None = None
+
+
 class CheckResult(SesameModel):
+    """A check (fichaje) as returned by the `/api/v3` check endpoints — the
+    serialized `CheckForApiView`. This is what `clock_in`, `clock_out` and
+    `pause` return.
+
+    `check_in`/`check_out` are nested punch objects (not plain strings), and
+    durations come from `accumulated_seconds`.
+    """
+
     id: str | None = None
     employee_id: str | None = None
-    check_in: str | None = None
-    check_out: str | None = None
-    origin: str | None = None
+    # `work` | `pause`.
+    check_type: str | None = None
+    check_type_collection_id: str | None = None
+    check_in: CheckPunch | None = None
+    check_out: CheckPunch | None = None
+    # Seconds worked (check_out - check_in), 0 while open.
+    accumulated_seconds: int | None = None
+    # Computed date the entry is attributed to, `YYYY-MM-DD`.
+    date: str | None = None
+    is_remote: bool | None = None
+    is_remunerated: bool | None = None
+    can_delete: bool | None = None
+    can_edit_check_in_or_check_out: bool | None = Field(None, alias="canEditCheckInORCheckOut")
+    has_document: bool | None = None
+    has_suprema_check_in_or_check_out: bool | None = None
+    work_break_id: str | None = None
+    work_break: Any = None
+    work_check_type: Any = None
+    check_type_collection: Any = None
+    incidence: Any = None
+    incidences: list[Any] | None = None
+    metadata: Any = None
+    non_remunerated_seconds: int | None = None
+    remunerated_seconds: int | None = None
     created_at: str | None = None
+    updated_at: str | None = None
+    deleted_at: str | None = None
+    # Present on the check-in/out response (not on the list endpoint).
+    work_status: str | None = None
+    # Worked-time snapshot present on the check-in/out response.
+    computed_hour_stat: Any = None
 
 
 class CheckRequestEntry(SesameModel):
@@ -60,6 +140,10 @@ DEFAULT_COORDINATES = {"latitude": 0.0001, "longitude": 0.0001}
 
 REQUEST_TIMEZONE = "Europe/Madrid"
 
+# `new Date("YYYY-MM-DD")` parses a date-only string as UTC midnight, unlike a
+# date-time without offset, which is local time.
+_DATE_ONLY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
 
 def _build_check_timestamp(dt: str) -> dict[str, Any]:
     """Build the structured timestamp payload the /check-request-for-* endpoints expect.
@@ -68,11 +152,16 @@ def _build_check_timestamp(dt: str) -> dict[str, Any]:
     The string is interpreted as local time (server TZ). For accurate results, run the
     SDK in the same timezone as REQUEST_TIMEZONE or pass a fully-qualified ISO string
     with offset.
+
+    Mirrors the TS `new Date(...)` parse: only the first space becomes `T`, a
+    date-only string is UTC midnight, and the epoch is floored to whole seconds.
     """
-    normalized = dt if "T" in dt else dt.replace(" ", "T")
+    normalized = dt if "T" in dt else dt.replace(" ", "T", 1)
     parsed = datetime.fromisoformat(normalized.replace("Z", "+00:00"))
+    if _DATE_ONLY.match(normalized):
+        parsed = parsed.replace(tzinfo=timezone.utc)
     return {
-        "date": int(parsed.timestamp()),
+        "date": math.floor(parsed.timestamp()),
         "origin": "request",
         "timezone": REQUEST_TIMEZONE,
     }
@@ -97,6 +186,23 @@ class ChecksModule:
         self._bi = bi
         self._http = http
         self._config = config
+
+    # --- REST Reads ---
+
+    def types(self, *, params: dict[str, Any] | None = None) -> list[CheckType]:
+        """GET `/public/schedule/v1/check-types` — list the session company's check
+        types (jornadas). REST endpoint (not BI), so it works for time-tracking
+        roles. `params` is forwarded as the backend `CheckTypeForApiQueryParams`
+        query string.
+
+        Deprecated: calls a **Public** API path with the user token, outside the
+        SDK's contract. Use the private `schedule` context's company work check
+        types listing instead; mind that its field names differ and it requires
+        read `checkTypesConfiguration` or `checkConfiguration` (plain employees
+        get 403).
+        """
+        data = self._http.get_data("/public/schedule/v1/check-types", params)
+        return [CheckType.model_validate(item) for item in data]
 
     # --- BI Reads ---
 
@@ -274,7 +380,7 @@ class ChecksModule:
         check_in: str,
         check_out: str | None = None,
         comment: str | None = None,
-        type: str = "work",
+        type: str | None = None,
         work_break_id: str | None = None,
     ) -> dict[str, Any]:
         """Request to create a new check entry (requires manager approval).
@@ -284,7 +390,7 @@ class ChecksModule:
             "/api/v3/check-request-for-create",
             {
                 "employeeId": self._config.employee_id,
-                "type": type,
+                "type": type if type is not None else "work",
                 "checkIn": _build_check_timestamp(check_in),
                 "checkOut": _build_check_timestamp(check_out) if check_out else None,
                 "comment": comment,
@@ -299,14 +405,18 @@ class ChecksModule:
         check_in: str | None = None,
         check_out: str | None = None,
         comment: str | None = None,
+        type: str | None = None,
+        work_break_id: str | None = None,
     ) -> None:
-        """Request to edit an existing check entry (requires manager approval)."""
+        """Request to edit an existing check entry (requires manager approval).
+        Default type is 'work'; pass type='pause' with a work_break_id to edit a break."""
         self._http.post(
             "/api/v3/check-request-for-update",
             {
                 "employeeId": self._config.employee_id,
                 "checkId": check_id,
-                "checkType": "work",
+                "checkType": type if type is not None else "work",
+                "workBreakId": work_break_id,
                 "checkIn": _build_check_timestamp(check_in) if check_in else None,
                 "checkOut": _build_check_timestamp(check_out) if check_out else None,
                 "comment": comment,

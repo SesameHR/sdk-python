@@ -1,0 +1,255 @@
+[
+  {
+    "id": "workStats.summary.default",
+    "js": {
+      "call": "workStats.summary",
+      "args": [
+        {
+          "from": "2026-03-01",
+          "to": "2026-03-31"
+        }
+      ]
+    },
+    "py": {
+      "call": "work_stats.summary",
+      "args": [
+        "2026-03-01",
+        "2026-03-31"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "secondsWorked": 100,
+            "secondsToWork": 200,
+            "balance": -100,
+            "checksGeo": {
+              "with": 1,
+              "without": 0
+            }
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees-statistics",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": {
+            "employeeIds": [
+              "employee-1"
+            ],
+            "from": "2026-03-01",
+            "to": "2026-03-31"
+          }
+        }
+      ],
+      "result": {
+        "secondsWorked": 100,
+        "secondsToWork": 200,
+        "balance": -100,
+        "checksGeo": {
+          "with": 1,
+          "without": 0
+        }
+      }
+    }
+  },
+  {
+    "id": "workStats.summary.employee",
+    "js": {
+      "call": "workStats.summary",
+      "args": [
+        {
+          "from": "2026-03-01",
+          "to": "2026-03-31",
+          "employeeId": "emp-other"
+        }
+      ]
+    },
+    "py": {
+      "call": "work_stats.summary",
+      "args": [
+        "2026-03-01",
+        "2026-03-31"
+      ],
+      "kwargs": {
+        "employee_id": "emp-other"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {}
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees-statistics",
+          "query": [],
+          "json": {
+            "employeeIds": [
+              "emp-other"
+            ],
+            "from": "2026-03-01",
+            "to": "2026-03-31"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "workStats.workedHours.employees",
+    "js": {
+      "call": "workStats.workedHours",
+      "args": [
+        {
+          "from": "2026-01-01",
+          "to": "2026-01-31",
+          "employeeIds": [
+            "e1",
+            "e2"
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "work_stats.worked_hours",
+      "args": [
+        "2026-01-01",
+        "2026-01-31"
+      ],
+      "kwargs": {
+        "employee_ids": [
+          "e1",
+          "e2"
+        ]
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employeeId": "e1",
+              "secondsWorked": 3600,
+              "secondsToWork": 3600,
+              "secondsBalance": 0
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/public/schedule/v1/reports/worked-hours",
+          "query": [
+            [
+              "from",
+              "2026-01-01"
+            ],
+            [
+              "to",
+              "2026-01-31"
+            ],
+            [
+              "employeeIds[]",
+              "e1"
+            ],
+            [
+              "employeeIds[]",
+              "e2"
+            ]
+          ],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": [
+        {
+          "employeeId": "e1",
+          "secondsWorked": 3600,
+          "secondsToWork": 3600,
+          "secondsBalance": 0
+        }
+      ]
+    }
+  },
+  {
+    "id": "workStats.workedHours.flags",
+    "js": {
+      "call": "workStats.workedHours",
+      "args": [
+        {
+          "from": "2026-01-01",
+          "to": "2026-01-31",
+          "withChecks": true,
+          "page": 2,
+          "itemsPerPage": 50
+        }
+      ]
+    },
+    "py": {
+      "call": "work_stats.worked_hours",
+      "args": [
+        "2026-01-01",
+        "2026-01-31"
+      ],
+      "kwargs": {
+        "with_checks": true,
+        "page": 2,
+        "items_per_page": 50
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/public/schedule/v1/reports/worked-hours",
+          "query": [
+            [
+              "from",
+              "2026-01-01"
+            ],
+            [
+              "to",
+              "2026-01-31"
+            ],
+            [
+              "withChecks",
+              "true"
+            ],
+            [
+              "page",
+              "2"
+            ],
+            [
+              "itemsPerPage",
+              "50"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+]

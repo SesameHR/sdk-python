@@ -1,0 +1,1174 @@
+[
+  {
+    "id": "core.errors.422.object-map",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "error": {
+            "status": 422,
+            "message": "Unprocessable entity",
+            "errors": {
+              "companyId": [
+                "This value should not be null."
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "message": "Unprocessable entity: companyId: This value should not be null.",
+        "errors": [
+          {
+            "field": "companyId",
+            "message": "This value should not be null."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.errors.422.several-messages",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "error": {
+            "status": 422,
+            "message": "Unprocessable entity",
+            "errors": {
+              "email": [
+                "Not blank.",
+                "Not valid."
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "message": "Unprocessable entity: email: Not blank., email: Not valid.",
+        "errors": [
+          {
+            "field": "email",
+            "message": "Not blank."
+          },
+          {
+            "field": "email",
+            "message": "Not valid."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.errors.422.nested-list-path",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "error": {
+            "status": 422,
+            "message": "Unprocessable entity",
+            "errors": {
+              "items": [
+                {
+                  "name": [
+                    "Required."
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "message": "Unprocessable entity: items.0.name: Required.",
+        "errors": [
+          {
+            "field": "items.0.name",
+            "message": "Required."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.errors.422.object-keyed-nested",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "error": {
+            "status": 422,
+            "message": "Unprocessable entity",
+            "errors": {
+              "items": {
+                "3": {
+                  "name": [
+                    "Required."
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "errors": [
+          {
+            "field": "items.3.name",
+            "message": "Required."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.errors.422.top-level-placement",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "errors": {
+            "companyId": [
+              "Not null."
+            ]
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "message": "Sesame API error: HTTP 422: companyId: Not null.",
+        "errors": [
+          {
+            "field": "companyId",
+            "message": "Not null."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.errors.422.nested-wins-over-top-level",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "errors": {
+            "top": [
+              "ignored"
+            ]
+          },
+          "error": {
+            "message": "Unprocessable entity",
+            "errors": {
+              "nested": [
+                "kept"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "message": "Unprocessable entity: nested: kept",
+        "errors": [
+          {
+            "field": "nested",
+            "message": "kept"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.errors.422.genuine-array-verbatim",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "error": {
+            "status": 422,
+            "message": "Unprocessable entity",
+            "errors": [
+              {
+                "field": "email"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "message": "Unprocessable entity",
+        "errors": [
+          {
+            "field": "email"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.errors.422.genuine-array-with-messages-appended",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "error": {
+            "status": 422,
+            "message": "Unprocessable entity",
+            "errors": [
+              {
+                "field": "email",
+                "message": "Bad.",
+                "code": 7
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "message": "Unprocessable entity: email: Bad.",
+        "errors": [
+          {
+            "field": "email",
+            "message": "Bad.",
+            "code": 7
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.errors.422.empty-map",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "error": {
+            "status": 422,
+            "message": "Unprocessable entity",
+            "errors": {}
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "message": "Unprocessable entity",
+        "errors": []
+      }
+    }
+  },
+  {
+    "id": "core.errors.422.empty-array",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "error": {
+            "status": 422,
+            "message": "Unprocessable entity",
+            "errors": []
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "message": "Unprocessable entity",
+        "errors": []
+      }
+    }
+  },
+  {
+    "id": "core.errors.422.message-capped",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "error": {
+            "status": 422,
+            "message": "Unprocessable entity",
+            "errors": {
+              "field0": [
+                "Required."
+              ],
+              "field1": [
+                "Required."
+              ],
+              "field2": [
+                "Required."
+              ],
+              "field3": [
+                "Required."
+              ],
+              "field4": [
+                "Required."
+              ],
+              "field5": [
+                "Required."
+              ],
+              "field6": [
+                "Required."
+              ],
+              "field7": [
+                "Required."
+              ],
+              "field8": [
+                "Required."
+              ],
+              "field9": [
+                "Required."
+              ],
+              "field10": [
+                "Required."
+              ],
+              "field11": [
+                "Required."
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "message": "Unprocessable entity: field0: Required., field1: Required., field2: Required., field3: Required., field4: Required., field5: Required., field6: Required., field7: Required., field8: Required., field9: Required., (+2 more)",
+        "errors": [
+          {
+            "field": "field0",
+            "message": "Required."
+          },
+          {
+            "field": "field1",
+            "message": "Required."
+          },
+          {
+            "field": "field2",
+            "message": "Required."
+          },
+          {
+            "field": "field3",
+            "message": "Required."
+          },
+          {
+            "field": "field4",
+            "message": "Required."
+          },
+          {
+            "field": "field5",
+            "message": "Required."
+          },
+          {
+            "field": "field6",
+            "message": "Required."
+          },
+          {
+            "field": "field7",
+            "message": "Required."
+          },
+          {
+            "field": "field8",
+            "message": "Required."
+          },
+          {
+            "field": "field9",
+            "message": "Required."
+          },
+          {
+            "field": "field10",
+            "message": "Required."
+          },
+          {
+            "field": "field11",
+            "message": "Required."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.errors.422.js-key-order",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "error": {
+            "status": 422,
+            "message": "Unprocessable entity",
+            "errors": {
+              "b": [
+                "B"
+              ],
+              "10": [
+                "ten"
+              ],
+              "a": [
+                "A"
+              ],
+              "2": [
+                "two"
+              ],
+              "01": [
+                "zero-one"
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "message": "Unprocessable entity: 2: two, 10: ten, b: B, a: A, 01: zero-one",
+        "errors": [
+          {
+            "field": "2",
+            "message": "two"
+          },
+          {
+            "field": "10",
+            "message": "ten"
+          },
+          {
+            "field": "b",
+            "message": "B"
+          },
+          {
+            "field": "a",
+            "message": "A"
+          },
+          {
+            "field": "01",
+            "message": "zero-one"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.errors.422.leaf-stringification",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "error": {
+            "status": 422,
+            "message": "Unprocessable entity",
+            "errors": {
+              "a": [
+                1,
+                true,
+                null,
+                2.5,
+                {
+                  "x": 3
+                }
+              ],
+              "b": false
+            }
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "message": "Unprocessable entity: a.0: 1, a.1: true, a.3: 2.5, a.4.x: 3, b: false",
+        "errors": [
+          {
+            "field": "a.0",
+            "message": "1"
+          },
+          {
+            "field": "a.1",
+            "message": "true"
+          },
+          {
+            "field": "a.3",
+            "message": "2.5"
+          },
+          {
+            "field": "a.4.x",
+            "message": "3"
+          },
+          {
+            "field": "b",
+            "message": "false"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "core.errors.500.non-object-errors-ignored",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 500,
+        "json": {
+          "error": {
+            "status": 500,
+            "message": "Unknown error",
+            "errors": "unknown_error"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 500,
+        "message": "Unknown error",
+        "errors": []
+      }
+    }
+  },
+  {
+    "id": "core.errors.message.nested",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 400,
+        "json": {
+          "error": {
+            "message": "Bad request"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 400,
+        "message": "Bad request",
+        "errors": []
+      }
+    }
+  },
+  {
+    "id": "core.errors.message.flat",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 401,
+        "json": {
+          "message": "Unauthorized",
+          "error": "ignored"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 401,
+        "message": "Unauthorized"
+      }
+    }
+  },
+  {
+    "id": "core.errors.message.error-string",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 403,
+        "json": {
+          "error": "Forbidden"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 403,
+        "message": "Forbidden"
+      }
+    }
+  },
+  {
+    "id": "core.errors.message.error-description",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 400,
+        "json": {
+          "error_description": "Invalid grant"
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 400,
+        "message": "Invalid grant"
+      }
+    }
+  },
+  {
+    "id": "core.errors.message.array-flattened",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 422,
+        "json": {
+          "message": [
+            [
+              "Nested"
+            ],
+            "Flat",
+            null,
+            "",
+            3
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 422,
+        "message": "Nested, Flat, 3"
+      }
+    }
+  },
+  {
+    "id": "core.errors.message.null-nested",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 400,
+        "json": {
+          "error": {
+            "message": null
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 400,
+        "message": "null"
+      }
+    }
+  },
+  {
+    "id": "core.errors.message.object",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 400,
+        "json": {
+          "error": {
+            "code": 1
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 400,
+        "message": "[object Object]"
+      }
+    }
+  },
+  {
+    "id": "core.errors.message.non-json-body",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 404,
+        "body": "<html>not found</html>"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 404,
+        "message": "Sesame API error: HTTP 404",
+        "errors": []
+      }
+    }
+  },
+  {
+    "id": "core.errors.message.empty-object",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 404,
+        "json": {}
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameApiError",
+        "status": 404,
+        "message": "Sesame API error: HTTP 404"
+      }
+    }
+  },
+  {
+    "id": "core.errors.success-with-invalid-json-is-connection-error",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "body": "<html>"
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        },
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1"
+        }
+      ],
+      "error": {
+        "name": "SesameConnectionError"
+      }
+    }
+  }
+]

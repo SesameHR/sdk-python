@@ -1,0 +1,555 @@
+[
+  {
+    "id": "core.as.overrides-esid",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ],
+      "via": [
+        {
+          "call": "as",
+          "args": [
+            "employee-2"
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ],
+      "via": [
+        {
+          "call": "as_",
+          "args": [
+            "employee-2"
+          ]
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "ann-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://back-eu1.sesametime.com/private/notification/v1/announcements/ann-1",
+          "headers": {
+            "esid": "employee-2",
+            "csid": "company-1",
+            "authorization": "Bearer test-token"
+          }
+        }
+      ],
+      "result": {
+        "id": "ann-1"
+      }
+    }
+  },
+  {
+    "id": "core.as.overrides-csid",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ],
+      "via": [
+        {
+          "call": "as",
+          "args": [
+            "employee-2",
+            {
+              "companyId": "company-2"
+            }
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ],
+      "via": [
+        {
+          "call": "as_",
+          "args": [
+            "employee-2"
+          ],
+          "kwargs": {
+            "company_id": "company-2"
+          }
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "ann-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "headers": {
+            "esid": "employee-2",
+            "csid": "company-2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.as.chain-resolves-to-last",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ],
+      "via": [
+        {
+          "call": "as",
+          "args": [
+            "employee-2",
+            {
+              "companyId": "company-2"
+            }
+          ]
+        },
+        {
+          "call": "as",
+          "args": [
+            "employee-3"
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ],
+      "via": [
+        {
+          "call": "as_",
+          "args": [
+            "employee-2"
+          ],
+          "kwargs": {
+            "company_id": "company-2"
+          }
+        },
+        {
+          "call": "as_",
+          "args": [
+            "employee-3"
+          ]
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "ann-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "headers": {
+            "esid": "employee-3",
+            "csid": "company-2"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.as.same-actor",
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ],
+      "via": [
+        {
+          "call": "as",
+          "args": [
+            "employee-1",
+            {
+              "companyId": "company-1"
+            }
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ],
+      "via": [
+        {
+          "call": "as_",
+          "args": [
+            "employee-1"
+          ],
+          "kwargs": {
+            "company_id": "company-1"
+          }
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "ann-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "headers": {
+            "esid": "employee-1",
+            "csid": "company-1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.as.keeps-config",
+    "config": {
+      "token": "other-token",
+      "companyId": "company-9",
+      "baseUrl": "https://custom.example.com"
+    },
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ],
+      "via": [
+        {
+          "call": "as",
+          "args": [
+            "employee-2"
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ],
+      "via": [
+        {
+          "call": "as_",
+          "args": [
+            "employee-2"
+          ]
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "ann-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://custom.example.com/private/notification/v1/announcements/ann-1",
+          "headers": {
+            "authorization": "Bearer other-token",
+            "esid": "employee-2",
+            "csid": "company-9"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.as.from-empty-employee",
+    "config": {
+      "employeeId": ""
+    },
+    "js": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ],
+      "via": [
+        {
+          "call": "as",
+          "args": [
+            "employee-2"
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "announcements.detail",
+      "args": [
+        "ann-1"
+      ],
+      "via": [
+        {
+          "call": "as_",
+          "args": [
+            "employee-2"
+          ]
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "ann-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "headers": {
+            "esid": "employee-2",
+            "csid": "company-1"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.as.rebuilds-bi",
+    "config": {
+      "region": "EU2"
+    },
+    "js": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ],
+      "via": [
+        {
+          "call": "as",
+          "args": [
+            "employee-2",
+            {
+              "companyId": "company-2"
+            }
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ],
+      "via": [
+        {
+          "call": "as_",
+          "args": [
+            "employee-2"
+          ],
+          "kwargs": {
+            "company_id": "company-2"
+          }
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "headers": {
+            "x-company-id": "company-2",
+            "csid": "company-2",
+            "esid": "employee-2",
+            "x-region": "eu2"
+          }
+        }
+      ],
+      "result": [
+        {
+          "name": "Ana"
+        }
+      ]
+    }
+  },
+  {
+    "id": "core.as.keeps-development-guard",
+    "config": {
+      "region": "SQ2"
+    },
+    "js": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ],
+      "via": [
+        {
+          "call": "as",
+          "args": [
+            "employee-2"
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "reports.query",
+      "args": [
+        {
+          "from": "core_context_employee",
+          "select": [
+            {
+              "field": "core_context_employee.name",
+              "alias": "name"
+            }
+          ],
+          "limit": 1
+        }
+      ],
+      "via": [
+        {
+          "call": "as_",
+          "args": [
+            "employee-2"
+          ]
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [],
+      "error": {
+        "name": "SesameError",
+        "message": "BI/analytics is not available in development environments (back-sqN). BI queries only work in production for now."
+      }
+    }
+  },
+  {
+    "id": "core.as.actor-less-method-acts-as-employee",
+    "js": {
+      "call": "checks.clockIn",
+      "args": [],
+      "via": [
+        {
+          "call": "as",
+          "args": [
+            "employee-2"
+          ]
+        }
+      ]
+    },
+    "py": {
+      "call": "checks.clock_in",
+      "via": [
+        {
+          "call": "as_",
+          "args": [
+            "employee-2"
+          ]
+        }
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "check-1"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "headers": {
+            "esid": "employee-2",
+            "csid": "company-1"
+          }
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,1966 @@
+[
+  {
+    "id": "employees.list.default",
+    "js": {
+      "call": "employees.list",
+      "args": []
+    },
+    "py": {
+      "call": "employees.list"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana García",
+            "firstName": "Ana",
+            "lastName": "García",
+            "workStatus": "online",
+            "imageProfileURL": "https://img/ana.png",
+            "code": 7
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.first_name",
+                "aggregate": null,
+                "alias": "firstName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.last_name",
+                "aggregate": null,
+                "alias": "lastName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.email",
+                "aggregate": null,
+                "alias": "email",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.phone",
+                "aggregate": null,
+                "alias": "phone",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "aggregate": null,
+                "alias": "workStatus",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_job_charge.name",
+                "aggregate": null,
+                "alias": "jobCharge",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.code",
+                "aggregate": null,
+                "alias": "code",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.image_profile_url",
+                "aggregate": null,
+                "alias": "imageProfileURL",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "name": "Ana García",
+          "firstName": "Ana",
+          "lastName": "García",
+          "workStatus": "online",
+          "imageProfileURL": "https://img/ana.png",
+          "code": 7
+        }
+      ]
+    }
+  },
+  {
+    "id": "employees.list.filters",
+    "js": {
+      "call": "employees.list",
+      "args": [
+        {
+          "status": "active",
+          "department": "Sales",
+          "office": "Madrid",
+          "employee": "john",
+          "limit": 10,
+          "offset": 20
+        }
+      ]
+    },
+    "py": {
+      "call": "employees.list",
+      "kwargs": {
+        "status": "active",
+        "department": "Sales",
+        "office": "Madrid",
+        "employee": "john",
+        "limit": 10,
+        "offset": 20
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.first_name",
+                "aggregate": null,
+                "alias": "firstName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.last_name",
+                "aggregate": null,
+                "alias": "lastName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.email",
+                "aggregate": null,
+                "alias": "email",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.phone",
+                "aggregate": null,
+                "alias": "phone",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "aggregate": null,
+                "alias": "workStatus",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_job_charge.name",
+                "aggregate": null,
+                "alias": "jobCharge",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.code",
+                "aggregate": null,
+                "alias": "code",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.image_profile_url",
+                "aggregate": null,
+                "alias": "imageProfileURL",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%john%"
+              },
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              },
+              {
+                "field": "core_context_department.name",
+                "operator": "LIKE",
+                "value": "%Sales%"
+              },
+              {
+                "field": "core_context_office.name",
+                "operator": "LIKE",
+                "value": "%Madrid%"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 10,
+            "offset": 20,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "employees.working.default",
+    "js": {
+      "call": "employees.working",
+      "args": []
+    },
+    "py": {
+      "call": "employees.working"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana García",
+            "firstName": "Ana",
+            "lastName": "García",
+            "workStatus": "online",
+            "imageProfileURL": "https://img/ana.png",
+            "code": 7
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.first_name",
+                "aggregate": null,
+                "alias": "firstName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.last_name",
+                "aggregate": null,
+                "alias": "lastName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.email",
+                "aggregate": null,
+                "alias": "email",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.phone",
+                "aggregate": null,
+                "alias": "phone",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "aggregate": null,
+                "alias": "workStatus",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_job_charge.name",
+                "aggregate": null,
+                "alias": "jobCharge",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.code",
+                "aggregate": null,
+                "alias": "code",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.image_profile_url",
+                "aggregate": null,
+                "alias": "imageProfileURL",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.work_status",
+                "operator": "IN",
+                "value": [
+                  "online",
+                  "remote"
+                ]
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "name": "Ana García",
+          "firstName": "Ana",
+          "lastName": "García",
+          "workStatus": "online",
+          "imageProfileURL": "https://img/ana.png",
+          "code": 7
+        }
+      ]
+    }
+  },
+  {
+    "id": "employees.working.employeeEmail",
+    "js": {
+      "call": "employees.working",
+      "args": [
+        {
+          "employee": "john@acme.com",
+          "limit": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "employees.working",
+      "kwargs": {
+        "employee": "john@acme.com",
+        "limit": 5
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.first_name",
+                "aggregate": null,
+                "alias": "firstName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.last_name",
+                "aggregate": null,
+                "alias": "lastName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.email",
+                "aggregate": null,
+                "alias": "email",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.phone",
+                "aggregate": null,
+                "alias": "phone",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "aggregate": null,
+                "alias": "workStatus",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_job_charge.name",
+                "aggregate": null,
+                "alias": "jobCharge",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.code",
+                "aggregate": null,
+                "alias": "code",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.image_profile_url",
+                "aggregate": null,
+                "alias": "imageProfileURL",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.email",
+                "operator": "=",
+                "value": "john@acme.com"
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "operator": "IN",
+                "value": [
+                  "online",
+                  "remote"
+                ]
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 5,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "employees.onBreak.default",
+    "js": {
+      "call": "employees.onBreak",
+      "args": []
+    },
+    "py": {
+      "call": "employees.on_break"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.first_name",
+                "aggregate": null,
+                "alias": "firstName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.last_name",
+                "aggregate": null,
+                "alias": "lastName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.email",
+                "aggregate": null,
+                "alias": "email",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.phone",
+                "aggregate": null,
+                "alias": "phone",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "aggregate": null,
+                "alias": "workStatus",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_job_charge.name",
+                "aggregate": null,
+                "alias": "jobCharge",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.code",
+                "aggregate": null,
+                "alias": "code",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.image_profile_url",
+                "aggregate": null,
+                "alias": "imageProfileURL",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.work_status",
+                "operator": "=",
+                "value": "paused"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": []
+    }
+  },
+  {
+    "id": "employees.remote.default",
+    "js": {
+      "call": "employees.remote",
+      "args": []
+    },
+    "py": {
+      "call": "employees.remote"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.first_name",
+                "aggregate": null,
+                "alias": "firstName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.last_name",
+                "aggregate": null,
+                "alias": "lastName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.email",
+                "aggregate": null,
+                "alias": "email",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.phone",
+                "aggregate": null,
+                "alias": "phone",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "aggregate": null,
+                "alias": "workStatus",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_job_charge.name",
+                "aggregate": null,
+                "alias": "jobCharge",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.code",
+                "aggregate": null,
+                "alias": "code",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.image_profile_url",
+                "aggregate": null,
+                "alias": "imageProfileURL",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.work_status",
+                "operator": "=",
+                "value": "remote"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "employees.offline.employee",
+    "js": {
+      "call": "employees.offline",
+      "args": [
+        {
+          "employee": "john",
+          "offset": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "employees.offline",
+      "kwargs": {
+        "employee": "john",
+        "offset": 5
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.first_name",
+                "aggregate": null,
+                "alias": "firstName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.last_name",
+                "aggregate": null,
+                "alias": "lastName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.email",
+                "aggregate": null,
+                "alias": "email",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.phone",
+                "aggregate": null,
+                "alias": "phone",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "aggregate": null,
+                "alias": "workStatus",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_job_charge.name",
+                "aggregate": null,
+                "alias": "jobCharge",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.code",
+                "aggregate": null,
+                "alias": "code",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.image_profile_url",
+                "aggregate": null,
+                "alias": "imageProfileURL",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%john%"
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "operator": "=",
+                "value": "offline"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 250,
+            "offset": 5,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "employees.search.default",
+    "js": {
+      "call": "employees.search",
+      "args": [
+        "garcia"
+      ]
+    },
+    "py": {
+      "call": "employees.search",
+      "args": [
+        "garcia"
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "name": "Ana García",
+            "firstName": "Ana",
+            "lastName": "García",
+            "workStatus": "online",
+            "imageProfileURL": "https://img/ana.png",
+            "code": 7
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.first_name",
+                "aggregate": null,
+                "alias": "firstName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.last_name",
+                "aggregate": null,
+                "alias": "lastName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.email",
+                "aggregate": null,
+                "alias": "email",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.phone",
+                "aggregate": null,
+                "alias": "phone",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "aggregate": null,
+                "alias": "workStatus",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_job_charge.name",
+                "aggregate": null,
+                "alias": "jobCharge",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.code",
+                "aggregate": null,
+                "alias": "code",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.image_profile_url",
+                "aggregate": null,
+                "alias": "imageProfileURL",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%garcia%"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 250,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "name": "Ana García",
+          "firstName": "Ana",
+          "lastName": "García",
+          "workStatus": "online",
+          "imageProfileURL": "https://img/ana.png",
+          "code": 7
+        }
+      ]
+    }
+  },
+  {
+    "id": "employees.search.employeeFilter",
+    "js": {
+      "call": "employees.search",
+      "args": [
+        "garcia",
+        {
+          "employee": "john@acme.com",
+          "limit": 3
+        }
+      ]
+    },
+    "py": {
+      "call": "employees.search",
+      "args": [
+        "garcia"
+      ],
+      "kwargs": {
+        "employee": "john@acme.com",
+        "limit": 3
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "name",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.first_name",
+                "aggregate": null,
+                "alias": "firstName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.last_name",
+                "aggregate": null,
+                "alias": "lastName",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.email",
+                "aggregate": null,
+                "alias": "email",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.phone",
+                "aggregate": null,
+                "alias": "phone",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.work_status",
+                "aggregate": null,
+                "alias": "workStatus",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "department",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "office",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_job_charge.name",
+                "aggregate": null,
+                "alias": "jobCharge",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.code",
+                "aggregate": null,
+                "alias": "code",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.image_profile_url",
+                "aggregate": null,
+                "alias": "imageProfileURL",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.email",
+                "operator": "=",
+                "value": "john@acme.com"
+              },
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%garcia%"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 3,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "employees.byDepartment.default",
+    "js": {
+      "call": "employees.byDepartment",
+      "args": []
+    },
+    "py": {
+      "call": "employees.by_department"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "group": "Sales",
+            "count": 12
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1"
+          },
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_department.name",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [
+              "core_context_department.name"
+            ],
+            "order_by": [
+              {
+                "field": "count",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 100,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "group": "Sales",
+          "count": 12
+        }
+      ]
+    }
+  },
+  {
+    "id": "employees.byOffice.employee",
+    "js": {
+      "call": "employees.byOffice",
+      "args": [
+        {
+          "employee": "john@acme.com",
+          "limit": 10
+        }
+      ]
+    },
+    "py": {
+      "call": "employees.by_office",
+      "kwargs": {
+        "employee": "john@acme.com",
+        "limit": 10
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_office.name",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              },
+              {
+                "field": "core_context_employee.email",
+                "operator": "=",
+                "value": "john@acme.com"
+              }
+            ],
+            "group_by": [
+              "core_context_office.name"
+            ],
+            "order_by": [
+              {
+                "field": "count",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 10,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "employees.byJobCharge.default",
+    "js": {
+      "call": "employees.byJobCharge",
+      "args": []
+    },
+    "py": {
+      "call": "employees.by_job_charge"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "group": "Sales",
+            "count": 12
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_job_charge.name",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [
+              "core_context_job_charge.name"
+            ],
+            "order_by": [
+              {
+                "field": "count",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 100,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "group": "Sales",
+          "count": 12
+        }
+      ]
+    }
+  },
+  {
+    "id": "employees.count.default",
+    "js": {
+      "call": "employees.count",
+      "args": []
+    },
+    "py": {
+      "call": "employees.count"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "group": "active",
+            "count": 40
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "core_context_employee",
+            "select": [
+              {
+                "field": "core_context_employee.status",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [
+              "core_context_employee.status"
+            ],
+            "order_by": [
+              {
+                "field": "count",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 100,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "group": "active",
+          "count": 40
+        }
+      ]
+    }
+  },
+  {
+    "id": "employees.me.object",
+    "js": {
+      "call": "employees.me",
+      "args": []
+    },
+    "py": {
+      "call": "employees.me"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": {
+            "id": "employee-1",
+            "companyId": "company-1",
+            "workStatus": "online",
+            "highestRole": "admin"
+          }
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/security/me",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": {
+        "id": "employee-1",
+        "companyId": "company-1",
+        "workStatus": "online",
+        "highestRole": "admin"
+      }
+    }
+  },
+  {
+    "id": "employees.me.byEmployee",
+    "js": {
+      "call": "employees.me",
+      "args": []
+    },
+    "py": {
+      "call": "employees.me"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "emp-9",
+              "companyId": "company-9",
+              "workStatus": "offline"
+            },
+            {
+              "id": "employee-1",
+              "companyId": "company-1",
+              "workStatus": "online",
+              "highestRole": "admin"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/security/me",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": {
+        "id": "employee-1",
+        "companyId": "company-1",
+        "workStatus": "online",
+        "highestRole": "admin"
+      }
+    }
+  },
+  {
+    "id": "employees.me.byCompany",
+    "js": {
+      "call": "employees.me",
+      "args": []
+    },
+    "py": {
+      "call": "employees.me"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "emp-9",
+              "companyId": "company-9",
+              "workStatus": "offline"
+            },
+            {
+              "id": "emp-7",
+              "companyId": "company-1",
+              "workStatus": "online"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/security/me",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": {
+        "id": "emp-7",
+        "companyId": "company-1",
+        "workStatus": "online"
+      }
+    }
+  },
+  {
+    "id": "employees.me.nestedCompany",
+    "js": {
+      "call": "employees.me",
+      "args": []
+    },
+    "py": {
+      "call": "employees.me"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "employee": {
+                "id": "emp-9",
+                "companyView": {
+                  "id": "company-9"
+                }
+              }
+            },
+            {
+              "employee": {
+                "id": "emp-7",
+                "companyView": {
+                  "id": "company-1"
+                }
+              },
+              "accumulatedSeconds": 10
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/security/me",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": {
+        "employee": {
+          "id": "emp-7",
+          "companyView": {
+            "id": "company-1"
+          }
+        },
+        "accumulatedSeconds": 10
+      }
+    }
+  },
+  {
+    "id": "employees.me.firstEmployeeRecord",
+    "js": {
+      "call": "employees.me",
+      "args": []
+    },
+    "py": {
+      "call": "employees.me"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "adviser": true
+            },
+            {
+              "id": "emp-9",
+              "companyId": "company-9",
+              "workStatus": "offline"
+            },
+            {
+              "id": "emp-8",
+              "companyId": "company-8"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/security/me",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": {
+        "id": "emp-9",
+        "companyId": "company-9",
+        "workStatus": "offline"
+      }
+    }
+  },
+  {
+    "id": "employees.me.noTenantConfigured",
+    "config": {
+      "employeeId": "",
+      "companyId": ""
+    },
+    "js": {
+      "call": "employees.me",
+      "args": []
+    },
+    "py": {
+      "call": "employees.me"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "emp-9",
+              "companyId": "company-9",
+              "workStatus": "offline"
+            },
+            {
+              "id": "employee-1",
+              "companyId": "company-1",
+              "workStatus": "online",
+              "highestRole": "admin"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/security/me",
+          "query": []
+        }
+      ],
+      "result": {
+        "id": "emp-9",
+        "companyId": "company-9",
+        "workStatus": "offline"
+      }
+    }
+  }
+]

@@ -129,3 +129,51 @@ def test_rejects_unexpected_shape(payload, shape):
     bi = make_bi(lambda request: httpx.Response(200, content=body))
     with pytest.raises(SesameError, match=re.escape(f"unexpected response shape ({shape})")):
         bi.query({"from": "core_context_employee", "select": [{"field": "core_context_employee.name"}]})
+
+
+def _bi(handler, **overrides):
+    config = {"token": "test-token", "region": "EU1", "company_id": "company-1", "employee_id": "employee-1", **overrides}
+    return BiClient(resolve_config(SesameConfig(**config)), httpx.Client(transport=httpx.MockTransport(handler)))
+
+
+QUERY = {"from": "core_context_employee", "select": [{"field": "core_context_employee.name"}]}
+
+
+@pytest.mark.parametrize("overrides", [{"region": "SQ1"}, {"region": "EU1", "environment": "development"}])
+def test_development_blocks_bi_against_the_production_gateway(overrides):
+    recorder = Recorder(lambda request: httpx.Response(200, json=[]))
+    with pytest.raises(SesameError, match="not available in development") as info:
+        _bi(recorder, **overrides).query(QUERY)
+    assert type(info.value) is SesameError
+    assert recorder.requests == []
+
+
+def test_development_allows_bi_against_an_explicit_dev_gateway():
+    recorder = Recorder(lambda request: httpx.Response(200, json={"data": [{"name": "Ana"}], "meta": {}}))
+    rows = _bi(recorder, region="SQ1", bi_base_url="https://gateway-sqx.sesametime.com").query(QUERY)
+    assert rows == [{"name": "Ana"}]
+    assert recorder.last.url == "https://gateway-sqx.sesametime.com/analytics/report-query"
+    assert recorder.last.headers["X-Region"] == "sq1"
+    assert recorder.last.headers["X-Bi-Version"] == "2"
+
+
+def test_explicit_production_on_sq_region_queries_the_default_gateway():
+    recorder = Recorder(lambda request: httpx.Response(200, json=[]))
+    _bi(recorder, region="SQ1", environment="production").query(QUERY)
+    assert recorder.last.url == "https://gateway.sesametime.com/analytics/report-query"
+
+
+def test_query_raw_returns_the_envelope_untouched():
+    payload = {"data": [{"name": "Ana"}], "meta": {"hasMore": True}}
+    recorder = Recorder(lambda request: httpx.Response(200, json=payload))
+    bi = _bi(recorder)
+    assert bi.query_raw(QUERY) == payload
+    assert recorder.last.headers["X-Bi-Version"] == "2"
+    assert bi.query(QUERY) == [{"name": "Ana"}]
+
+
+def test_query_raw_keeps_the_development_guard():
+    recorder = Recorder(lambda request: httpx.Response(200, json=[]))
+    with pytest.raises(SesameError, match="not available in development"):
+        _bi(recorder, region="SQ1").query_raw(QUERY)
+    assert recorder.requests == []

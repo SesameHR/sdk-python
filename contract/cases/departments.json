@@ -1,0 +1,88 @@
+[
+  {
+    "id": "departments.list.default",
+    "js": {
+      "call": "departments.list",
+      "args": []
+    },
+    "py": {
+      "call": "departments.list"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "dep-1",
+              "name": "Sales",
+              "numberEmployees": 3
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/public/core/v3/departments",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": [
+        {
+          "id": "dep-1",
+          "name": "Sales",
+          "numberEmployees": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "departments.list.params",
+    "js": {
+      "call": "departments.list",
+      "args": [
+        {
+          "search": "sales",
+          "page": 2
+        }
+      ]
+    },
+    "py": {
+      "call": "departments.list",
+      "kwargs": {
+        "params": {
+          "search": "sales",
+          "page": 2
+        }
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/public/core/v3/departments",
+          "query": [
+            [
+              "search",
+              "sales"
+            ],
+            [
+              "page",
+              "2"
+            ]
+          ]
+        }
+      ],
+      "result": []
+    }
+  }
+]

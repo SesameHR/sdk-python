@@ -1,0 +1,142 @@
+[
+  {
+    "id": "scheduleTemplates.list.default",
+    "js": {
+      "call": "scheduleTemplates.list",
+      "args": []
+    },
+    "py": {
+      "call": "schedule_templates.list"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": {
+          "data": [
+            {
+              "id": "tpl-1",
+              "name": "Office",
+              "type": "Fijo"
+            }
+          ]
+        }
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/companies/company-1/schedule-templates",
+          "query": [],
+          "headers": {
+            "authorization": "Bearer test-token",
+            "csid": "company-1",
+            "esid": "employee-1"
+          },
+          "json": null
+        }
+      ],
+      "result": [
+        {
+          "id": "tpl-1",
+          "name": "Office",
+          "type": "Fijo"
+        }
+      ]
+    }
+  },
+  {
+    "id": "scheduleTemplates.list.companyAndParams",
+    "js": {
+      "call": "scheduleTemplates.list",
+      "args": [
+        "company-9",
+        {
+          "page": 2
+        }
+      ]
+    },
+    "py": {
+      "call": "schedule_templates.list",
+      "args": [
+        "company-9"
+      ],
+      "kwargs": {
+        "params": {
+          "page": 2
+        }
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/companies/company-9/schedule-templates",
+          "query": [
+            [
+              "page",
+              "2"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "scheduleTemplates.forEmployee.default",
+    "js": {
+      "call": "scheduleTemplates.forEmployee",
+      "args": []
+    },
+    "py": {
+      "call": "schedule_templates.for_employee"
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees/employee-1/schedule-templates",
+          "query": []
+        }
+      ],
+      "result": []
+    }
+  },
+  {
+    "id": "scheduleTemplates.forEmployee.explicit",
+    "js": {
+      "call": "scheduleTemplates.forEmployee",
+      "args": [
+        "emp-9",
+        {
+          "limit": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "schedule_templates.for_employee",
+      "args": [
+        "emp-9"
+      ],
+      "kwargs": {
+        "params": {
+          "limit": 5
+        }
+      }
+    },
+    "expect": {
+      "requests": [
+        {
+          "method": "GET",
+          "url": "https://back-eu1.sesametime.com/api/v3/employees/emp-9/schedule-templates",
+          "query": [
+            [
+              "limit",
+              "5"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+]

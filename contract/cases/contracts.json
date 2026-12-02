@@ -1,0 +1,1352 @@
+[
+  {
+    "id": "contracts.list.default",
+    "js": {
+      "call": "contracts.list",
+      "args": []
+    },
+    "py": {
+      "call": "contracts.list"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "status": "active",
+            "startDate": "2025-01-01",
+            "endDate": "2026-07-01",
+            "weeklyHours": 40,
+            "fte": 1,
+            "remoteWork": "partial",
+            "seniorityDate": "2025-01-01",
+            "contractType": "Indefinido",
+            "employeeName": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "contract_context_contract",
+            "select": [
+              {
+                "field": "contract_context_contract.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.start_date",
+                "aggregate": null,
+                "alias": "startDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.end_date",
+                "aggregate": null,
+                "alias": "endDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.weekly_hours",
+                "aggregate": null,
+                "alias": "weeklyHours",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.fte",
+                "aggregate": null,
+                "alias": "fte",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.remote_work",
+                "aggregate": null,
+                "alias": "remoteWork",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.seniority_date",
+                "aggregate": null,
+                "alias": "seniorityDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract_type.name",
+                "aggregate": null,
+                "alias": "contractType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "core_context_employee.name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          },
+          "headers": {
+            "authorization": "Bearer test-token",
+            "x-company-id": "company-1",
+            "x-bi-version": "2",
+            "x-region": "eu1",
+            "csid": "company-1",
+            "esid": "employee-1"
+          }
+        }
+      ],
+      "result": [
+        {
+          "status": "active",
+          "startDate": "2025-01-01",
+          "endDate": "2026-07-01",
+          "weeklyHours": 40,
+          "fte": 1,
+          "remoteWork": "partial",
+          "seniorityDate": "2025-01-01",
+          "contractType": "Indefinido",
+          "employeeName": "Ana"
+        }
+      ]
+    }
+  },
+  {
+    "id": "contracts.list.status_employee_paged",
+    "js": {
+      "call": "contracts.list",
+      "args": [
+        {
+          "status": "terminated",
+          "employee": "maria",
+          "limit": 10,
+          "offset": 20
+        }
+      ]
+    },
+    "py": {
+      "call": "contracts.list",
+      "kwargs": {
+        "status": "terminated",
+        "employee": "maria",
+        "limit": 10,
+        "offset": 20
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "contract_context_contract",
+            "select": [
+              {
+                "field": "contract_context_contract.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.start_date",
+                "aggregate": null,
+                "alias": "startDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.end_date",
+                "aggregate": null,
+                "alias": "endDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.weekly_hours",
+                "aggregate": null,
+                "alias": "weeklyHours",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.fte",
+                "aggregate": null,
+                "alias": "fte",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.remote_work",
+                "aggregate": null,
+                "alias": "remoteWork",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.seniority_date",
+                "aggregate": null,
+                "alias": "seniorityDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract_type.name",
+                "aggregate": null,
+                "alias": "contractType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%maria%"
+              },
+              {
+                "field": "contract_context_contract.status",
+                "operator": "=",
+                "value": "terminated"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "core_context_employee.name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 10,
+            "offset": 20,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": []
+    }
+  },
+  {
+    "id": "contracts.list.empty_status_ignored",
+    "js": {
+      "call": "contracts.list",
+      "args": [
+        {
+          "status": ""
+        }
+      ]
+    },
+    "py": {
+      "call": "contracts.list",
+      "kwargs": {
+        "status": ""
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "contract_context_contract",
+            "select": [
+              {
+                "field": "contract_context_contract.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.start_date",
+                "aggregate": null,
+                "alias": "startDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.end_date",
+                "aggregate": null,
+                "alias": "endDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.weekly_hours",
+                "aggregate": null,
+                "alias": "weeklyHours",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.fte",
+                "aggregate": null,
+                "alias": "fte",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.remote_work",
+                "aggregate": null,
+                "alias": "remoteWork",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.seniority_date",
+                "aggregate": null,
+                "alias": "seniorityDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract_type.name",
+                "aggregate": null,
+                "alias": "contractType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "core_context_employee.name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "contracts.active.default",
+    "js": {
+      "call": "contracts.active",
+      "args": []
+    },
+    "py": {
+      "call": "contracts.active"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "contract_context_contract",
+            "select": [
+              {
+                "field": "contract_context_contract.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.start_date",
+                "aggregate": null,
+                "alias": "startDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.end_date",
+                "aggregate": null,
+                "alias": "endDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.weekly_hours",
+                "aggregate": null,
+                "alias": "weeklyHours",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.fte",
+                "aggregate": null,
+                "alias": "fte",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.remote_work",
+                "aggregate": null,
+                "alias": "remoteWork",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.seniority_date",
+                "aggregate": null,
+                "alias": "seniorityDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract_type.name",
+                "aggregate": null,
+                "alias": "contractType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "contract_context_contract.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "core_context_employee.name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "contracts.active.employee_paged",
+    "js": {
+      "call": "contracts.active",
+      "args": [
+        {
+          "employee": "ana@x.com",
+          "limit": 5,
+          "offset": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "contracts.active",
+      "kwargs": {
+        "employee": "ana@x.com",
+        "limit": 5,
+        "offset": 5
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "contract_context_contract",
+            "select": [
+              {
+                "field": "contract_context_contract.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.start_date",
+                "aggregate": null,
+                "alias": "startDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.end_date",
+                "aggregate": null,
+                "alias": "endDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.weekly_hours",
+                "aggregate": null,
+                "alias": "weeklyHours",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.fte",
+                "aggregate": null,
+                "alias": "fte",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.remote_work",
+                "aggregate": null,
+                "alias": "remoteWork",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.seniority_date",
+                "aggregate": null,
+                "alias": "seniorityDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract_type.name",
+                "aggregate": null,
+                "alias": "contractType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.email",
+                "operator": "=",
+                "value": "ana@x.com"
+              },
+              {
+                "field": "contract_context_contract.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "core_context_employee.name",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 5,
+            "offset": 5,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "contracts.expiring_soon.default",
+    "now": "2026-06-10T10:00:00Z",
+    "js": {
+      "call": "contracts.expiringSoon",
+      "args": [
+        30
+      ]
+    },
+    "py": {
+      "call": "contracts.expiring_soon",
+      "args": [
+        30
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "status": "active",
+            "startDate": "2025-01-01",
+            "endDate": "2026-07-01",
+            "weeklyHours": 40,
+            "fte": 1,
+            "remoteWork": "partial",
+            "seniorityDate": "2025-01-01",
+            "contractType": "Indefinido",
+            "employeeName": "Ana"
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "contract_context_contract",
+            "select": [
+              {
+                "field": "contract_context_contract.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.start_date",
+                "aggregate": null,
+                "alias": "startDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.end_date",
+                "aggregate": null,
+                "alias": "endDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.weekly_hours",
+                "aggregate": null,
+                "alias": "weeklyHours",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.fte",
+                "aggregate": null,
+                "alias": "fte",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.remote_work",
+                "aggregate": null,
+                "alias": "remoteWork",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.seniority_date",
+                "aggregate": null,
+                "alias": "seniorityDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract_type.name",
+                "aggregate": null,
+                "alias": "contractType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "contract_context_contract.status",
+                "operator": "=",
+                "value": "active"
+              },
+              {
+                "field": "contract_context_contract.end_date",
+                "operator": ">=",
+                "value": "2026-06-10"
+              },
+              {
+                "field": "contract_context_contract.end_date",
+                "operator": "<=",
+                "value": "2026-07-10"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "contract_context_contract.end_date",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "status": "active",
+          "startDate": "2025-01-01",
+          "endDate": "2026-07-01",
+          "weeklyHours": 40,
+          "fte": 1,
+          "remoteWork": "partial",
+          "seniorityDate": "2025-01-01",
+          "contractType": "Indefinido",
+          "employeeName": "Ana"
+        }
+      ]
+    }
+  },
+  {
+    "id": "contracts.expiring_soon.near_midnight_utc",
+    "now": "2026-12-31T23:30:00Z",
+    "js": {
+      "call": "contracts.expiringSoon",
+      "args": [
+        1,
+        {
+          "employee": "ana",
+          "limit": 5
+        }
+      ]
+    },
+    "py": {
+      "call": "contracts.expiring_soon",
+      "args": [
+        1
+      ],
+      "kwargs": {
+        "employee": "ana",
+        "limit": 5
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "contract_context_contract",
+            "select": [
+              {
+                "field": "contract_context_contract.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.start_date",
+                "aggregate": null,
+                "alias": "startDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.end_date",
+                "aggregate": null,
+                "alias": "endDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.weekly_hours",
+                "aggregate": null,
+                "alias": "weeklyHours",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.fte",
+                "aggregate": null,
+                "alias": "fte",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.remote_work",
+                "aggregate": null,
+                "alias": "remoteWork",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.seniority_date",
+                "aggregate": null,
+                "alias": "seniorityDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract_type.name",
+                "aggregate": null,
+                "alias": "contractType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%ana%"
+              },
+              {
+                "field": "contract_context_contract.status",
+                "operator": "=",
+                "value": "active"
+              },
+              {
+                "field": "contract_context_contract.end_date",
+                "operator": ">=",
+                "value": "2026-12-31"
+              },
+              {
+                "field": "contract_context_contract.end_date",
+                "operator": "<=",
+                "value": "2027-01-01"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "contract_context_contract.end_date",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 5,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "contracts.expiring_soon.fractional_days",
+    "now": "2026-06-10T13:00:00Z",
+    "js": {
+      "call": "contracts.expiringSoon",
+      "args": [
+        0.5
+      ]
+    },
+    "py": {
+      "call": "contracts.expiring_soon",
+      "args": [
+        0.5
+      ]
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "contract_context_contract",
+            "select": [
+              {
+                "field": "contract_context_contract.status",
+                "aggregate": null,
+                "alias": "status",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.start_date",
+                "aggregate": null,
+                "alias": "startDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.end_date",
+                "aggregate": null,
+                "alias": "endDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.weekly_hours",
+                "aggregate": null,
+                "alias": "weeklyHours",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.fte",
+                "aggregate": null,
+                "alias": "fte",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.remote_work",
+                "aggregate": null,
+                "alias": "remoteWork",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.seniority_date",
+                "aggregate": null,
+                "alias": "seniorityDate",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract_type.name",
+                "aggregate": null,
+                "alias": "contractType",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "core_context_employee.name",
+                "aggregate": null,
+                "alias": "employeeName",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "contract_context_contract.status",
+                "operator": "=",
+                "value": "active"
+              },
+              {
+                "field": "contract_context_contract.end_date",
+                "operator": ">=",
+                "value": "2026-06-10"
+              },
+              {
+                "field": "contract_context_contract.end_date",
+                "operator": "<=",
+                "value": "2026-06-11"
+              }
+            ],
+            "group_by": [],
+            "order_by": [
+              {
+                "field": "contract_context_contract.end_date",
+                "direction": "ASC"
+              }
+            ],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "contracts.by_type.default",
+    "js": {
+      "call": "contracts.byType",
+      "args": []
+    },
+    "py": {
+      "call": "contracts.by_type"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "group": "Indefinido",
+            "count": 8
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "contract_context_contract",
+            "select": [
+              {
+                "field": "contract_context_contract_type.name",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.status",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "contract_context_contract.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [
+              "contract_context_contract_type.name"
+            ],
+            "order_by": [
+              {
+                "field": "count",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "group": "Indefinido",
+          "count": 8
+        }
+      ]
+    }
+  },
+  {
+    "id": "contracts.by_type.employee_limit",
+    "js": {
+      "call": "contracts.byType",
+      "args": [
+        {
+          "employee": "ana",
+          "limit": 3
+        }
+      ]
+    },
+    "py": {
+      "call": "contracts.by_type",
+      "kwargs": {
+        "employee": "ana",
+        "limit": 3
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "contract_context_contract",
+            "select": [
+              {
+                "field": "contract_context_contract_type.name",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.status",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%ana%"
+              },
+              {
+                "field": "contract_context_contract.status",
+                "operator": "=",
+                "value": "active"
+              }
+            ],
+            "group_by": [
+              "contract_context_contract_type.name"
+            ],
+            "order_by": [
+              {
+                "field": "count",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 3,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "contracts.status_summary.default",
+    "js": {
+      "call": "contracts.statusSummary",
+      "args": []
+    },
+    "py": {
+      "call": "contracts.status_summary"
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": [
+          {
+            "group": "active",
+            "count": 10
+          },
+          {
+            "group": "terminated",
+            "count": 2
+          }
+        ]
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "contract_context_contract",
+            "select": [
+              {
+                "field": "contract_context_contract.status",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.status",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [],
+            "group_by": [
+              "contract_context_contract.status"
+            ],
+            "order_by": [
+              {
+                "field": "count",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ],
+      "result": [
+        {
+          "group": "active",
+          "count": 10
+        },
+        {
+          "group": "terminated",
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "contracts.status_summary.employee",
+    "js": {
+      "call": "contracts.statusSummary",
+      "args": [
+        {
+          "employee": "ana"
+        }
+      ]
+    },
+    "py": {
+      "call": "contracts.status_summary",
+      "kwargs": {
+        "employee": "ana"
+      }
+    },
+    "responses": [
+      {
+        "status": 200,
+        "json": []
+      }
+    ],
+    "expect": {
+      "requests": [
+        {
+          "method": "POST",
+          "url": "https://gateway.sesametime.com/analytics/report-query",
+          "query": [],
+          "json": {
+            "from": "contract_context_contract",
+            "select": [
+              {
+                "field": "contract_context_contract.status",
+                "aggregate": null,
+                "alias": "group",
+                "placeholder": null,
+                "format": null
+              },
+              {
+                "field": "contract_context_contract.status",
+                "aggregate": "COUNT",
+                "alias": "count",
+                "placeholder": null,
+                "format": null
+              }
+            ],
+            "where": [
+              {
+                "field": "core_context_employee.name",
+                "operator": "LIKE",
+                "value": "%ana%"
+              }
+            ],
+            "group_by": [
+              "contract_context_contract.status"
+            ],
+            "order_by": [
+              {
+                "field": "count",
+                "direction": "DESC"
+              }
+            ],
+            "limit": 50,
+            "offset": 0,
+            "periodicity": null,
+            "period_from": null,
+            "period_to": null
+          }
+        }
+      ]
+    }
+  }
+]

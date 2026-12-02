@@ -5,7 +5,7 @@ from pydantic import Field
 
 from ._base import SesameModel
 from ._fetch import connection_error, safe_json
-from .config import ResolvedConfig, tenant_headers
+from .config import DEFAULT_BI_BASE_URL, ResolvedConfig, tenant_headers
 from .errors import SesameApiError, SesameError
 from .retry import with_retry
 
@@ -87,10 +87,28 @@ class BiClient:
         self._client = client
 
     def query(self, query: BiQuery | dict[str, Any]) -> list[dict[str, Any]]:
+        """Run a report-query and return its rows (unwrapped from the v2
+        `{data, meta}` envelope; see `_unwrap_rows`)."""
+        return _unwrap_rows(self.query_raw(query))
+
+    def query_raw(self, query: BiQuery | dict[str, Any]) -> Any:
+        """Run a report-query and return the parsed JSON body untouched: the v2
+        `{data, meta}` envelope (or a v1 bare list). This is what TS
+        `BiClient.query` returns; callers that need `meta` (e.g. `hasMore`)
+        unwrap it themselves. Same URL, body, headers, retry and dev guard as
+        `query`."""
+        # In development, BI is blocked only while pointing at the production
+        # gateway: an explicit bi_base_url (e.g. gateway-sqx) is a deliberate
+        # opt-in to a dev gateway, so the query goes through.
+        if self._config.environment == "development" and self._config.bi_base_url == DEFAULT_BI_BASE_URL:
+            raise SesameError(
+                "BI/analytics is not available in development environments (back-sqN). "
+                "BI queries only work in production for now."
+            )
         parsed = query if isinstance(query, BiQuery) else BiQuery.model_validate(query)
         url = f"{self._config.bi_base_url}/analytics/report-query"
         body = _build_body(parsed)
-        return _unwrap_rows(with_retry(lambda: self._do_fetch(url, body)))
+        return with_retry(lambda: self._do_fetch(url, body))
 
     def _do_fetch(self, url: str, body: dict[str, Any]) -> Any:
         try:
